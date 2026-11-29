@@ -235,7 +235,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <h3>Ustawienia świata</h3>
   <p>Każdy element otoczenia i fauny można włączyć lub wyłączyć i wybrać jego ilość
      (<i>Mało / Normalnie / Dużo</i>): kamienie, bagna, pniaki, stawy, strumień, jaskinie, grzyby, nartniki, ślimaki (tylko ze stawami lub strumieniem), biegacze, pająki, modliszka, rude mrówki, chrząszcze bombardierzy, jeże.
-     „Domyślne" przywraca zwykły świat. W prawym dolnym rogu — podgląd mapy na żywo.</p>
+     „Domyślne" przywraca zwykły świat. W prawym dolnym rogu — podgląd mapy na żywo. „Ziarno” to kod świata: zapisane są w nim wszystkie ustawienia świata, rozmiar mapy, poziom trudności, „Mgła wojny” i „Cała mapa widoczna”. Przyciski obok kopiują i wklejają kod, a kliknięcie w niego pozwala wpisać go ręcznie; ten sam kod daje tę samą grę. „Losowo” dobiera losowe, ale grywalne ustawienia.</p>
   <div class="side">
     <div>
       <h3>Wybór miejsca mrowiska</h3>
@@ -517,6 +517,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <li>Od czasu do czasu drzewo kołysze się na wietrze: z gałęzi, których nikt nie gryzie, spadają <b>żołędzie</b> (dąb, jedzenie) lub <b>szyszki</b> (sosna, drewno). Żołędź lub szyszkę niesie jeden architekt; jeśli zginie, ładunek zostaje na ziemi i podniesie go inny.</li>
   <li>Wybór należy do ciebie: oznacz drzewo narzędziem „Leśnictwo”, a architekci przestaną je gryźć — będzie dawać tylko owoce. Przeciwnik decyduje sam: dopóki ma dość drewna, oszczędza swoje drzewa dla owoców. Automatyczne leśnictwo nie rusza drzew i nie zmienia twojego wyboru.</li>
   <li><b>Osy.</b> Z czasem na dorosłym drzewie pojawia się gniazdo os <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. Osy <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> krążą nad drzewem i żądlą każdą mrówkę pod nim: robotnik lub architekt ginie od razu, wojownik zostaje ranny. Wysoko w powietrzu osa jest poza zasięgiem — wojownicy gryzą tylko tę, która nurkuje, by użądlić. Dopóki osy żyją, architekci omijają drzewo. Zabij osy wojownikami, a architekci odgryzą gałąź z gniazdem (nawet na drzewie oznaczonym „Leśnictwem”): gniazdo spada i pęka, a jego larwy (po 5 jedzenia) zanoszą do domu robotnicy i architekci. Po kilku minutach może pojawić się nowe gniazdo. Strącone gniazda i zabite osy trafiają do podsumowania partii i do Statystyk, a za pierwsze strącone gniazdo dostajesz osiągnięcie „Gniazdo os”. Osy można wyłączyć w ustawieniach świata (pole „Osy” w grupie „Dzika przyroda”; bez drzew nie ma os).</li>
+  <li>Osa, która przeleci nad pajęczyną, grzęźnie w niej i wisi, ledwie się szarpiąc, aż pająk podejdzie i zamieni ją w kokon — liczy się tak samo jak kokon wojownika. Jeśli pajęczyna się rozpadnie (pająki odeszły), osa odlatuje; wojownicy mogą dobić uwięzioną osę.</li>
   <li>Gdy pod koroną są mrówki, staje się ona półprzezroczysta.</li>
 </ul>
 </section>
@@ -574,7 +575,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
   <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Jeż — żywioły</h3>
   <div class="stats"><span class="hp">niezniszczalny</span><span>zjada robotnice i budowniczych</span><span class="dmg">kolce: wojownik −1</span></div>
-  <p>Gość z krawędzi pola, którego nie da się zabić. Wędruje po całym polu, omijając kamienie, stawy, bagna i gniazda rudych mrówek (strumień przechodzi tylko po mostku), zatrzymuje się i węszy. Robotnicę lub budowniczego w pobliżu goni i zjada; po 3 mrówkach jest syty i przez około 50 sekund na nikogo nie poluje. W swoim mrowisku mrówki są przed nim bezpieczne. Gryziony przez wojowników (na twój rozkaz) zwija się na 4 sekundy w kolczastą kulkę: nic mu się nie dzieje, a każdy wojownik przy nim zostaje pokłuty. Potem ucieka i przez jakiś czas nikogo nie rusza — tak wojownicy mogą go przegonić. Wróg wysyła na niego kilku wojowników, gdy poluje przy jego kolonii. Po 2–3 minutach odchodzi za krawędź pola, a później przychodzi nowy. W ustawieniach świata, w sekcji „Żywioły”: „Jeż” — Mało / Normalnie / Dużo (Dużo: do dwóch naraz i przychodzą częściej). Najedź kursorem na jeża: karta pokaże, czy jest głodny i ile mrówek jeszcze zje, czy syty i za ile zgłodnieje (odliczanie).</p>
+  <p>Gość z krawędzi pola, którego nie da się zabić. Z góry wytycza drogę, omijając kamienie, pagórki, stawy i gniazda rudych mrówek (strumień przechodzi tylko po mostku); przez bagno pełznie wolniej, po pajęczynach i karpach idzie jak zwykle; co jakiś czas zatrzymuje się i węszy. Robotnicę lub budowniczego w pobliżu goni i zjada; po 3 mrówkach jest syty i przez około 50 sekund na nikogo nie poluje. W swoim mrowisku mrówki są przed nim bezpieczne. Gryziony przez wojowników (na twój rozkaz) zwija się na 4 sekundy w kolczastą kulkę: nic mu się nie dzieje, a każdy wojownik przy nim zostaje pokłuty. Potem ucieka i przez jakiś czas nikogo nie rusza — tak wojownicy mogą go przegonić. Wróg wysyła na niego kilku wojowników, gdy poluje przy jego kolonii. Po 2–3 minutach odchodzi za krawędź pola, a później przychodzi nowy. W ustawieniach świata, w sekcji „Żywioły”: „Jeż” — Mało / Normalnie / Dużo (Dużo: do dwóch naraz i przychodzą częściej). Najedź kursorem na jeża: karta pokaże, czy jest głodny i ile mrówek jeszcze zje, czy syty i za ile zgłodnieje (odliczanie).</p>
+  <p>Jeż na nikogo nie zważa — to jemu wszyscy ustępują. Mrówki i zwierzęta omijają go jak toczący się kamień, z zapasem (blisko podchodzą tylko wojownicy wysłani na jeża). Kto znajdzie się na jego drodze, odchodzi: modliszka i strzel odsuwają się trochę na bok; biegacz z młodymi chowa się w norze pod karpą i wychodzi, gdy jeż odejdzie; pająki porzucają pajęczynę (wkrótce znika) i biegną z pajączkami w nowe miejsce — jeśli matka zginie po drodze, jeden z pajączków dorasta i sam plecie pajęczynę. Zwinięty jeż ledwie zauważalnie drga od ukąszeń wojowników.</p>
 
   <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Modliszka — boss</h3>
   <div class="stats"><span class="hp">zdrowie 150</span><span class="dmg">cios w wojowniczkę −8</span><span>nagroda 60 jedzenia</span></div>
@@ -661,7 +663,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="settings">
   <h2><img src="Textures/icon_map.png" alt="">Ustawienia</h2>
   <ul>
-    <li><b>Dźwięk</b> i <b>Muzyka</b> — wł./wył. i głośność w kreskach (co 10%).</li>
+    <li><b>Dźwięk</b> i <b>Muzyka</b> — wł./wył. i głośność suwakiem (płynnie, co 1%).</li>
     <li><b>Przewijanie</b> — szybkość przewijania pola przy krawędzi ekranu i strzałkami: 50% — zwykła, 100% — dwa razy szybciej, 0% — pole nie przewija się przy krawędzi (tylko przeciąganiem).</li>
     <li><b>Pełny ekran</b> — <i>Wł.</i> (domyślnie): gra zajmuje cały ekran; <i>Wył.</i>: w oknie. Przełącza się też <span class="k">Alt</span>+<span class="k">Enter</span>.</li>
     <li><b>Rozdzielczość</b> — dla pełnego ekranu, lista rozwijana do 4K (domyślnie — rozdzielczość pulpitu).</li>
