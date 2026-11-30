@@ -367,12 +367,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <h2><img src="Textures/auto_zones.png" alt="">Automatisation</h2>
   <p>S'achète une fois dans la colonne de droite du panneau Technologie. La plupart s'activent ou se désactivent ensuite avec le bouton <i>Auto / Manuel</i>.</p>
   <div class="cards">
-    <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Zones</h4><p>Les zones de récolte se posent automatiquement autour des ressources.</p><p class="cost">25 nourriture</p></div>
-    <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Sylviculture</h4><p>Une partie des fourrés n'est automatiquement pas récoltée — elle devient du bois.</p><p class="cost">10 bois</p></div>
-    <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Champignonnière</h4><p>Dans les mycéliums de votre moitié, ~40 % des champignons sont laissés — les mycéliums poussent plus vite. Nécessite Nouveau type de ressource I.</p><p class="cost">30 nourriture</p></div>
-    <div class="card"><h4><img src="Textures/auto_build.png" alt="">Construction</h4><p>Éclosion automatique : la colonie fait éclore elle-même les fourmis nécessaires.</p><p class="cost">10 nourriture</p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Attaque</h4><p>Attaque planifiée : la colonie rassemble elle-même des guerrières et attaque quand elle est assez forte.</p><p class="cost">25 nourriture</p></div>
-    <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Pièges</h4><p>Pièges automatiques : les pièges se posent d'eux-mêmes tant qu'il y a des ressources.</p><p class="cost">10 nourriture</p></div>
+    <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Zones</h4><p>Les zones de récolte se posent automatiquement autour des ressources.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Sylviculture</h4><p>Une partie des fourrés n'est automatiquement pas récoltée — elle devient du bois.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Champignonnière</h4><p>Dans les mycéliums de votre moitié, ~40 % des champignons sont laissés — les mycéliums poussent plus vite. Nécessite Nouveau type de ressource I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_build.png" alt="">Construction</h4><p>Éclosion automatique : la colonie fait éclore elle-même les fourmis nécessaires.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Attaque</h4><p>Attaque planifiée : la colonie rassemble elle-même des guerrières et attaque quand elle est assez forte.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Pièges</h4><p>Pièges automatiques : les pièges se posent d'eux-mêmes tant qu'il y a des ressources.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
 
@@ -445,7 +445,6 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Quand le panneau Attaque est fermé, les fourmis en attente retournent au travail.</li>
     <li>Quand la colonie est attaquée, une alarme retentit et la musique passe en mode combat.</li>
   </ul>
-  <figure><img src="help/battle.jpg" alt="Combat"><figcaption>En pleine partie : l'ennemi attaque la colonie à gauche, les éclairs sont des pièges qui explosent.</figcaption></figure>
 </section>
 
 <!-- ===================================================================== -->
@@ -565,15 +564,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
   <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Mante religieuse — le boss</h3>
   <div class="stats"><span class="hp">Santé 150</span><span class="dmg">coup contre guerrière −8</span><span>récompense 60 nourriture</span></div>
-  <div class="side">
-    <div>
-      <p>Leur nombre dépend des réglages du monde : <i>Peu</i> — une, <i>Normal</i> — deux (une sur une petite carte), <i>Beaucoup</i> — deux à quatre.
+  <p>Leur nombre dépend des réglages du monde : <i>Peu</i> — une, <i>Normal</i> — deux (une sur une petite carte), <i>Beaucoup</i> — deux à quatre.
         Elle guette dans la bande neutre, presque invisible dans l'herbe. Elle frappe en un éclair toute fourmi à portée de ses pattes ravisseuses : une ouvrière meurt,
         une guerrière perd 8 de santé. Elle se défend contre tous à la fois — il faut une foule de guerrières. Le camp qui a le plus de guerrières près du corps au moment de sa mort reçoit 60 de nourriture.
         Un piège lui retire 60 de santé. Une mante tuée ne réapparaît pas.</p>
-    </div>
-    <figure><img src="help/mantis.jpg" alt="Mante"><figcaption>Une mante dans l'herbe près d'un mycélium, à côté d'une toile</figcaption></figure>
-  </div>
 
   <h3><img src="Textures/pond_strider_1.png" alt="" style="width:28px;vertical-align:middle"> Gerris</h3>
   <div class="stats"><span class="hp">Santé 20</span><span>fait tomber la charge</span></div>
@@ -585,9 +579,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="redants">
   <h2><img src="Textures/red_ant_1.png" alt="">Fourmis rousses</h2>
   <div class="stats"><span class="hp">fourmi 12</span><span class="hp">nid 250</span><span>neutres</span></div>
-  <div class="side">
-    <div>
-      <p>Une colonie neutre : un nid au centre (<i>Peu</i>), deux en miroir (<i>Normal</i>) ou deux sur chaque moitié (<i>Beaucoup</i>).
+  <p>Une colonie neutre : un nid au centre (<i>Peu</i>), deux en miroir (<i>Normal</i>) ou deux sur chaque moitié (<i>Beaucoup</i>).
         Les rousses ramassent des miettes autour de chez elles et <b>ne touchent personne</b> tant qu'on ne les touche pas.</p>
       <ul>
         <li>Les guerrières qui s'approchent du nid sont seulement chassées — sans guerre.</li>
@@ -602,9 +594,6 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         un autre est choisi). Si plus de la moitié du détachement est tuée en route, les survivantes rentrent. Sur place, les fourmis apportent des brindilles et le nid grandit en 8 stades
         (dans l'infobulle « En construction : N % ») ; le chantier peut être détruit. Achevé, c'est un nid de fourmis rousses ordinaire avec sa propre réserve. Au total,
         il y a au plus 3 / 4 / 5 / 7 nids de rousses sur la carte — de la petite à l'immense, mais toujours au moins deux de plus qu'au début.</p>
-    </div>
-    <figure><img src="help/rednest.jpg" alt="Nid de fourmis rousses"><figcaption>Nid de fourmis rousses</figcaption></figure>
-  </div>
 </section>
 
 <!-- ===================================================================== -->

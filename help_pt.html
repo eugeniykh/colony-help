@@ -367,12 +367,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <h2><img src="Textures/auto_zones.png" alt="">Automação</h2>
   <p>É comprada uma vez na coluna direita do painel Tecnologia. Depois, a maioria se liga e desliga com o botão <i>Auto / Manual</i>.</p>
   <div class="cards">
-    <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Zonas</h4><p>As zonas de coleta são colocadas automaticamente ao redor dos recursos.</p><p class="cost">25 comida</p></div>
-    <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Silvicultura</h4><p>Parte do matagal automaticamente não é coletada — vira madeira.</p><p class="cost">10 madeira</p></div>
-    <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Micocultura</h4><p>Nos micélios da sua metade fica ~40% dos cogumelos — os micélios crescem mais rápido. Requer Novo tipo de recurso I.</p><p class="cost">30 comida</p></div>
-    <div class="card"><h4><img src="Textures/auto_build.png" alt="">Construção</h4><p>Choca automática: a colônia choca sozinha as formigas necessárias.</p><p class="cost">10 comida</p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Ataque</h4><p>Ataque planejado: a colônia reúne guerreiras sozinha e ataca quando está forte o bastante.</p><p class="cost">25 comida</p></div>
-    <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Armadilhas</h4><p>Autoarmadilhas: as armadilhas são colocadas sozinhas enquanto houver recursos.</p><p class="cost">10 comida</p></div>
+    <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Zonas</h4><p>As zonas de coleta são colocadas automaticamente ao redor dos recursos.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Silvicultura</h4><p>Parte do matagal automaticamente não é coletada — vira madeira.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Micocultura</h4><p>Nos micélios da sua metade fica ~40% dos cogumelos — os micélios crescem mais rápido. Requer Novo tipo de recurso I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_build.png" alt="">Construção</h4><p>Choca automática: a colônia choca sozinha as formigas necessárias.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Ataque</h4><p>Ataque planejado: a colônia reúne guerreiras sozinha e ataca quando está forte o bastante.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Armadilhas</h4><p>Autoarmadilhas: as armadilhas são colocadas sozinhas enquanto houver recursos.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
 
@@ -445,7 +445,6 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Com o painel Ataque fechado, as formigas que esperam voltam ao trabalho.</li>
     <li>Quando a colônia é atacada, toca um alarme e a música muda para a de combate.</li>
   </ul>
-  <figure><img src="help/battle.jpg" alt="Combate"><figcaption>No meio da partida: o inimigo ataca a colônia pela esquerda, os clarões são armadilhas explodindo.</figcaption></figure>
 </section>
 
 <!-- ===================================================================== -->
@@ -565,15 +564,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
   <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Louva-a-deus — o chefe</h3>
   <div class="stats"><span class="hp">saúde 150</span><span class="dmg">golpe na guerreira −8</span><span>recompensa 60 comida</span></div>
-  <div class="side">
-    <div>
-      <p>Quantos há, definem os ajustes do mundo: <i>Poucos</i> — um, <i>Normal</i> — dois (num mapa pequeno, um), <i>Muitos</i> — de dois a quatro.
+  <p>Quantos há, definem os ajustes do mundo: <i>Poucos</i> — um, <i>Normal</i> — dois (num mapa pequeno, um), <i>Muitos</i> — de dois a quatro.
         Fica à espreita na faixa neutra, quase invisível na grama. Golpeia como um raio qualquer formiga ao alcance das patas raptoriais: uma operária morre,
         uma guerreira perde 8 de saúde. Defende-se de todas ao redor — é preciso uma multidão de guerreiras. O lado com mais guerreiras junto ao corpo no momento da morte recebe 60 de comida.
         Uma armadilha tira dele 60 de saúde. Um louva-a-deus morto não reaparece.</p>
-    </div>
-    <figure><img src="help/mantis.jpg" alt="Louva-a-deus"><figcaption>Um louva-a-deus na grama junto a um micélio, ao lado uma teia</figcaption></figure>
-  </div>
 
   <h3><img src="Textures/pond_strider_1.png" alt="" style="width:28px;vertical-align:middle"> Alfaiate</h3>
   <div class="stats"><span class="hp">saúde 20</span><span>derruba a carga</span></div>
@@ -585,9 +579,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="redants">
   <h2><img src="Textures/red_ant_1.png" alt="">Formigas ruivas</h2>
   <div class="stats"><span class="hp">formiga 12</span><span class="hp">ninho 250</span><span>neutras</span></div>
-  <div class="side">
-    <div>
-      <p>Uma colônia neutra: um ninho no centro (<i>Poucos</i>), dois espelhados (<i>Normal</i>) ou dois em cada metade (<i>Muitos</i>).
+  <p>Uma colônia neutra: um ninho no centro (<i>Poucos</i>), dois espelhados (<i>Normal</i>) ou dois em cada metade (<i>Muitos</i>).
         As ruivas juntam migalhas ao redor de casa e <b>não mexem com ninguém</b> enquanto ninguém mexer com elas.</p>
       <ul>
         <li>Guerreiras que chegam perto do ninho são apenas enxotadas — sem guerra.</li>
@@ -602,9 +594,6 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         escolhe-se outro). Se mais da metade do destacamento morrer no caminho, as restantes fogem para casa. No local, as formigas trazem gravetos e o ninho cresce em 8 estágios
         (no cartão «Em construção: N%»); a obra pode ser destruída. Pronto, é um ninho de formigas ruivas comum com reserva própria. No total
         há no máximo 3 / 4 / 5 / 7 ninhos de ruivas no mapa — do pequeno ao enorme, mas sempre pelo menos dois a mais do que no início.</p>
-    </div>
-    <figure><img src="help/rednest.jpg" alt="Ninho de formigas ruivas"><figcaption>Ninho de formigas ruivas</figcaption></figure>
-  </div>
 </section>
 
 <!-- ===================================================================== -->

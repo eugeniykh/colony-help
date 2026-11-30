@@ -367,12 +367,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <h2><img src="Textures/auto_zones.png" alt="">Automation</h2>
   <p>Bought once in the right column of the Technology panel. Most can then be switched with the <i>Auto / Manual</i> button.</p>
   <div class="cards">
-    <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Area</h4><p>Gathering areas are placed automatically around resources.</p><p class="cost">25 food</p></div>
-    <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Forestry</h4><p>Part of the thickets is automatically left ungathered — it turns into wood.</p><p class="cost">10 wood</p></div>
-    <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Mushroom farming</h4><p>In the mycelia on your half ~40% of mushrooms are left to grow — the mycelia grow faster. Needs New resource type I.</p><p class="cost">30 food</p></div>
-    <div class="card"><h4><img src="Textures/auto_build.png" alt="">Build</h4><p>Automatic birth: the colony hatches the ants it needs by itself.</p><p class="cost">10 food</p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Attack</h4><p>A premeditated attack: the colony gathers warriors and attacks by itself when it is strong enough.</p><p class="cost">25 food</p></div>
-    <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Traps</h4><p>Auto traps: traps are placed by themselves while there are resources.</p><p class="cost">10 food</p></div>
+    <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Area</h4><p>Gathering areas are placed automatically around resources.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Forestry</h4><p>Part of the thickets is automatically left ungathered — it turns into wood.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Mushroom farming</h4><p>In the mycelia on your half ~40% of mushrooms are left to grow — the mycelia grow faster. Needs New resource type I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_build.png" alt="">Build</h4><p>Automatic birth: the colony hatches the ants it needs by itself.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Attack</h4><p>A premeditated attack: the colony gathers warriors and attacks by itself when it is strong enough.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Traps</h4><p>Auto traps: traps are placed by themselves while there are resources.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
 
@@ -445,7 +445,6 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>When the Attack panel is closed, the ants that waited for orders go back to work.</li>
     <li>If the colony is attacked, an alarm sounds and the music changes to battle music.</li>
   </ul>
-  <figure><img src="help/battle.jpg" alt="Battle"><figcaption>A game at its height: the enemy attacks the colony on the left, the flashes are exploding traps.</figcaption></figure>
 </section>
 
 <!-- ===================================================================== -->
@@ -565,15 +564,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
   <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Praying mantis — the boss</h3>
   <div class="stats"><span class="hp">health 150</span><span class="dmg">strike to a warrior −8</span><span>reward 60 food</span></div>
-  <div class="side">
-    <div>
-      <p>How many there are is set in the World settings: <i>Few</i> — one, <i>Normal</i> — two (one on a small map), <i>Many</i> — two to four.
+  <p>How many there are is set in the World settings: <i>Few</i> — one, <i>Normal</i> — two (one on a small map), <i>Many</i> — two to four.
         It lies in ambush in the neutral strip, almost blending with the grass. It strikes any ant within reach of its forelegs like lightning: a worker dies,
         a warrior loses 8 health. It fights back against everyone around — you need a crowd of warriors. The side with more warriors at the body when it dies gets 60 food.
         A trap takes 60 of its health. A killed mantis does not appear again.</p>
-    </div>
-    <figure><img src="help/mantis.jpg" alt="Praying mantis"><figcaption>A mantis in the grass by a mycelium, a web nearby</figcaption></figure>
-  </div>
 
   <h3><img src="Textures/pond_strider_1.png" alt="" style="width:28px;vertical-align:middle"> Water strider</h3>
   <div class="stats"><span class="hp">health 20</span><span>knocks the load out</span></div>
@@ -585,9 +579,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="redants">
   <h2><img src="Textures/red_ant_1.png" alt="">Red ants</h2>
   <div class="stats"><span class="hp">ant 12</span><span class="hp">nest 250</span><span>neutral</span></div>
-  <div class="side">
-    <div>
-      <p>A neutral colony: one nest in the centre (<i>Few</i>), two mirrored (<i>Normal</i>) or two on each half (<i>Many</i>).
+  <p>A neutral colony: one nest in the centre (<i>Few</i>), two mirrored (<i>Normal</i>) or two on each half (<i>Many</i>).
         The red ants gather crumbs around their home and <b>touch no one</b> until they are touched.</p>
       <ul>
         <li>Warriors that come right up to the nest are simply driven away — no war.</li>
@@ -602,9 +594,6 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         another one is chosen). If more than half of the squad is killed on the way, the rest run home. On the spot the ants carry twigs, and the nest grows in 8 stages
         (the hint shows "Building: N%"); the building can be destroyed. A finished one is an ordinary red ants' nest with its own stores. In all there are
         no more than 3 / 4 / 5 / 7 red nests on the map — from a small to a huge map, but always at least two more than at the start.</p>
-    </div>
-    <figure><img src="help/rednest.jpg" alt="Red ants' nest"><figcaption>Red ants' nest</figcaption></figure>
-  </div>
 </section>
 
 <!-- ===================================================================== -->

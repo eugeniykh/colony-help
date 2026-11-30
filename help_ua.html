@@ -367,12 +367,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <h2><img src="Textures/auto_zones.png" alt="">Автоматизатори</h2>
   <p>Купуються один раз у правій колонці панелі «Технології». Більшість потім вмикається/вимикається кнопкою <i>Авто / Вручну</i>.</p>
   <div class="cards">
-    <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Зони</h4><p>Зони збору розставляються автоматично навколо ресурсів.</p><p class="cost">25 їжі</p></div>
-    <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Лісівництво</h4><p>Частина заростей автоматично не збирається — вони перетворюються на деревину.</p><p class="cost">10 деревини</p></div>
-    <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Грибництво</h4><p>У грибницях на вашій половині ~40% грибів лишають рости — грибниці ростуть швидше. Потрібен «Новий тип ресурсів» I.</p><p class="cost">30 їжі</p></div>
-    <div class="card"><h4><img src="Textures/auto_build.png" alt="">Будувати</h4><p>Автонародження: колонія сама вирощує потрібних мурах.</p><p class="cost">10 їжі</p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Атака</h4><p>Спланована атака: колонія сама збирає воїнів і нападає, коли сил досить.</p><p class="cost">25 їжі</p></div>
-    <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Пастки</h4><p>Автопастки: пастки ставляться самі, поки є ресурси.</p><p class="cost">10 їжі</p></div>
+    <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Зони</h4><p>Зони збору розставляються автоматично навколо ресурсів.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Лісівництво</h4><p>Частина заростей автоматично не збирається — вони перетворюються на деревину.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Грибництво</h4><p>У грибницях на вашій половині ~40% грибів лишають рости — грибниці ростуть швидше. Потрібен «Новий тип ресурсів» I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_build.png" alt="">Будувати</h4><p>Автонародження: колонія сама вирощує потрібних мурах.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Атака</h4><p>Спланована атака: колонія сама збирає воїнів і нападає, коли сил досить.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Пастки</h4><p>Автопастки: пастки ставляться самі, поки є ресурси.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
 
@@ -445,7 +445,6 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Коли панель «Атака» закрита, мурахи, що чекали наказу, повертаються до роботи.</li>
     <li>Якщо на колонію нападають, лунає тривога, а музика змінюється на бойову.</li>
   </ul>
-  <figure><img src="help/battle.jpg" alt="Бій"><figcaption>Розпал партії: суперник атакує колонію ліворуч, спалахи — пастки, що вибухнули.</figcaption></figure>
 </section>
 
 <!-- ===================================================================== -->
@@ -565,15 +564,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
   <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Богомол — бос</h3>
   <div class="stats"><span class="hp">здоров'я 150</span><span class="dmg">удар воїну −8</span><span>нагорода 60 їжі</span></div>
-  <div class="side">
-    <div>
-      <p>Скільки їх на мапі, задається в налаштуваннях світу: <i>Мало</i> — один, <i>Звичайно</i> — два (на малій мапі один), <i>Багато</i> — від двох до чотирьох.
+  <p>Скільки їх на мапі, задається в налаштуваннях світу: <i>Мало</i> — один, <i>Звичайно</i> — два (на малій мапі один), <i>Багато</i> — від двох до чотирьох.
         Сидить у засідці в нейтральній смузі, майже зливаючись із травою. Будь-яку мураху в межах передніх лап б'є блискавично: робітник гине,
         воїн утрачає 8 здоров'я. Відбивається від усіх довкола — потрібен натовп воїнів. Сторона, чиїх воїнів біля тіла більше в момент загибелі, отримує 60 їжі.
         Пастка знімає йому 60 здоров'я. Убитий богомол більше не з'являється.</p>
-    </div>
-    <figure><img src="help/mantis.jpg" alt="Богомол"><figcaption>Богомол у траві біля грибниці, поруч павутина</figcaption></figure>
-  </div>
 
   <h3><img src="Textures/pond_strider_1.png" alt="" style="width:28px;vertical-align:middle"> Водомірка</h3>
   <div class="stats"><span class="hp">здоров'я 20</span><span>вибиває ношу</span></div>
@@ -585,9 +579,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="redants">
   <h2><img src="Textures/red_ant_1.png" alt="">Руді мурахи</h2>
   <div class="stats"><span class="hp">мураха 12</span><span class="hp">мурашник 250</span><span>нейтральні</span></div>
-  <div class="side">
-    <div>
-      <p>Нейтральна колонія: один мурашник у центрі (<i>Мало</i>), два дзеркально (<i>Звичайно</i>) або по два на кожній половині (<i>Багато</i>).
+  <p>Нейтральна колонія: один мурашник у центрі (<i>Мало</i>), два дзеркально (<i>Звичайно</i>) або по два на кожній половині (<i>Багато</i>).
         Руді збирають крихти довкола дому й <b>нікого не чіпають</b>, поки не зачеплять їх.</p>
       <ul>
         <li>Воїнів, що підійшли впритул до мурашника, просто відганяють — без війни.</li>
@@ -602,9 +594,6 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         вибирається інше). Якщо дорогою вбито більше половини загону, решта тікає додому. На місці мурахи носять прутики, і мурашник росте за 8 стадій
         (у підказці — «Будується: N%»); будову можна зруйнувати. Готовий — звичайний мурашник рудих зі своїм запасом. Загалом мурашників рудих на мапі
         не більше 3 / 4 / 5 / 7 — від малої до величезної мапи, але завжди щонайменше на два більше, ніж було на початку.</p>
-    </div>
-    <figure><img src="help/rednest.jpg" alt="Мурашник рудих"><figcaption>Мурашник рудих</figcaption></figure>
-  </div>
 </section>
 
 <!-- ===================================================================== -->

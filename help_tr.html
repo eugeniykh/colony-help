@@ -367,12 +367,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <h2><img src="Textures/auto_zones.png" alt="">Otomasyon</h2>
   <p>Teknoloji panelinin sağ sütunundan bir kez satın alınır. Çoğu daha sonra <i>Oto / Elle</i> düğmesiyle açılıp kapatılır.</p>
   <div class="cards">
-    <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Alanlar</h4><p>Toplama alanları kaynakların çevresine otomatik kurulur.</p><p class="cost">25 yiyecek</p></div>
-    <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Ormancılık</h4><p>Çalılığın bir kısmı otomatik olarak toplanmaz — oduna dönüşür.</p><p class="cost">10 odun</p></div>
-    <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Mantarcılık</h4><p>Kendi yarındaki misellerde mantarların ~%40'ı bırakılır — miseller daha hızlı büyür. Yeni kaynak türü I gerekir.</p><p class="cost">30 yiyecek</p></div>
-    <div class="card"><h4><img src="Textures/auto_build.png" alt="">İnşaat</h4><p>Otomatik çıkarma: koloni gereken karıncaları kendisi çıkarır.</p><p class="cost">10 yiyecek</p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Saldırı</h4><p>Planlı saldırı: koloni kendisi savaşçı toplar ve yeterince güçlüyken saldırır.</p><p class="cost">25 yiyecek</p></div>
-    <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Tuzaklar</h4><p>Oto-tuzaklar: kaynak olduğu sürece tuzaklar kendiliğinden kurulur.</p><p class="cost">10 yiyecek</p></div>
+    <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Alanlar</h4><p>Toplama alanları kaynakların çevresine otomatik kurulur.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Ormancılık</h4><p>Çalılığın bir kısmı otomatik olarak toplanmaz — oduna dönüşür.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Mantarcılık</h4><p>Kendi yarındaki misellerde mantarların ~%40'ı bırakılır — miseller daha hızlı büyür. Yeni kaynak türü I gerekir.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_build.png" alt="">İnşaat</h4><p>Otomatik çıkarma: koloni gereken karıncaları kendisi çıkarır.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Saldırı</h4><p>Planlı saldırı: koloni kendisi savaşçı toplar ve yeterince güçlüyken saldırır.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Tuzaklar</h4><p>Oto-tuzaklar: kaynak olduğu sürece tuzaklar kendiliğinden kurulur.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
 
@@ -445,7 +445,6 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Saldırı paneli kapalıyken bekleyen karıncalar işe döner.</li>
     <li>Koloniye saldırıldığında alarm çalar ve müzik savaş müziğine geçer.</li>
   </ul>
-  <figure><img src="help/battle.jpg" alt="Savaş"><figcaption>Oyunun ortasında: düşman koloniye soldan saldırıyor, parlamalar patlayan tuzaklar.</figcaption></figure>
 </section>
 
 <!-- ===================================================================== -->
@@ -565,15 +564,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
   <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Peygamberdevesi — boss</h3>
   <div class="stats"><span class="hp">sağlık 150</span><span class="dmg">savaşçıya darbe −8</span><span>ödül 60 yiyecek</span></div>
-  <div class="side">
-    <div>
-      <p>Kaç tane olacağını dünya ayarları belirler: <i>Az</i> — bir, <i>Normal</i> — iki (küçük haritada bir), <i>Çok</i> — ikiden dörde.
+  <p>Kaç tane olacağını dünya ayarları belirler: <i>Az</i> — bir, <i>Normal</i> — iki (küçük haritada bir), <i>Çok</i> — ikiden dörde.
         Tarafsız şeritte, çimenin içinde neredeyse görünmez halde pusuda bekler. Kıskaç bacaklarının menzilindeki her karıncaya şimşek gibi vurur: bir işçi ölür,
         bir savaşçı 8 sağlık kaybeder. Etrafındaki herkese karşı aynı anda savunur — kalabalık bir savaşçı sürüsü gerekir. Öldüğü anda bedeninin yanında daha çok savaşçısı olan taraf 60 yiyecek alır.
         Bir tuzak ondan 60 sağlık götürür. Öldürülen peygamberdevesi bir daha çıkmaz.</p>
-    </div>
-    <figure><img src="help/mantis.jpg" alt="Peygamberdevesi"><figcaption>Bir miselin yanında çimenlerde bir peygamberdevesi, yanında bir ağ</figcaption></figure>
-  </div>
 
   <h3><img src="Textures/pond_strider_1.png" alt="" style="width:28px;vertical-align:middle"> Su örümceği</h3>
   <div class="stats"><span class="hp">sağlık 20</span><span>yükü düşürür</span></div>
@@ -585,9 +579,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="redants">
   <h2><img src="Textures/red_ant_1.png" alt="">Kızıl karıncalar</h2>
   <div class="stats"><span class="hp">karınca 12</span><span class="hp">yuva 250</span><span>tarafsız</span></div>
-  <div class="side">
-    <div>
-      <p>Tarafsız bir koloni: ortada bir yuva (<i>Az</i>), ayna simetrisiyle iki (<i>Normal</i>) ya da her yarıda ikişer (<i>Çok</i>).
+  <p>Tarafsız bir koloni: ortada bir yuva (<i>Az</i>), ayna simetrisiyle iki (<i>Normal</i>) ya da her yarıda ikişer (<i>Çok</i>).
         Kızıllar evlerinin çevresinde kırıntı toplar ve kimse onlara dokunmadıkça <b>kimseye dokunmaz</b>.</p>
       <ul>
         <li>Yuvaya yaklaşan savaşçılar yalnızca kovalanır — savaş olmadan.</li>
@@ -602,9 +594,6 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         başkası seçilir). Yolda birliğin yarısından fazlası öldürülürse kalanlar eve kaçar. Varınca karıncalar çubuk taşır ve yuva 8 evrede büyür
         (kartta «İnşa ediliyor: %N»); inşaat yıkılabilir. Bitince kendi erzakı olan sıradan bir kızıl karınca yuvasıdır. Toplamda
         haritada en fazla 3 / 4 / 5 / 7 kızıl yuvası olur — küçükten devasa haritaya; ama her zaman başlangıçtakinden en az iki fazla.</p>
-    </div>
-    <figure><img src="help/rednest.jpg" alt="Kızıl karınca yuvası"><figcaption>Kızıl karınca yuvası</figcaption></figure>
-  </div>
 </section>
 
 <!-- ===================================================================== -->

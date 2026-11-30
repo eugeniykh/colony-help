@@ -367,12 +367,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <h2><img src="Textures/auto_zones.png" alt="">Automatización</h2>
   <p>Se compra una vez en la columna derecha del panel Tecnología. Después, la mayoría se activa y desactiva con el botón <i>Auto / Manual</i>.</p>
   <div class="cards">
-    <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Zonas</h4><p>Las zonas de recogida se colocan automáticamente alrededor de los recursos.</p><p class="cost">25 comida</p></div>
-    <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Silvicultura</h4><p>Parte de la espesura automáticamente no se recoge — se convierte en madera.</p><p class="cost">10 madera</p></div>
-    <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Micocultura</h4><p>En los micelios de tu mitad se deja ~40 % de las setas — los micelios crecen más rápido. Requiere Nuevo tipo de recurso I.</p><p class="cost">30 comida</p></div>
-    <div class="card"><h4><img src="Textures/auto_build.png" alt="">Construcción</h4><p>Incubación automática: la colonia incuba sola las hormigas necesarias.</p><p class="cost">10 comida</p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Ataque</h4><p>Ataque planificado: la colonia reúne guerreras sola y ataca cuando es lo bastante fuerte.</p><p class="cost">25 comida</p></div>
-    <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Trampas</h4><p>Autotrampas: las trampas se colocan solas mientras haya recursos.</p><p class="cost">10 comida</p></div>
+    <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Zonas</h4><p>Las zonas de recogida se colocan automáticamente alrededor de los recursos.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Silvicultura</h4><p>Parte de la espesura automáticamente no se recoge — se convierte en madera.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Micocultura</h4><p>En los micelios de tu mitad se deja ~40 % de las setas — los micelios crecen más rápido. Requiere Nuevo tipo de recurso I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_build.png" alt="">Construcción</h4><p>Incubación automática: la colonia incuba sola las hormigas necesarias.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Ataque</h4><p>Ataque planificado: la colonia reúne guerreras sola y ataca cuando es lo bastante fuerte.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Trampas</h4><p>Autotrampas: las trampas se colocan solas mientras haya recursos.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
 
@@ -445,7 +445,6 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Si el panel Ataque está cerrado, las hormigas que esperan vuelven al trabajo.</li>
     <li>Cuando atacan la colonia suena una alarma y la música cambia a la de combate.</li>
   </ul>
-  <figure><img src="help/battle.jpg" alt="Combate"><figcaption>En plena partida: el enemigo ataca la colonia por la izquierda, los destellos son trampas que estallan.</figcaption></figure>
 </section>
 
 <!-- ===================================================================== -->
@@ -565,15 +564,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
   <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Mantis religiosa — el jefe</h3>
   <div class="stats"><span class="hp">salud 150</span><span class="dmg">golpe a guerrera −8</span><span>recompensa 60 comida</span></div>
-  <div class="side">
-    <div>
-      <p>Cuántas hay lo deciden los ajustes del mundo: <i>Pocos</i> — una, <i>Normal</i> — dos (en un mapa pequeño, una), <i>Muchos</i> — de dos a cuatro.
+  <p>Cuántas hay lo deciden los ajustes del mundo: <i>Pocos</i> — una, <i>Normal</i> — dos (en un mapa pequeño, una), <i>Muchos</i> — de dos a cuatro.
         Acecha en la franja neutral, casi invisible en la hierba. Golpea como un rayo a cualquier hormiga al alcance de sus patas prensoras: una obrera muere,
         una guerrera pierde 8 de salud. Se defiende de todas a la vez — hace falta una multitud de guerreras. El bando con más guerreras junto al cuerpo en el momento de su muerte recibe 60 de comida.
         Una trampa le quita 60 de salud. Una mantis muerta no vuelve a aparecer.</p>
-    </div>
-    <figure><img src="help/mantis.jpg" alt="Mantis"><figcaption>Una mantis en la hierba junto a un micelio, al lado una telaraña</figcaption></figure>
-  </div>
 
   <h3><img src="Textures/pond_strider_1.png" alt="" style="width:28px;vertical-align:middle"> Zapatero</h3>
   <div class="stats"><span class="hp">salud 20</span><span>tira la carga</span></div>
@@ -585,9 +579,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="redants">
   <h2><img src="Textures/red_ant_1.png" alt="">Hormigas rojas</h2>
   <div class="stats"><span class="hp">hormiga 12</span><span class="hp">nido 250</span><span>neutrales</span></div>
-  <div class="side">
-    <div>
-      <p>Una colonia neutral: un nido en el centro (<i>Pocos</i>), dos en espejo (<i>Normal</i>) o dos en cada mitad (<i>Muchos</i>).
+  <p>Una colonia neutral: un nido en el centro (<i>Pocos</i>), dos en espejo (<i>Normal</i>) o dos en cada mitad (<i>Muchos</i>).
         Las rojas recogen migas alrededor de su casa y <b>no tocan a nadie</b> mientras nadie las toque.</p>
       <ul>
         <li>A las guerreras que se acercan al nido solo las ahuyentan — sin guerra.</li>
@@ -602,9 +594,6 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         se elige otro). Si por el camino matan a más de la mitad del destacamento, las demás huyen a casa. Allí, las hormigas acarrean ramitas y el nido crece en 8 etapas
         (en la ficha «En construcción: N %»); la obra se puede destruir. Una vez terminado, es un nido de hormigas rojas normal con su propia reserva. En total
         hay como máximo 3 / 4 / 5 / 7 nidos de rojas en el mapa — del pequeño al enorme, pero siempre al menos dos más que al principio.</p>
-    </div>
-    <figure><img src="help/rednest.jpg" alt="Nido de hormigas rojas"><figcaption>Nido de hormigas rojas</figcaption></figure>
-  </div>
 </section>
 
 <!-- ===================================================================== -->
