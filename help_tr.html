@@ -366,7 +366,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Ormancılık</h4><p>Çalılığın bir kısmı otomatik olarak toplanmaz — oduna dönüşür.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
     <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Mantarcılık</h4><p>Kendi yarındaki misellerde mantarların ~%40'ı bırakılır — miseller daha hızlı büyür. Yeni kaynak türü I gerekir.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
     <div class="card"><h4><img src="Textures/auto_build.png" alt="">İnşaat</h4><p>Otomatik çıkarma: koloni gereken karıncaları kendisi çıkarır.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Saldırı</h4><p>Planlı saldırı: koloni kendisi savaşçı toplar ve yeterince güçlüyken saldırır.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Saldırı</h4><p>Otomatik saldırı. Saldırı sekmesindeki <b>“Oto”</b> anahtarını açar. Açıkken yaşlılıktan ölmek üzere olan karıncalarınız — işçiler, inşaatçılar ve savaşçılar — öylece ölmez: her şeyi (taşıdıklarını da) bırakıp düşman karıncalarına saldırır. Düşman bunu her zaman yapar.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Tuzaklar</h4><p>Oto-tuzaklar: kaynak olduğu sürece tuzaklar kendiliğinden kurulur. <i>Oto</i> açıkken yanında <b>Tuzak kurma sıklığı</b> kaydırıcısı belirir: sola gittikçe daha seyrek (en solda tuzak kurulmaz), sağa gittikçe daha sık — 7,5 saniyede 1 tuzaktan 0,8 saniyede 1 tuzağa kadar.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
@@ -439,6 +439,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Bir savaşçının sağlığı çevresindeki taç yapraklardan görülür: senin savaşçılarında kırmızı-turuncu, düşmanınkilerde mavi.</li>
     <li>Saldırı paneli kapalıyken bekleyen karıncalar işe döner.</li>
     <li>Koloniye saldırıldığında alarm çalar ve müzik savaş müziğine geçer.</li>
+    <li><b>Otomatik saldırı</b> (Saldırı teknolojisi, Saldırı sekmesinde “Oto” ile açılır): yaşlılıktan ölmeden kısa süre önce her karıncanız — işçi, inşaatçı ya da savaşçı — işini bırakıp düşman karıncalarına saldırmaya koşar, normalden biraz daha hızlı. Teknoloji olmadan yaşlı karıncalar öylece ölür. Düşman otomatik saldırısını her zaman kullanır.</li>
+    <li>Savaşçılar bu teknoloji olmadan da kendilerini savunur: <b>“Herkese saldır”</b> modunda (Mod sekmesi, Birim davranışı) bir savaşçı yakındaki her düşmana kendiliğinden saldırır — bölgede, koloninin yanında, yolda. <b>“Hasat”</b> modunda savaşçılar kendiliğinden saldırmaz. Savaşçıları uzak bir hedefe ya da düşman kolonisine göndermek için Saldırı panelini kullanın ya da onları seçip hedefi gösterin.</li>
   </ul>
 </section>
 

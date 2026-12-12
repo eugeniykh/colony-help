@@ -366,7 +366,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Silvicultura</h4><p>Parte de la espesura automáticamente no se recoge — se convierte en madera.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
     <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Micocultura</h4><p>En los micelios de tu mitad se deja ~40 % de las setas — los micelios crecen más rápido. Requiere Nuevo tipo de recurso I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
     <div class="card"><h4><img src="Textures/auto_build.png" alt="">Construcción</h4><p>Incubación automática: la colonia incuba sola las hormigas necesarias.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Ataque</h4><p>Ataque planificado: la colonia reúne guerreras sola y ataca cuando es lo bastante fuerte.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Ataque</h4><p>Ataque automático. Desbloquea el interruptor <b>«Auto»</b> de la pestaña Ataque. Cuando está activado, tus hormigas a punto de morir de vejez —obreras, constructoras y guerreras— no mueren sin más: lo sueltan todo (también la carga) y se lanzan contra las hormigas enemigas. El enemigo siempre lo hace.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Trampas</h4><p>Autotrampas: las trampas se colocan solas mientras haya recursos. Con <i>Auto</i> activado aparece al lado el control <b>Frecuencia de colocar trampas</b>: más a la izquierda, más raro (en el extremo izquierdo no se ponen trampas); más a la derecha, más a menudo — de 1 trampa cada 7,5 s a 1 trampa cada 0,8 s.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
@@ -439,6 +439,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>La salud de una guerrera se ve en los pétalos que la rodean: rojo anaranjados en tus guerreras, azules en las del enemigo.</li>
     <li>Si el panel Ataque está cerrado, las hormigas que esperan vuelven al trabajo.</li>
     <li>Cuando atacan la colonia suena una alarma y la música cambia a la de combate.</li>
+    <li><b>Ataque automático</b> (tecnología Ataque, se activa con «Auto» en la pestaña Ataque): poco antes de morir de vejez, cualquiera de tus hormigas —obrera, constructora o guerrera— deja su trabajo y corre a atacar a las hormigas enemigas, algo más rápido de lo normal. Sin la tecnología, las hormigas viejas simplemente mueren. El enemigo usa siempre su ataque automático.</li>
+    <li>Las guerreras se defienden también sin esta tecnología: en el modo <b>«Atacar a todos»</b> (pestaña Modo, Conducta de unidades) una guerrera ataca por sí sola a cualquier enemigo cercano: en una zona, junto a la colonia, por el camino. En el modo <b>«Cosecha»</b> las guerreras no atacan por sí solas. Para enviar guerreras a un objetivo lejano o a la colonia enemiga, usa el panel Ataque o selecciónalas y señala el objetivo.</li>
   </ul>
 </section>
 

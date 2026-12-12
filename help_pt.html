@@ -366,7 +366,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Silvicultura</h4><p>Parte do matagal automaticamente não é coletada — vira madeira.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
     <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Micocultura</h4><p>Nos micélios da sua metade fica ~40% dos cogumelos — os micélios crescem mais rápido. Requer Novo tipo de recurso I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
     <div class="card"><h4><img src="Textures/auto_build.png" alt="">Construção</h4><p>Choca automática: a colônia choca sozinha as formigas necessárias.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Ataque</h4><p>Ataque planejado: a colônia reúne guerreiras sozinha e ataca quando está forte o bastante.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Ataque</h4><p>Ataque automático. Libera o interruptor <b>“Auto”</b> da aba Ataque. Quando está ligado, suas formigas prestes a morrer de velhice — operárias, construtoras e guerreiras — não morrem simplesmente: largam tudo (inclusive a carga) e partem para cima das formigas inimigas. O inimigo sempre faz isso.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Armadilhas</h4><p>Autoarmadilhas: as armadilhas são colocadas sozinhas enquanto houver recursos. Com <i>Auto</i> ligado, aparece ao lado o controle <b>Frequência de pôr armadilhas</b>: mais à esquerda, mais raro (no extremo esquerdo as armadilhas não são postas); mais à direita, mais vezes — de 1 armadilha a cada 7,5 s a 1 armadilha a cada 0,8 s.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
@@ -439,6 +439,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>A saúde de uma guerreira aparece nas pétalas ao seu redor: vermelho-alaranjadas nas suas guerreiras, azuis nas do inimigo.</li>
     <li>Com o painel Ataque fechado, as formigas que esperam voltam ao trabalho.</li>
     <li>Quando a colônia é atacada, toca um alarme e a música muda para a de combate.</li>
+    <li><b>Ataque automático</b> (tecnologia Ataque, ligado com “Auto” na aba Ataque): pouco antes de morrer de velhice, qualquer formiga sua — operária, construtora ou guerreira — larga o trabalho e corre para atacar as formigas inimigas, um pouco mais rápido que o normal. Sem a tecnologia, as formigas velhas simplesmente morrem. O inimigo sempre usa seu ataque automático.</li>
+    <li>As guerreiras se defendem mesmo sem essa tecnologia: no modo <b>“Atacar todos”</b> (aba Modo, Conduta das unidades) uma guerreira ataca sozinha qualquer inimigo por perto — numa zona, junto à colônia, no caminho. No modo <b>“Colheita”</b> as guerreiras não atacam sozinhas. Para mandar guerreiras a um alvo distante ou à colônia inimiga, use o painel Ataque ou selecione-as e aponte o alvo.</li>
   </ul>
 </section>
 
