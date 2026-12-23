@@ -68,6 +68,7 @@ h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 16px;
   font: 700 28px/1.15 var(--title); letter-spacing: 1px; color: var(--wood-d); }
 h2 img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
 h3 { font: 700 19px var(--title); color: #7a3d10; margin: 22px 0 8px; letter-spacing: .5px; }
+h4 { font: 700 16px var(--title); color: #7a3d10; margin: 14px 0 6px; letter-spacing: .5px; }
 p { margin: 0 0 10px; }
 a { color: #8a3d0c; }
 ul { margin: 6px 0 12px; padding-left: 22px; }
@@ -94,6 +95,7 @@ figure img:hover { transform: scale(1.01); }
 figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; font-style: italic; text-align: center; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: start; }
 .side { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.side > :only-child { grid-column: 1 / -1; }   /* (no picture beside it: the whole width) */
 
 /* ---------- cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 10px 0 6px; }
@@ -154,7 +156,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#start"><img src="Textures/icon_difficulty.png" alt="">Inicio de partida</a>
   <a href="#ui"><img src="Textures/icon_mode.png" alt="">Interfaz</a>
   <a href="#res"><img src="Textures/order_gather_food_1.png" alt="">Recursos</a>
-  <a href="#units"><img src="Textures/sect_work_a.png" alt="">Unidades</a>
+  <a href="#units"><img src="Textures/ant_work_0.png" alt="">Unidades</a>
   <a href="#build"><img src="Textures/sklad.png" alt="">Edificios y trampas</a>
   <a href="#tech"><img src="Textures/tech_dna.png" alt="">Investigación</a>
   <a href="#auto"><img src="Textures/auto_zones.png" alt="">Automatización</a>
@@ -166,8 +168,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#trees"><img src="Textures/tree_oak_full.png" alt="">Árboles</a>
   <a href="#mush"><img src="Textures/mushroom_3.png" alt="">Setas</a>
   <a href="#fauna"><img src="Textures/fauna_spider_1.png" alt="">Vida salvaje</a>
-  <a href="#redants"><img src="Textures/red_ant_1.png" alt="">Hormigas rojas</a>
-  <a href="#enemy"><img src="Textures/sect_warr_a.png" alt="">El enemigo</a>
+  <a href="#redants"><img src="Textures/red_walk_0.png" alt="">Hormigas rojas</a>
+  <a href="#enemy"><img src="Textures/ant_warr_0.png" alt="">El enemigo</a>
   <a href="#result"><img src="Textures/icon_win.png" alt="">Resultados y gráficos</a>
   <a href="#settings"><img src="Textures/icon_map.png" alt="">Ajustes</a>
   <a href="#keys"><img src="Textures/backspace.png" alt="">Teclas rápidas</a>
@@ -186,7 +188,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li><b>Victoria</b> — al enemigo no le queda ninguna obrera (incluidos los huevos de la incubadora) y tiene menos de 5 de comida, así que no puede incubar una nueva.</li>
     <li><b>Derrota</b> — lo mismo le ha pasado a tu colonia.</li>
-    <li>Los edificios no se pueden destruir: las colonias solo matan las hormigas de la otra.</li>
+    <li>Los edificios no son eternos: los almacenes y los puentes se pueden derribar (ver <a href="#build">«Edificios y trampas»</a>), pero la partida la deciden solo las hormigas.</li>
   </ul>
 </section>
 
@@ -204,8 +206,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         en mejoras y almacenes solo gasta lo que tiene por encima de tus reservas. Así, la victoria más rápida no se consigue con una carga temprana.</p>
       <p>Durante una partida, el menú muestra también <b>Continuar</b> y <b>Reintentar</b> (el mismo mapa desde el principio). Además están las <b>Estadísticas</b> — tus contadores
         de todas las partidas — y las <b>Clasificaciones</b> de Steam de las victorias más rápidas.</p>
+      <p>Tras elegir el modo se abre la pantalla de ajustes de la partida; el juego empieza con <b>Empezar</b>. La elección se guarda.</p>
       <p>¿No te gusta cómo están colocados los objetos? Justo después de empezar, mientras abajo se ve la pista (unos 10 segundos tras aparecer el mapa), pulsa <span class="k">R</span>: piedras, pantanos, estanques, árboles, cuevas y criaturas desaparecen al revés y se colocan de nuevo; los hormigueros se quedan donde están. No es lo mismo que «Reintentar», que repite el mismo mapa.</p>
-      <p>Después se abre la pantalla de ajustes de la partida; el juego empieza con <b>Empezar</b>. La elección se guarda.</p>
   <h3>Dificultad</h3>
   <p>La dificultad solo cambia al rival del ordenador:</p>
   <p>En todos los niveles primero se defiende: parte de los guerreros siempre se queda en casa, vigila sus zonas y protege a sus hormigas de los depredadores; solo atacan los guerreros sobrantes, cuando hay suficientes.</p>
@@ -218,7 +220,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   </table>
   <h3>Mapa y visibilidad</h3>
   <ul>
-    <li><b>Mapa</b>: Pequeño (800×600), Mediano (1152×864), Grande (1440×1080), Enorme (1728×1296). En un mapa mayor hay proporcionalmente más piedras, pantanos y hierba.</li>
+    <li><b>Mapa</b>: Pequeño (800×600), Mediano (1152×864), Grande (1440×1080), Enorme (1728×1296), Gigante (3840×2880). En un mapa mayor hay proporcionalmente más piedras, pantanos y hierba.</li>
+    <li><b>Mapa gigante</b> — casi 5 veces mayor que el Enorme y pensado para una exploración larga: tiene el triple de cuevas, árboles, caracoles, erizos, estanques, pantanos, mantis y otros habitantes. Se juega solo con zoom — «Mapa completo visible» no está disponible en él. Abajo a la derecha aparece un minimapa: en verde — tus hormigas (los guerreros más grandes), almacenes (cuadrados) y hormiguero (anillo); en rojo — los enemigos que ves ahora; el marco claro es lo que hay en pantalla. Un clic o arrastrar sobre el minimapa lleva la cámara allí. Cuando abajo aparece el panel de texto, el minimapa sube por encima. El minimapa también muestra los estanques, el arroyo con sus canales y, cuando llueve, los charcos; la flecha naranja indica desde dónde vendrá la maniobra. El minimapa siempre queda por encima de las pistas (bajo el menú de pausa) y, mientras el cursor está sobre él, no se muestran pistas ni siluetas de colocación del campo.</li>
     <li><b>Niebla de guerra</b> — solo se ve lo que está cerca de tu hormiguero, tus almacenes y tus hormigas. El terreno explorado queda semivisible; un hormiguero enemigo encontrado y sus almacenes permanecen en el mapa. Las explosiones y efectos en la niebla no se ven. Cada nivel de Salto genético amplía el alcance de visión.</li>
     <li><b>Mapa completo visible</b> — con la rueda se puede alejar hasta ver todo el campo. Sin esta opción, no más allá de 800×600 — el campo se desplaza.</li>
   </ul>
@@ -241,20 +244,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li><b>Construir</b> — incubar hormigas y edificios.</li>
     <li><b>Tecnología</b> — mejoras, automatización y trampas (tras construir el laboratorio).</li>
     <li><span class="res"><img src="Textures/eda_1.png" alt=""></span> <b>Comida</b> y <span class="res"><img src="Textures/der_1.png" alt=""></span> <b>Madera</b> — tus reservas.</li>
-    <li><b>Zona</b> — dibujar zonas de recogida: <b>On</b> — añadir, <b>Off</b>; teclas <span class="k">=</span> / <span class="k">-</span>.</li>
+    <li><b>Zona</b> — dibujar zonas de recogida: el interruptor junto al botón elige si añadir zonas o borrarlas; teclas <span class="k">=</span> / <span class="k">-</span>.</li>
     <li><b>Ataque</b> — panel de órdenes y ataque. <b>Modo</b> — silvicultura, micocultura y conducta de unidades.</li>
-    <li>A la derecha — el tiempo de juego. Abajo — la línea de pistas y el panel de hormigas seleccionadas.</li>
+    <li>A la derecha — el tiempo de juego; un clic en él pausa el juego (o <span class="k">Espacio</span>). Los botones ‹ › junto al reloj o las teclas <span class="k">[</span> y <span class="k">]</span> cambian la velocidad: ×1, ×2, ×3, ×4. El reloj sigue el tiempo del juego: en pausa se detiene y acelerado corre más rápido. Acelerar y pausar no afectan a las clasificaciones: cuentan el tiempo de juego. La placa entre los botones muestra la velocidad (›, ››, ›››, ››››) o la pausa ‖. En pausa el campo se oscurece y no acepta órdenes; para volver al juego pulsa <span class="k">Espacio</span>, haz clic en el reloj o en el botón ▶ abajo de la pantalla. Abajo — la línea de pistas y el panel de hormigas seleccionadas.</li>
   </ul>
   <h3>Cámara</h3>
   <ul>
     <li>Rueda — acercar/alejar hacia el cursor (hasta 2,5×).</li>
-    <li>Botón derecho mantenido — arrastrar el campo («agarrar y tirar»); un clic derecho breve sigue cancelando la selección.</li>
-    <li>Flechas — desplazar el campo; botón derecho (o central) mantenido — arrastrar el campo.</li>
+    <li>Botón derecho mantenido — arrastrar el campo; un clic derecho breve cancela la selección.</li>
+    <li>Flechas — desplazar el campo; el botón central también arrastra el campo.</li>
     <li><span class="k">Home</span> — volver a tu hormiguero.</li>
   </ul>
   <h3>Pistas al pasar el ratón</h3>
   <p>Pasa el cursor sobre una hormiga, planta, seta, trampa, animal u hormiguero — aparece una ficha: salud, edad,
-    crecimiento, maduración, pudrición, carga de la trampa, las reservas de un nido de hormigas rojas, etc.</p>
+    crecimiento, maduración, pudrición, carga de la trampa, las reservas de un nido de hormigas rojas, etc. Sobre el minimapa (mapa Gigante) no aparecen pistas.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -282,16 +285,17 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="units">
-  <h2><img src="Textures/sect_work_a.png" alt="">Unidades</h2>
+  <h2><img src="Textures/ant_work_0.png" alt="">Unidades</h2>
   <p>Las hormigas se incuban en el panel <b>Construir</b>: primero aparece un huevo en la incubadora alrededor del hormiguero (hasta 16 a la vez) y de él sale la hormiga.
      <b>Mayús + tecla</b> encarga 16 hormigas de una vez.</p>
   <table>
         <tr><th>Unidad</th><th>Precio</th><th>Función</th></tr>
-        <tr><td><img src="Textures/sect_work_a.png" alt=""><b>Obrera</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Recoge comida y setas. 1 punto de salud.</td></tr>
-        <tr><td><img src="Textures/sect_arch_a.png" alt=""><b>Constructora</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Recoge madera y juncos. 1 punto de salud. En Nueva partida, ni tú ni el enemigo podéis incubar constructoras durante los primeros 30 segundos desde el inicio (la primera obrera), para que la partida empiece de forma justa; en el modo muchos recursos, enseguida.</td></tr>
-        <tr><td><img src="Textures/sect_warr_a.png" alt=""><b>Guerrera</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Ataque y defensa. Salud 10 (15/20/25 con Guerreras fuertes). Requiere el laboratorio.</td></tr>
+        <tr><td><img src="Textures/ant_work_0.png" alt=""><b>Obrera</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Recoge comida y setas. 1 punto de salud.</td></tr>
+        <tr><td><img src="Textures/ant_arch_0.png" alt=""><b>Constructora</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Recoge madera y juncos. 1 punto de salud.**</td></tr>
+        <tr><td><img src="Textures/ant_warr_0.png" alt=""><b>Guerrera</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Ataque y defensa. Salud 10 (15/20/25 con Guerreras fuertes). Requiere el laboratorio.</td></tr>
       </table>
       <p style="font-size:13px">* Con cada nivel de Guerreras fuertes la guerrera se encarece: 35/15, 45/25, 50/30. La mejora solo se aplica a las guerreras nuevas.</p>
+      <p style="font-size:13px">** En Nueva partida ningún bando puede incubar constructoras durante los primeros 30 segundos tras nacer la primera obrera, para que el inicio sea justo; en el modo muchos recursos se puede enseguida.</p>
   <h3>Límite y edad</h3>
   <ul>
     <li>Como máximo 40 obreras y 40 constructoras; cada almacén sube cada límite en 10. Las guerreras no tienen límite.</li>
@@ -337,6 +341,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Las trampas del enemigo son igual de peligrosas. El enemigo pone trampas a partir de la dificultad Normal.</li>
     <li>La automatización Trampas las coloca sola.</li>
   </ul>
+  <h3>Construir, derribar y reparar</h3>
+  <ul>
+    <li>El laboratorio o el almacén comprados los levantan las <b>constructoras</b>: hasta 10 a la vez, cuantas más, más rápido (una constructora levanta un almacén en unos 100 segundos). Mientras se construye, el edificio va apareciendo por etapas. Una trampa la coloca una constructora.</li>
+    <li><b>Derribar un almacén</b>: selecciona cualquier hormiga y haz clic izquierdo en un almacén propio o en uno enemigo que hayas encontrado. Lo derriban hasta 10 hormigas; una guerrera trabaja por cuatro. La orden se marca con una línea discontinua roja y un anillo rojo con banderita. Un almacén derribado ya no da +10 al límite, y sus ruinas se desvanecen poco a poco.</li>
+    <li><b>Reparar</b>: las constructoras reparan gratis un almacén propio a medio derribar — selecciónalas y haz clic derecho en el almacén (marca amarilla); es tan rápido como construir. El enemigo repara sus almacenes por sí solo.</li>
+    <li>El enemigo también hace incursiones: cuando tiene bastantes guerreras libres (no en el primer minuto), envía cuatro a derribar tu almacén más cercano a él, y tras una incursión espera al menos minuto y medio.</li>
+  </ul>
 </section>
 
 <!-- ===================================================================== -->
@@ -350,7 +361,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><img src="Textures/tech_maneuver.png" alt=""><b>Maniobra</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">70</span></td><td>Desbloquea el tipo de ataque Maniobra — las guerreras rodean al enemigo en arco y atacan por el flanco; más rápido con cada nivel.</td></tr>
     <tr><td><img src="Textures/tech_dna.png" alt=""><b>Salto genético</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">85</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">95</span></td><td>Velocidad de las hormigas ×1,2 / ×1,4 / ×1,6 y alcance de visión en la niebla.</td></tr>
     <tr><td><img src="Textures/tech_swords.png" alt=""><b>Guerreras fuertes</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">30</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">7</span></td><td>Las guerreras nuevas tienen 15 / 20 / 25 de salud en lugar de 10.</td></tr>
-    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Ampliar almacén</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Cría de comida y madera: +5 % / +10 % / +18 % de ingresos de los almacenes.</td></tr>
+    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Ampliar almacén</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Las reservas de comida y madera crecen solas: +5 % / +10 % / +18 % de vez en cuando.</td></tr>
     <tr><td><img src="Textures/tech_depots.png" alt=""><b>Más almacenes</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">30</span> <span class="res"><img src="Textures/der_1.png" alt="">15</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">25</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span> <span class="res"><img src="Textures/der_1.png" alt="">40</span></td><td>+1 almacén por encima de cinco por nivel.</td></tr>
     <tr><td><img src="Textures/tech_mushroom.png" alt=""><b>Nuevo tipo de recurso</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">125</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">180</span></td><td>I — las obreras recogen setas, se pueden poner zonas sobre setas; II — las setas de nuestra mitad crecen un 20 % más rápido; III — crecen un 20 % más.</td></tr>
   </table>
@@ -361,12 +372,14 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="auto">
   <h2><img src="Textures/auto_zones.png" alt="">Automatización</h2>
   <p>Se compra una vez en la columna derecha del panel Tecnología. Después, la mayoría se activa y desactiva con el botón <i>Auto / Manual</i>.</p>
+  <p>Interruptor de un automatizador: <b>«Manual»</b> — pista oscura, botón a la izquierda; <b>«Auto»</b> — pista dorada, botón a la derecha. Un clic lo cambia.</p>
+  <figure style="max-width:452px"><img src="help/auto_switch.png" alt=""><figcaption>Izquierda — «Manual», derecha — «Auto»</figcaption></figure>
   <div class="cards">
     <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Zonas</h4><p>Las zonas de recogida se colocan automáticamente alrededor de los recursos.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Silvicultura</h4><p>Parte de la espesura automáticamente no se recoge — se convierte en madera.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
     <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Micocultura</h4><p>En los micelios de tu mitad se deja ~40 % de las setas — los micelios crecen más rápido. Requiere Nuevo tipo de recurso I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
     <div class="card"><h4><img src="Textures/auto_build.png" alt="">Construcción</h4><p>Incubación automática: la colonia incuba sola las hormigas necesarias.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Ataque</h4><p>Ataque automático. Desbloquea el interruptor <b>«Auto»</b> de la pestaña Ataque. Cuando está activado, tus hormigas a punto de morir de vejez —obreras, constructoras y guerreras— no mueren sin más: lo sueltan todo (también la carga) y se lanzan contra las hormigas enemigas. El enemigo siempre lo hace.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Ataque</h4><p>Ataque automático: las hormigas viejas se lanzan contra el enemigo antes de morir. Se activa con el interruptor <b>«Auto»</b> de la pestaña Ataque; más en <a href="#attack">«Ataque»</a>.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Trampas</h4><p>Autotrampas: las trampas se colocan solas mientras haya recursos. Con <i>Auto</i> activado aparece al lado el control <b>Frecuencia de colocar trampas</b>: más a la izquierda, más raro (en el extremo izquierdo no se ponen trampas); más a la derecha, más a menudo — de 1 trampa cada 7,5 s a 1 trampa cada 0,8 s.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
@@ -383,9 +396,11 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       <ul>
         <li><b>Silvicultura</b> <span class="k">F</span> — marca las plantas que las obreras no tocarán: crecerán hasta convertirse en madera. «+» en el cursor — marcar, «−» — quitar la marca.</li>
         <li><b>Micocultura</b> <span class="k">G</span> — de la misma forma se marcan las setas que no se recogen.</li>
-        <li><b>Conducta de unidades</b>:
-          <ul><li><b>Atacar a todos</b> — las guerreras libres protegen a las obreras: se lanzan contra cualquier animal o enemigo que las haya atacado.</li>
-              <li><b>Cosecha</b> — todas las fuerzas a la recogida de recursos.</li></ul></li>
+      </ul>
+      <h4>Conducta de unidades</h4>
+      <ul>
+        <li><b>Atacar a todos</b> — las guerreras libres protegen a las obreras: se lanzan contra cualquier animal o enemigo que las haya atacado.</li>
+        <li><b>Cosecha</b> — todas las fuerzas a la recogida de recursos.</li>
       </ul>
     </div>
     <figure><img src="help/panel_mode.jpg" alt="Panel Modo"><figcaption>El panel Modo</figcaption></figure>
@@ -412,6 +427,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <div class="card"><h4><img src="Textures/order_gather_food_1.png" alt="">En comida / una seta</h4><p>Las obreras recogen la comida cercana, incluso fuera de las zonas, y la llevan a casa. Una seta, la roen (si las setas están investigadas).</p></div>
     <div class="card"><h4><img src="Textures/order_gather_wood_1.png" alt="">En madera</h4><p>Las constructoras recogen la madera cercana.</p></div>
     <div class="card"><h4><img src="Textures/order_flag_red_1.png" alt="">En un enemigo / un animal</h4><p>Las seleccionadas atacan al objetivo (círculo discontinuo rojo). Si muere, pasan a las crías del nido; si no, esperan.</p></div>
+    <div class="card"><h4><img src="Textures/sklad.png" alt="">En un almacén / un puente</h4><p>Clic izquierdo — las seleccionadas derriban el almacén o el puente (línea discontinua roja). El último puente sobre el arroyo no se puede derribar.</p></div>
+    <div class="card"><h4><img src="Textures/bridge_fixed.png" alt="">Reparar</h4><p>Clic derecho con constructoras seleccionadas — reparar un puente roto o un almacén a medio derribar (línea discontinua amarilla).</p></div>
   </div>
   <p>La mira verde en el cursor muestra adónde se puede enviar a las hormigas. Las hormigas cumplen la orden incluso tras cancelar la selección
      y después vuelven a su trabajo habitual. Los ataques ordenados con clic sobre un enemigo también aparecen en los gráficos.</p>
@@ -428,7 +445,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         <li><b>«‹ 1 ›»</b> — cuántas hormigas enviar (mantener — rápido). Las elegidas se marcan con un anillo.</li>
         <li><b>Ataque</b> — enviar el destacamento.</li>
         <li><b>Tipo de ataque</b>: <i>Directo</i> — de frente; <i>Maniobra</i> — en arco rodeando (requiere la investigación Maniobra).</li>
-        <li><b>Ataque constante</b> — las guerreras se envían sin parar contra el enemigo; el panel sigue abierto y muestra cuántas están «atacando».</li>
+        <li><b>Flecha de maniobra.</b> Con el panel «Ataque» abierto y «Maniobra» elegida, un clic en cualquier punto del campo fija desde dónde atacar: en la mitad enemiga la flecha va al punto del clic; en la tuya, a la línea desde el hormiguero enemigo. No hace falta ver el hormiguero enemigo. Tras el clic queda 2 segundos una flecha-rastro que se desvanece, y en el minimapa la flecha se marca con un icono naranja.</li>
+        <li><b>Ataque constante</b> — las guerreras se envían sin parar contra el enemigo. Mientras está activo, bajo la pestaña «Ataque» se ve una fila: una espada, el signo ∞ (al pasar el ratón: quién ataca a quién) y una cruz que lo desactiva.</li>
       </ul>
     </div>
     <figure><img src="help/panel_attack.jpg" alt="Panel Ataque"><figcaption>El panel Ataque</figcaption></figure>
@@ -441,6 +459,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Cuando atacan la colonia suena una alarma y la música cambia a la de combate.</li>
     <li><b>Ataque automático</b> (tecnología Ataque, se activa con «Auto» en la pestaña Ataque): poco antes de morir de vejez, cualquiera de tus hormigas —obrera, constructora o guerrera— deja su trabajo y corre a atacar a las hormigas enemigas, algo más rápido de lo normal. Sin la tecnología, las hormigas viejas simplemente mueren. El enemigo usa siempre su ataque automático.</li>
     <li>Las guerreras se defienden también sin esta tecnología: en el modo <b>«Atacar a todos»</b> (pestaña Modo, Conducta de unidades) una guerrera ataca por sí sola a cualquier enemigo cercano: en una zona, junto a la colonia, por el camino. En el modo <b>«Cosecha»</b> las guerreras no atacan por sí solas. Para enviar guerreras a un objetivo lejano o a la colonia enemiga, usa el panel Ataque o selecciónalas y señala el objetivo.</li>
+    <li><b>Los guerreros sin órdenes</b> (en cualquier modo — «Cosecha» o «Atacar a todos») atacan solos a las avispas que vuelan sobre tus zonas de recolección y a las hormigas enemigas que derriban tu almacén. El enemigo defiende igual sus zonas y almacenes. En el mapa Gigante los guerreros notan el ataque a un almacén desde más lejos.</li>
   </ul>
 </section>
 
@@ -462,6 +481,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <figure><img src="help/spider.jpg" alt="Telaraña junto a las piedras"><figcaption>Una telaraña junto a las piedras y un estanque del lado enemigo</figcaption></figure>
   </div>
   <p>Hay de uno a cuatro estanques, y ambos bandos reciben los mismos: uno en el centro, los pares en espejo. Si el mapa tiene arroyo, de él salen brazos laterales hacia los estanques cercanos — canales estrechos que desembocan en el estanque (en espejo en ambas mitades). Un canal, como el arroyo, no se puede cruzar: hay que rodear el estanque.</p>
+  <h3>Lluvia</h3>
+  <p>De vez en cuando cae un chaparrón. Antes, la sombra de una nube avanza sobre el campo desde el oeste; bajo el reloj, arriba a la derecha, una cuenta atrás muestra el tiempo hasta la lluvia y, durante ella, hasta su final. Con el chaparrón oscurece; si es fuerte, relampaguea y truena. Las hormigas caminan un 15% más despacio y la lluvia borra los senderos. Los charcos los rodean las hormigas y todas las criaturas.</p>
+  <p>Los estanques y el arroyo se desbordan: la comida de la orilla queda inundada, y una hormiga que se queda demasiado tiempo en agua profunda se ahoga. El agua sale de forma desigual: en unos sitios muy por encima de las orillas, en otros apenas.</p>
+  <p>En lo más alto de la crecida puede arrastrar un puente (y su gemelo en la otra mitad del campo); entonces no se puede cruzar y todos dan la vuelta por los otros puentes (una orilla nunca queda aislada). Lo avisa el mensaje «Puente arrastrado» arriba de la pantalla. Para repararlo, selecciona constructoras y haz clic derecho en él: 20 de madera, hasta 3 constructoras; el enemigo repara los suyos solo.</p>
+  <p>Mientras la tierra está mojada, la hierba y las setas crecen hasta un 40% más rápido. Las avispas vuelven a sus nidos, los escarabajos bombarderos se esconden (fuera del borde del campo o en la madriguera de un carábido) y los caracoles salen del agua tres veces más a menudo.</p>
+  <p>Después de la lluvia los charcos se secan poco a poco y el agua vuelve a su cauce. En los ajustes del mundo, en «Elementos»: «Lluvia» — más o menos cada 8, 5, 3 o 2 minutos; se puede desactivar.</p>
+  <p>Un puente también se puede desmontar: selecciona hormigas y haz clic izquierdo en él — lo desmontan hasta 3 hormigas; una guerrera trabaja por cuatro. El último paso sobre el arroyo no se puede desmontar. Las constructoras reparan gratis un puente a medio desmontar (clic derecho). El enemigo repara sus puentes cuando el agua está en calma.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -470,18 +496,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <div class="row">
     <figure><img src="Textures/cave_peat_open.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
     <figure><img src="Textures/cave_peat_closed.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
+    <figure><img src="Textures/cave_magic_help.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
   </div>
-  <p>En el campo puede haber cuevas (ajustes del mundo: <i>Pocos / Normal / Muchos</i> — 2, 4 o 6, por pares: una en cada mitad). Cada una tiene su aspecto: piedra, tierra negra, arcilla, bajo las raíces, arenisca, caliza, turba; dentro brilla una luz, distinta en cada cueva.</p>
+  <p>En el campo puede haber cuevas (ajustes del mundo: <i>Pocos / Normal / Muchos</i> — 2, 4 o 6, por pares: una en cada mitad). Con un arroyo <i>Normal</i>, <i>Muchos</i> o <i>Abundancia</i>, las cuevas y los nidos de hormigas rojas quedan al otro lado del agua de ambas colonias — en los oasis entre los arroyos, más allá del terreno de las colonias: los lugares más peligrosos y más ricos del mapa. Cada una tiene su aspecto: piedra, tierra negra, arcilla, bajo las raíces, arenisca, caliza, turba; dentro brilla una luz, distinta en cada cueva.</p>
 <ul>
   <li>Selecciona <b>10 obreras o constructoras</b> y haz clic en la cueva: van exactamente las 10 más cercanas. Con menos de 10 la exploración no empieza. Las guerreras no entran en las cuevas.</li>
   <li>Dentro, las hormigas siguen siendo de la colonia (cuentan para el límite y la victoria), pero no recogen nada. La exploración dura unos 90 segundos; sobre la cueva se ve un anillo de progreso.</li>
   <li>El resultado: <b>suerte</b> — 500 de comida, o 200 de madera, o 300 de comida y 75 de madera; <b>nada</b> — las hormigas simplemente salen; <b>desgracia</b> — las hormigas desaparecen. En cualquier caso la entrada se derrumba: la cueva queda explorada y ya no brilla; un par de minutos después desaparece del todo.</li>
   <li>Si muere aunque sea una de las diez por el camino, las demás vuelven y la cueva queda sin explorar.</li>
+  <li><b>Cueva encantada.</b> Alrededor de la mitad de las cuevas están encantadas (las dos de un par por igual): de su entrada suben esporas luminosas del color de su luz. Hacen falta <b>20 obreras o constructoras</b> en vez de 10, pero un hallazgo es el doble: 1000 de comida, o 400 de madera, o 600 de comida y 150 de madera. Las probabilidades son las mismas; con mala suerte desaparecen las 20, y si una sola de las veinte muere por el camino, la exploración se cancela. Tu primer hallazgo afortunado en una cueva encantada da el logro «Cueva encantada».</li>
   <li>El enemigo también explora las cuevas de su mitad cuando puede prescindir de hormigas: con mucha comida envía obreras; si no, constructoras.</li>
   <li>Mientras la expedición está dentro, sale humo de la cueva.</li>
   <li><img src="Textures/truffle_1_5.png" alt="" style="height:1.6em;vertical-align:middle"> <b>Trufa.</b> Donde desaparece una cueva que dio recursos o se tragó a la expedición, crece una trufa (en una vacía, no). Crece unos 2,5 minutos y solo se puede recoger cuando ha crecido, con la tecnología «Nuevo tipo de recurso» I, como las setas: automáticamente en una zona o con un clic de las obreras seleccionadas. Una trufa tiene 4 trozos de 26 de comida cada uno (el doble que la seta más grande); varias obreras pueden roerla a la vez. Comida del todo, al cabo de un tiempo vuelve a crecer en el mismo sitio. El cultivo de setas no se aplica a las trufas. Se puede poner una zona de recogida sobre una trufa, y no desaparece mientras vuelve a crecer. El enemigo también come las trufas de su mitad. 10 trozos llevados a casa en una partida dan el logro «Cazadora de trufas». Las trufas se pueden desactivar en los ajustes del mundo (casilla «Trufas» del grupo «Recurso»; solo hay trufas con «Cuevas» y «Setas» activadas).</li>
   <li>Todas las cuevas de un mapa son distintas: su tipo, su luz y el color de esta no se repiten. Alrededor de cada una hay polvo del color de su tierra.</li>
-  <li>Los resultados están en la fila «Cuevas» del resumen de la partida y en menú principal → Estadísticas (donde también se ve cuáles de los 7 tipos has explorado). Las cuevas tienen tres logros: «Tesoro», «Todas las profundidades» y «Ninguna sin explorar».</li>
+  <li>Los resultados están en la fila «Cuevas» del resumen de la partida y en menú principal → Estadísticas (donde también se ve cuáles de los 7 tipos has explorado). Las cuevas tienen cuatro logros: «Tesoro», «Todas las profundidades», «Ninguna sin explorar» y «Cueva encantada».</li>
 </ul>
 </section>
 
@@ -498,7 +526,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <li>Una rama roída vuelve a crecer al cabo de unos minutos — pequeña al principio.</li>
   <li>De vez en cuando el árbol se mece con el viento: de las ramas que nadie roe caen <b>bellotas</b> (roble, comida) o <b>piñas</b> (pino, madera). Una bellota o una piña la lleva un arquitecto; si lo matan, la carga queda en el suelo y otro la recoge.</li>
   <li>Tú decides: marca un árbol con la herramienta «Bosques» y los arquitectos dejarán de roerlo — solo dará sus frutos. El enemigo decide por sí mismo: mientras tenga madera suficiente, respeta sus árboles por sus frutos. La silvicultura automática no toca los árboles ni cambia tu elección.</li>
-  <li><b>Avispas.</b> Con el tiempo, un árbol crecido recibe un avispero <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. Las avispas <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> vuelan en círculo sobre el árbol y pican a toda hormiga debajo: un obrero o un arquitecto muere al instante, un guerrero queda herido. En lo alto una avispa es inalcanzable: los guerreros solo muerden a la que baja en picado a picar. Mientras haya avispas vivas, los arquitectos no se acercan al árbol. Mata las avispas con guerreros y los arquitectos roerán la rama del avispero (incluso en un árbol marcado con «Bosques»): el nido cae y se rompe, y obreros y arquitectos se llevan sus larvas (5 de comida cada una). Unos minutos después puede aparecer un nuevo avispero. Los avisperos derribados y las avispas muertas aparecen en el resultado de la partida y en Estadísticas, y tu primer avispero derribado da el logro «Avispero». Las avispas se desactivan en los ajustes del mundo (casilla «Avispas» en el grupo «Vida salvaje»; sin árboles no hay avispas).</li>
+  <li><b>Avispas.</b> Con el tiempo, un árbol crecido recibe un avispero <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. Las avispas <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> vuelan en círculo sobre el árbol y pican a toda hormiga debajo: un obrero o un arquitecto muere al instante, un guerrero queda herido. En lo alto una avispa es inalcanzable: los guerreros solo muerden a la que baja en picado a picar. Mientras haya avispas vivas, los arquitectos no se acercan al árbol. Mata las avispas con guerreros y los arquitectos roerán la rama del avispero (incluso en un árbol marcado con «Bosques»): el nido cae y se rompe, y obreros y arquitectos se llevan sus larvas (5 de comida cada una). Unos minutos después puede aparecer un nuevo avispero. Cuando unas avispas anidan en un árbol de tu mitad, arriba de la pantalla aparece el mensaje «Unas avispas anidaron en un árbol». Durante un aguacero no aparecen avisperos nuevos — las avispas se instalan cuando para la lluvia. Los avisperos derribados y las avispas muertas aparecen en el resultado de la partida y en Estadísticas, y tu primer avispero derribado da el logro «Avispero». Las avispas se desactivan en los ajustes del mundo (casilla «Avispas» en el grupo «Vida salvaje»; sin árboles no hay avispas).</li>
   <li>Una avispa que vuela sobre una telaraña queda atrapada en ella y cuelga, agitándose apenas, hasta que una araña llega y la envuelve en un capullo, que cuenta igual que el capullo de un guerrero. Si la telaraña se rompe (las arañas se han ido), la avispa queda libre; los guerreros pueden rematar a una avispa atrapada.</li>
   <li>Mientras haya hormigas bajo una copa, esta se vuelve transparente.</li>
 </ul>
@@ -551,15 +579,19 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
      En los ajustes del mundo: Caracoles — Pocos / Normal / Muchos (solo con estanques o arroyo).</p>
 
   <h3><img src="Textures/bombardier_icon.png" alt="" style="width:28px;vertical-align:middle"> Escarabajo bombardero</h3>
-  <div class="stats"><span class="hp">salud 60</span><span>no ataca</span><span class="dmg">nube: guerrera −6</span><span>recompensa 60 comida</span></div>
-  <p>Un vagabundo pacífico y sin hogar: recorre todo el campo en carreras cortas con descansos, se mantiene lejos de los hormigueros y no toca a nadie. Las guerreras no lo atacan por su cuenta — solo por orden tuya (clic derecho sobre el escarabajo). Una o dos guerreras acaban con él sin peligro: simplemente se aleja despacio. Pero si lo muerden tres o más a la vez, dispara hacia atrás una nube ardiente: las obreras y arquitectas dentro de la nube mueren, las guerreras reciben −6 y salen despedidas. Después recarga durante 5 segundos y huye — mientras tanto está indefenso. Atacar en multitud es peor que en pareja. Los escarabajos llegan desde el borde del campo: el primero al cabo de un minuto y medio, el siguiente unos minutos después. El enemigo no lo caza. En los ajustes del mundo: «Escarabajo bombardero» — Pocos / Normal / Muchos (1 / 2 / 3 escarabajos a la vez en el campo; con Muchos, los nuevos llegan antes). El escarabajo no ve las trampas: si pisa una armada, pierde 40 de salud y huye lejos; una segunda trampa lo mata y el dueño de la trampa recibe las 60 de comida.</p>
+  <div class="stats"><span class="hp">salud 60</span><span>no ataca</span><span class="dmg">nube: guerrera −6</span><span>recompensa 25 comida</span></div>
+  <p>Un vagabundo pacífico y sin hogar: recorre todo el campo en carreras cortas con descansos, se mantiene lejos de los hormigueros y no toca a nadie. Las guerreras no lo atacan por su cuenta — solo por orden tuya (selecciona guerreras y haz clic en el escarabajo). Una o dos guerreras acaban con él sin peligro: simplemente se aleja despacio. Pero si lo muerden tres o más a la vez, dispara hacia atrás una nube ardiente: las obreras y arquitectas dentro de la nube mueren, las guerreras reciben −6 y salen despedidas. Después recarga durante 5 segundos y huye — mientras tanto está indefenso. Atacar en multitud es peor que en pareja.</p>
+  <p>Los escarabajos llegan desde el borde del campo: el primero al cabo de un minuto y medio, el siguiente unos minutos después. El enemigo no lo caza. En los ajustes del mundo: «Escarabajo bombardero» — Pocos / Normal / Muchos (a la vez en el campo tantos escarabajos como carábidos con el mismo ajuste, pero no viven junto a los troncos: llegan desde el borde del campo; cuantos más hay, antes llegan los nuevos).</p>
+  <p>El escarabajo no ve las trampas: si pisa una armada, pierde 40 de salud y huye lejos; una segunda trampa lo mata y el dueño de la trampa recibe las 25 de comida.</p>
 
-  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Erizo — los elementos</h3>
+  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Erizo</h3>
   <div class="stats"><span class="hp">invulnerable</span><span>come obreras y constructoras</span><span class="dmg">púas: guerrero −1</span></div>
-  <p>Un visitante del borde del campo al que no se puede matar. Traza su camino de antemano rodeando piedras, colinas, estanques y nidos de hormigas rojas (cruza el arroyo solo por un puente); por el pantano avanza más despacio, sobre telarañas y tocones camina como siempre; de vez en cuando se detiene a olfatear. A una obrera o constructora que ve cerca la persigue y se la come; tras 3 hormigas está lleno y no caza a nadie durante unos 50 segundos. En su hormiguero las hormigas están a salvo. Si lo muerden guerreros (por tu orden), el erizo se hace una bola de púas durante 4 segundos: no le pasa nada y cada guerrero junto a él se pincha. Luego huye y deja en paz a las hormigas un rato: así los guerreros pueden ahuyentarlo. El enemigo envía algunos guerreros contra él cuando caza junto a su colonia. Tras 2–3 minutos se va por el borde y más tarde llega otro. Ajustes del mundo, sección «Elementos»: «Erizo» — Pocos / Normal / Muchos (Muchos: hasta dos a la vez, y llegan más a menudo). Pasa el cursor sobre el erizo: la ficha muestra si tiene hambre y cuántas hormigas más comerá, o si está lleno y cuánto falta para que vuelva a tener hambre (cuenta atrás).</p>
+  <p>Un visitante del borde del campo al que no se puede matar. Traza su camino de antemano rodeando piedras, colinas, estanques y nidos de hormigas rojas (cruza el arroyo solo por un puente); por el pantano avanza más despacio, sobre telarañas y tocones camina como siempre; de vez en cuando se detiene a olfatear. A una obrera o constructora que ve cerca la persigue y se la come; tras 3 hormigas está lleno y no caza a nadie durante unos 50 segundos. En su hormiguero las hormigas están a salvo.</p>
+  <p>Si lo muerden guerreros (por tu orden), el erizo se hace una bola de púas durante 4 segundos: no le pasa nada y cada guerrero junto a él se pincha. Luego huye y deja en paz a las hormigas un rato: así los guerreros pueden ahuyentarlo. El enemigo envía algunos guerreros contra él cuando caza junto a su colonia. Tras 2–3 minutos se va por el borde y más tarde llega otro. Ajustes del mundo, sección «Elementos»: «Erizo» — Pocos / Normal / Muchos (Muchos: hasta dos a la vez, y llegan más a menudo).</p>
+  <p>Pasa el cursor sobre el erizo: la ficha muestra si tiene hambre y cuántas hormigas más comerá, o si está lleno y cuánto falta para que vuelva a tener hambre (cuenta atrás).</p>
   <p>El erizo no se fija en nadie: todos le abren paso. Las hormigas y los animales lo rodean como a una piedra que se mueve, con margen (solo los guerreros enviados contra él se acercan del todo). Quien está en su camino se aparta: la mantis y el escarabajo bombardero se hacen un poco a un lado; el escarabajo de tierra se esconde con sus crías en la madriguera bajo el tocón y sale cuando el erizo se ha ido; las arañas abandonan su telaraña (pronto desaparece) y corren con sus crías a un sitio nuevo; si la madre muere por el camino, una de las crías crece y teje la telaraña ella misma. Un erizo enrollado se estremece apenas con los mordiscos de los guerreros.</p>
 
-  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Mantis religiosa — el jefe</h3>
+  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Mantis religiosa</h3>
   <div class="stats"><span class="hp">salud 150</span><span class="dmg">golpe a guerrera −8</span><span>recompensa 60 comida</span></div>
   <p>Cuántas hay lo deciden los ajustes del mundo: <i>Pocos</i> — una, <i>Normal</i> — dos (en un mapa pequeño, una), <i>Muchos</i> — de dos a cuatro.
         Acecha en la franja neutral, casi invisible en la hierba. Golpea como un rayo a cualquier hormiga al alcance de sus patas prensoras: una obrera muere,
@@ -574,7 +606,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="redants">
-  <h2><img src="Textures/red_ant_1.png" alt="">Hormigas rojas</h2>
+  <h2><img src="Textures/red_walk_0.png" alt="">Hormigas rojas</h2>
   <div class="stats"><span class="hp">hormiga 12</span><span class="hp">nido 250</span><span>neutrales</span></div>
   <p>Una colonia neutral: un nido en el centro (<i>Pocos</i>), dos en espejo (<i>Normal</i>) o dos en cada mitad (<i>Muchos</i>).
         Las rojas recogen migas alrededor de su casa y <b>no tocan a nadie</b> mientras nadie las toque.</p>
@@ -584,6 +616,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
           y de vez en cuando un destacamento de rojas sale de <b>incursión</b> contra sus obreras.</li>
         <li>Un nido destruido entrega toda su reserva de comida al bando con más guerreras cerca. La reserva aparece en la ficha.</li>
         <li>Junto a los nidos de hormigas rojas no crecen comida ni setas; las patrullas los rodean.</li>
+        <li><b>Las arañas y los carábidos</b> también cazan a las hormigas rojas: para ellos son la misma presa que tus hormigas y las del enemigo. Las rojas se defienden: la mordida y sus vecinas se lanzan contra el cazador, y una araña o un carábido malherido se va a buscar un nuevo lugar.</li>
       </ul>
       <h3>Colonias nuevas</h3>
       <p>Cuando un nido ha reunido 200 de comida, entrega 75 y la mitad de sus hormigas a una <b>colonia nueva</b>: el destacamento va a un sitio libre en la misma orilla
@@ -595,12 +628,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="enemy">
-  <h2><img src="Textures/sect_warr_a.png" alt="">El enemigo</h2>
+  <h2><img src="Textures/ant_warr_0.png" alt="">El enemigo</h2>
   <p>El rival del ordenador juega con las mismas reglas: incuba hormigas, construye un laboratorio y una cadena de almacenes, pone zonas (discontinuas rojas), investiga,
         pone trampas, ataca y cruza el arroyo por los pasos.</p>
       <ul>
         <li>Caza animales molestos si tiene suficientes guerreras.</li>
-        <li>Protege a sus obreras en modo agresivo.</li>
+        <li>Protege a sus obreras: sus guerreras libres se lanzan contra los atacantes.</li>
         <li>Su comportamiento depende de la <a href="#start">dificultad</a> elegida.</li>
       </ul>
 </section>
@@ -615,11 +648,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       animales muertos por las colonias.</li>
     <li><b>Gráficos</b> — número de hormigas y recursos de ambos bandos a lo largo del tiempo. Las espadas marcan los ataques: la cifra junto al icono es cuántas hormigas distintas
       participaron (también cuentan los ataques ordenados con clic sobre un enemigo).</li>
+    <li>Los iconos sobre los gráficos marcan el desarrollo — tecnologías, automatizadores, almacenes, el laboratorio — y los almacenes derribados («Almacén destruido»); pasa el ratón por un icono para ver qué pasó y cuándo.</li>
   </ul>
   <h3>Estadísticas y clasificaciones</h3>
   <ul>
     <li><b>Estadísticas</b> (menú principal) — contadores de todas las partidas: partidas jugadas (una partida cuenta tras 2 minutos de juego o si termina antes), victorias y derrotas
       por dificultad, tiempo de juego, recursos recogidos, hormigas destruidas y perdidas, almacenes y trampas, animales vencidos. Los contadores se guardan junto al juego y en Steam.</li>
+    <li>Las estadísticas incluyen también el <b>«Balance de la colonia»</b>: puentes (destruidos / reparados), almacenes propios perdidos y almacenes enemigos destruidos, cuevas encantadas con suerte (el nombre del contador aparece al pasar el ratón).</li>
     <li><b>Clasificaciones</b> — la victoria más rápida para cada dificultad, tamaño de mapa y modo (normal / rico): el top mundial y tus amigos de Steam.
       Tras una victoria, la pantalla de resultados muestra tu puesto. Los resultados en el modo Explorador no se guardan.</li>
   </ul>
@@ -654,6 +689,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><span class="k">S</span></td><td>Almacén</td><td><span class="k">Home</span></td><td>A mi colonia</td></tr>
     <tr><td><span class="k">B</span></td><td>Trampa</td><td><span class="k">Esc</span></td><td>Menú principal</td></tr>
     <tr><td><span class="k">Alt</span>+<span class="k">Intro</span></td><td>Pantalla completa / ventana</td><td><span class="k">R</span></td><td>Nueva disposición (primeros segundos)</td></tr>
+    <tr><td><span class="k">Espacio</span></td><td>Pausa</td><td><span class="k">[</span> / <span class="k">]</span></td><td>Más lento / más rápido</td></tr>
   </table>
   <p>Ratón: botón izquierdo — selección, marco, orden; derecho — un clic cancela la selección y cierra paneles, mantenido arrastra el campo; rueda — zoom; botón central — también arrastra el campo.</p>
 </section>
@@ -664,11 +700,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li>Empieza con unas cuantas obreras y, a los 30 segundos, un par de constructoras: 35 de madera para el laboratorio y 25 para el almacén son la etapa clave del principio.</li>
     <li>Pon almacenes en sitios ricos lejos del hormiguero — la entrega se acorta y los senderos aceleran a las hormigas.</li>
-    <li>Activa Atacar a todos y mantén unas cuantas guerreras junto a las zonas de recogida — protegen a las obreras de arañas, carábidos y zapateros.</li>
+    <li>Activa Atacar a todos y pon unas cuantas guerreras de puesto junto a una zona de recogida (segundo clic en el mismo punto) — no se dispersan y protegen a las obreras de arañas, carábidos y zapateros.</li>
     <li>No mandes obreras a través de pantanos: allí van despacio y envejecen rápido.</li>
     <li>No toques a las rojas sin necesidad — la enemistad trae incursiones contra tus obreras. Pero un nido destruido entrega toda su reserva de comida.</li>
     <li>Ataca a la mantis con una gran multitud o atráela a las trampas — 60 de comida valen la pena.</li>
-    <li>Pon guerreras de puesto junto a una zona de recogida (segundo clic en el mismo punto) — no se dispersan y protegen a las obreras.</li>
     <li>Envía obreras a un caracol grande que se arrastre por tu comida — da hasta 70 de comida.</li>
     <li>Ampliar almacén actúa en porcentaje de la reserva — sale más a cuenta cuando tienes muchos recursos.</li>
   </ul>

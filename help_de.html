@@ -68,6 +68,7 @@ h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 16px;
   font: 700 28px/1.15 var(--title); letter-spacing: 1px; color: var(--wood-d); }
 h2 img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
 h3 { font: 700 19px var(--title); color: #7a3d10; margin: 22px 0 8px; letter-spacing: .5px; }
+h4 { font: 700 16px var(--title); color: #7a3d10; margin: 14px 0 6px; letter-spacing: .5px; }
 p { margin: 0 0 10px; }
 a { color: #8a3d0c; }
 ul { margin: 6px 0 12px; padding-left: 22px; }
@@ -94,6 +95,7 @@ figure img:hover { transform: scale(1.01); }
 figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; font-style: italic; text-align: center; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: start; }
 .side { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.side > :only-child { grid-column: 1 / -1; }   /* (no picture beside it: the whole width) */
 
 /* ---------- cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 10px 0 6px; }
@@ -154,7 +156,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#start"><img src="Textures/icon_difficulty.png" alt="">Spielbeginn</a>
   <a href="#ui"><img src="Textures/icon_mode.png" alt="">Oberfläche</a>
   <a href="#res"><img src="Textures/order_gather_food_1.png" alt="">Ressourcen</a>
-  <a href="#units"><img src="Textures/sect_work_a.png" alt="">Einheiten</a>
+  <a href="#units"><img src="Textures/ant_work_0.png" alt="">Einheiten</a>
   <a href="#build"><img src="Textures/sklad.png" alt="">Gebäude und Fallen</a>
   <a href="#tech"><img src="Textures/tech_dna.png" alt="">Forschung</a>
   <a href="#auto"><img src="Textures/auto_zones.png" alt="">Automatisierung</a>
@@ -166,8 +168,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#trees"><img src="Textures/tree_oak_full.png" alt="">Bäume</a>
   <a href="#mush"><img src="Textures/mushroom_3.png" alt="">Pilze</a>
   <a href="#fauna"><img src="Textures/fauna_spider_1.png" alt="">Wildtiere</a>
-  <a href="#redants"><img src="Textures/red_ant_1.png" alt="">Rote Ameisen</a>
-  <a href="#enemy"><img src="Textures/sect_warr_a.png" alt="">Der Gegner</a>
+  <a href="#redants"><img src="Textures/red_walk_0.png" alt="">Rote Ameisen</a>
+  <a href="#enemy"><img src="Textures/ant_warr_0.png" alt="">Der Gegner</a>
   <a href="#result"><img src="Textures/icon_win.png" alt="">Ergebnisse und Diagramme</a>
   <a href="#settings"><img src="Textures/icon_map.png" alt="">Einstellungen</a>
   <a href="#keys"><img src="Textures/backspace.png" alt="">Tastenbelegung</a>
@@ -186,7 +188,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li><b>Sieg</b> — der Gegner hat keine Arbeiterin mehr (Eier im Brutkasten eingeschlossen) und weniger als 5 Nahrung, kann also keine neue Arbeiterin ausbrüten.</li>
     <li><b>Niederlage</b> — dasselbe ist deiner Kolonie passiert.</li>
-    <li>Gebäude lassen sich nicht zerstören: Die Kolonien töten nur die Ameisen der anderen.</li>
+    <li>Gebäude sind nicht für immer: Lager und Brücken lassen sich abreißen (siehe <a href="#build">„Gebäude und Fallen"</a>), über die Partie entscheiden aber nur die Ameisen.</li>
   </ul>
 </section>
 
@@ -204,8 +206,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         gibt er für Verbesserungen und Lager nur aus, was er über deine Vorräte hinaus hat. So lässt sich der schnellste Sieg nicht mit einem frühen Ansturm holen.</p>
       <p>Während eine Partie läuft, zeigt das Menü auch <b>Fortsetzen</b> und <b>Neustart</b> (dieselbe Karte von vorn). Außerdem gibt es die <b>Statistik</b> — deine Zähler
         über alle Partien — und die Steam-<b>Bestenlisten</b> der schnellsten Siege.</p>
+      <p>Nach der Wahl des Modus öffnet sich der Bildschirm mit den Partie-Einstellungen; das Spiel beginnt mit <b>Starten</b>. Die Auswahl wird gespeichert.</p>
       <p>Gefällt dir die Anordnung der Objekte nicht? Gleich nach dem Start, solange unten der Hinweis steht (etwa 10 Sekunden, nachdem die Karte erschienen ist), drücke <span class="k">R</span>: Steine, Sümpfe, Teiche, Bäume, Höhlen und Tiere verschwinden rückwärts und werden neu verteilt, die Ameisenhügel bleiben, wo sie sind. Das ist nicht dasselbe wie „Neustart“, das dieselbe Karte wiederholt.</p>
-      <p>Danach öffnet sich der Bildschirm mit den Partie-Einstellungen; das Spiel beginnt mit <b>Starten</b>. Die Auswahl wird gespeichert.</p>
   <h3>Schwierigkeit</h3>
   <p>Die Schwierigkeit verändert nur den Computergegner:</p>
   <p>Auf jeder Stufe verteidigt er sich zuerst: ein Teil der Krieger bleibt immer zu Hause, bewacht seine Zonen und schützt seine Ameisen vor Räubern; nur überzählige Krieger greifen an, wenn es genug sind.</p>
@@ -218,7 +220,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   </table>
   <h3>Karte und Sicht</h3>
   <ul>
-    <li><b>Karte</b>: Klein (800×600), Mittel (1152×864), Groß (1440×1080), Riesig (1728×1296). Auf einer größeren Karte gibt es entsprechend mehr Steine, Sümpfe und Gras.</li>
+    <li><b>Karte</b>: Klein (800×600), Mittel (1152×864), Groß (1440×1080), Riesig (1728×1296), Gigantisch (3840×2880). Auf einer größeren Karte gibt es entsprechend mehr Steine, Sümpfe und Gras.</li>
+    <li><b>Gigantische Karte</b> — fast 5-mal größer als Riesig und für lange Erkundung gedacht: Höhlen, Bäume, Schnecken, Igel, Teiche, Sümpfe, Gottesanbeterinnen und andere Bewohner gibt es dreimal so viele. Gespielt wird nur herangezoomt — „Ganze Karte sichtbar“ ist dort nicht verfügbar. Unten rechts erscheint eine Minikarte: grün — deine Ameisen (Krieger größer), Lager (Quadrate) und Ameisenhügel (Ring); rot — die Feinde, die du gerade siehst; der helle Rahmen zeigt, was auf dem Bildschirm ist. Ein Klick oder Ziehen auf der Minikarte bewegt die Kamera dorthin. Erscheint unten die Textleiste, rückt die Minikarte darüber. Die Minikarte zeigt auch Teiche, den Bach mit seinen Seitenarmen und bei Regen die Pfützen; der orange Pfeil zeigt, von wo das Manöver kommt. Die Minikarte liegt immer über den Hinweisen (unter dem Pausenmenü), und solange der Mauszeiger darüber ist, erscheinen keine Hinweise oder Platzierungsvorschauen vom Spielfeld.</li>
     <li><b>Nebel des Krieges</b> — sichtbar ist nur, was nahe deinem Ameisenhaufen, deinen Lagern und Ameisen liegt. Erkundetes Gelände bleibt halb sichtbar; ein gefundener gegnerischer Ameisenhaufen und seine Lager bleiben auf der Karte. Explosionen und Effekte im Nebel sind nicht zu sehen. Jede Stufe des Genetischen Sprungs vergrößert die Sichtweite.</li>
     <li><b>Ganze Karte sichtbar</b> — mit dem Mausrad lässt sich bis aufs ganze Feld herauszoomen. Ohne diese Einstellung nicht weiter als 800×600 — das Feld scrollt.</li>
   </ul>
@@ -241,20 +244,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li><b>Bauen</b> — Ameisen ausbrüten und Gebäude.</li>
     <li><b>Forschung</b> — Verbesserungen, Automatisierung und Fallen (nach dem Bau des Labors).</li>
     <li><span class="res"><img src="Textures/eda_1.png" alt=""></span> <b>Nahrung</b> und <span class="res"><img src="Textures/der_1.png" alt=""></span> <b>Holz</b> — deine Vorräte.</li>
-    <li><b>Zone</b> — Sammelzonen zeichnen: <b>On</b> — hinzufügen, <b>Off</b>; Tasten <span class="k">=</span> / <span class="k">-</span>.</li>
+    <li><b>Zone</b> — Sammelzonen zeichnen: der Schalter neben der Taste wählt, ob Zonen hinzugefügt oder gelöscht werden; Tasten <span class="k">=</span> / <span class="k">-</span>.</li>
     <li><b>Angriff</b> — Befehls- und Angriffsleiste. <b>Modus</b> — Forst, Pilzzucht und Einheitenverhalten.</li>
-    <li>Rechts — die Spielzeit. Unten — die Hinweiszeile und die Leiste der ausgewählten Ameisen.</li>
+    <li>Rechts — die Spielzeit; ein Klick darauf pausiert das Spiel (oder <span class="k">Leertaste</span>). Die Tasten ‹ › neben der Uhr oder <span class="k">[</span> und <span class="k">]</span> schalten das Tempo um: ×1, ×2, ×3, ×4. Die Uhr läuft nach Spielzeit: In der Pause steht sie, beschleunigt läuft sie schneller. Beschleunigen und Pausieren wirken sich nicht auf die Bestenlisten aus — sie zählen die Spielzeit. Das Schild zwischen den Knöpfen zeigt die Geschwindigkeit (›, ››, ›››, ››››) oder die Pause ‖. In der Pause ist das Feld abgedunkelt und nimmt keine Befehle an; zurück ins Spiel geht es mit <span class="k">Leertaste</span>, einem Klick auf die Uhr oder dem Knopf ▶ unten am Bildschirm. Unten — die Hinweiszeile und die Leiste der ausgewählten Ameisen.</li>
   </ul>
   <h3>Kamera</h3>
   <ul>
-    <li>Mausrad — zum Cursor hin hinein-/herauszoomen (bis 2,5×).</li>
-    <li>Gedrückte rechte Taste — Feld ziehen („packen und ziehen"); ein kurzer Rechtsklick hebt die Auswahl weiterhin auf.</li>
-    <li>Pfeiltasten — Feld scrollen; gedrückte rechte (oder mittlere) Maustaste — Feld ziehen.</li>
+    <li>Mausrad — zum Punkt unter dem Cursor zoomen (bis 2,5×).</li>
+    <li>Gedrückte rechte Taste — Feld ziehen; ein kurzer Rechtsklick hebt die Auswahl auf.</li>
+    <li>Pfeiltasten — Feld scrollen; auch die mittlere Maustaste zieht das Feld.</li>
     <li><span class="k">Home</span> — zum eigenen Ameisenhaufen.</li>
   </ul>
   <h3>Hinweise beim Überfahren</h3>
   <p>Zeige auf eine Ameise, eine Pflanze, einen Pilz, eine Falle, ein Tier oder einen Ameisenhaufen — eine Karte erscheint: Gesundheit, Alter,
-    Wachstum, Reifen, Fäulnis, Laden der Falle, der Vorrat eines Nests der Roten Ameisen usw.</p>
+    Wachstum, Reifen, Fäulnis, Laden der Falle, der Vorrat eines Nests der Roten Ameisen usw. Über der Minikarte (Gigantische Karte) erscheinen keine Hinweise.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -282,16 +285,17 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="units">
-  <h2><img src="Textures/sect_work_a.png" alt="">Einheiten</h2>
+  <h2><img src="Textures/ant_work_0.png" alt="">Einheiten</h2>
   <p>Ameisen werden in der Leiste <b>Bauen</b> ausgebrütet: Zuerst erscheint ein Ei im Brutkasten um den Ameisenhaufen (bis zu 16 zugleich), daraus schlüpft die Ameise.
      <b>Shift + Taste</b> bestellt 16 Ameisen auf einmal.</p>
   <table>
         <tr><th>Einheit</th><th>Preis</th><th>Rolle</th></tr>
-        <tr><td><img src="Textures/sect_work_a.png" alt=""><b>Arbeiterin</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Sammelt Nahrung und Pilze. 1 Gesundheitspunkt.</td></tr>
-        <tr><td><img src="Textures/sect_arch_a.png" alt=""><b>Architektin</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Sammelt Holz und Schilf. 1 Gesundheitspunkt. Im Neuen Spiel können in den ersten 30 Sekunden nach Spielbeginn (der ersten Arbeiterin) weder du noch der Gegner Architektinnen ausbrüten, damit die Partie fair beginnt; im Modus Viele Ressourcen sofort.</td></tr>
-        <tr><td><img src="Textures/sect_warr_a.png" alt=""><b>Kriegerin</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Angriff und Verteidigung. Gesundheit 10 (15/20/25 mit Starken Kriegerinnen). Braucht das Labor.</td></tr>
+        <tr><td><img src="Textures/ant_work_0.png" alt=""><b>Arbeiterin</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Sammelt Nahrung und Pilze. 1 Gesundheitspunkt.</td></tr>
+        <tr><td><img src="Textures/ant_arch_0.png" alt=""><b>Architektin</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Sammelt Holz und Schilf. 1 Gesundheitspunkt.**</td></tr>
+        <tr><td><img src="Textures/ant_warr_0.png" alt=""><b>Kriegerin</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Angriff und Verteidigung. Gesundheit 10 (15/20/25 mit Starken Kriegerinnen). Braucht das Labor.</td></tr>
       </table>
       <p style="font-size:13px">* Mit jeder Stufe der Starken Kriegerinnen wird eine Kriegerin teurer: 35/15, 45/25, 50/30. Die Verbesserung gilt nur für neue Kriegerinnen.</p>
+      <p style="font-size:13px">** Im Neuen Spiel kann keine Seite in den ersten 30 Sekunden nach der Geburt der ersten Arbeiterin Architektinnen ausbrüten — damit der Start fair ist; im Modus Viele Ressourcen geht es sofort.</p>
   <h3>Limit und Alter</h3>
   <ul>
     <li>Höchstens 40 Arbeiterinnen und höchstens 40 Architektinnen; jedes Lager erhöht jedes Limit um 10. Kriegerinnen sind unbegrenzt.</li>
@@ -337,6 +341,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Fallen des Gegners sind ebenso gefährlich. Der Gegner stellt ab Schwierigkeit Normal Fallen auf.</li>
     <li>Die Automatisierung Fallen stellt sie selbst auf.</li>
   </ul>
+  <h3>Bauen, Abreißen und Reparieren</h3>
+  <ul>
+    <li>Ein gekauftes Labor oder Lager errichten <b>Architektinnen</b>: bis zu 10 gleichzeitig, je mehr, desto schneller (eine Architektin baut ein Lager in etwa 100 Sekunden). Während des Baus tritt das Gebäude stufenweise hervor. Eine Falle stellt eine Architektin auf.</li>
+    <li><b>Lager abreißen</b>: beliebige Ameisen auswählen und mit der linken Maustaste auf ein eigenes oder ein gefundenes feindliches Lager klicken. Bis zu 10 Ameisen reißen es ab, eine Kriegerin arbeitet für vier. Der Befehl ist mit einer roten gestrichelten Linie und einem roten Ring mit Fähnchen markiert. Ein abgerissenes Lager gibt kein +10 zum Limit mehr, seine Ruinen verblassen langsam.</li>
+    <li><b>Reparieren</b>: Ein halb abgerissenes eigenes Lager reparieren Architektinnen kostenlos — sie auswählen und mit der rechten Maustaste auf das Lager klicken (gelbe Markierung); das geht so schnell wie Bauen. Der Gegner repariert seine Lager von selbst.</li>
+    <li>Auch der Gegner unternimmt Überfälle: Hat er genug freie Kriegerinnen (nicht in der ersten Minute), schickt er vier los, um Ihr ihm nächstes Lager abzureißen, und wartet danach mindestens anderthalb Minuten.</li>
+  </ul>
 </section>
 
 <!-- ===================================================================== -->
@@ -350,7 +361,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><img src="Textures/tech_maneuver.png" alt=""><b>Manöver</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">70</span></td><td>Schaltet die Angriffsart Manöver frei — Kriegerinnen umgehen den Gegner im Bogen und schlagen seitlich zu; mit jeder Stufe schneller.</td></tr>
     <tr><td><img src="Textures/tech_dna.png" alt=""><b>Genetischer Sprung</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">85</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">95</span></td><td>Ameisentempo ×1,2 / ×1,4 / ×1,6 und Sichtweite im Nebel.</td></tr>
     <tr><td><img src="Textures/tech_swords.png" alt=""><b>Starke Kriegerinnen</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">30</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">7</span></td><td>Neue Kriegerinnen haben 15 / 20 / 25 Gesundheit statt 10.</td></tr>
-    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Lager ausbauen</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Zucht von Nahrung und Holz: +5% / +10% / +18% Ertrag aus den Lagern.</td></tr>
+    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Lager ausbauen</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Die Vorräte an Nahrung und Holz wachsen von selbst: von Zeit zu Zeit +5 % / +10 % / +18 %.</td></tr>
     <tr><td><img src="Textures/tech_depots.png" alt=""><b>Mehr Lager</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">30</span> <span class="res"><img src="Textures/der_1.png" alt="">15</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">25</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span> <span class="res"><img src="Textures/der_1.png" alt="">40</span></td><td>+1 Lager über fünf hinaus je Stufe.</td></tr>
     <tr><td><img src="Textures/tech_mushroom.png" alt=""><b>Neue Ressourcenart</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">125</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">180</span></td><td>I — Arbeiterinnen sammeln Pilze, Zonen können auf Pilze gelegt werden; II — Pilze auf unserer Hälfte wachsen 20% schneller; III — es wachsen 20% mehr.</td></tr>
   </table>
@@ -361,12 +372,14 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="auto">
   <h2><img src="Textures/auto_zones.png" alt="">Automatisierung</h2>
   <p>Wird einmal in der rechten Spalte der Leiste Forschung gekauft. Das meiste lässt sich dann mit der Taste <i>Auto / Hand</i> ein- und ausschalten.</p>
+  <p>Schalter eines Automatisierers: <b>„Hand“</b> — dunkle Bahn, Knopf links; <b>„Auto“</b> — goldene Bahn, Knopf rechts. Ein Klick schaltet um.</p>
+  <figure style="max-width:452px"><img src="help/auto_switch.png" alt=""><figcaption>Links — „Hand“, rechts — „Auto“</figcaption></figure>
   <div class="cards">
     <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Zonen</h4><p>Sammelzonen werden automatisch um Ressourcen gesetzt.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Forst</h4><p>Ein Teil des Dickichts wird automatisch nicht gesammelt — es wird zu Holz.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
     <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Pilzzucht</h4><p>In den Myzelien auf deiner Hälfte bleiben ~40% der Pilze stehen — die Myzelien wachsen schneller. Braucht Neue Ressourcenart I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
     <div class="card"><h4><img src="Textures/auto_build.png" alt="">Bauen</h4><p>Automatisches Ausbrüten: Die Kolonie brütet die nötigen Ameisen selbst aus.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Angriff</h4><p>Auto-Angriff. Schaltet den Schalter <b>„Auto“</b> im Reiter „Angriff“ frei. Ist er an, sterben Ihre Ameisen, die bald an Altersschwäche sterben – Arbeiterinnen, Bauarbeiterinnen und Kriegerinnen –, nicht einfach: Sie lassen alles (auch ihre Last) fallen und greifen die Ameisen des Gegners an. Der Gegner tut das immer.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Angriff</h4><p>Auto-Angriff: Alte Ameisen stürmen vor ihrem Tod auf den Feind los. Eingeschaltet mit dem Schalter <b>„Auto“</b> im Reiter „Angriff“; mehr unter <a href="#attack">„Angriff“</a>.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Fallen</h4><p>Auto-Fallen: Fallen werden von selbst gesetzt, solange Ressourcen da sind. Steht es auf <i>Auto</i>, erscheint daneben der Regler <b>Wie oft Fallen gestellt werden</b>: je weiter links, desto seltener (ganz links werden keine Fallen gestellt); je weiter rechts, desto öfter — von 1 Falle alle 7,5 s bis 1 Falle alle 0,8 s.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
@@ -383,9 +396,11 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       <ul>
         <li><b>Forst</b> <span class="k">F</span> — markiere Pflanzen, die Arbeiterinnen nicht anrühren: Sie wachsen zu Holz heran. „+" am Cursor — markieren, „−" — Markierung entfernen.</li>
         <li><b>Pilzzucht</b> <span class="k">G</span> — ebenso werden Pilze markiert, die nicht gesammelt werden.</li>
-        <li><b>Einheitenverhalten</b>:
-          <ul><li><b>Alle angreifen</b> — freie Kriegerinnen schützen die Arbeiterinnen: Sie stürzen sich auf jedes Tier oder jeden Feind, der sie angegriffen hat.</li>
-              <li><b>Ernten</b> — alle Kraft in das Sammeln von Ressourcen.</li></ul></li>
+      </ul>
+      <h4>Einheitenverhalten</h4>
+      <ul>
+        <li><b>Alle angreifen</b> — freie Kriegerinnen schützen die Arbeiterinnen: Sie stürzen sich auf jedes Tier oder jeden Feind, der sie angegriffen hat.</li>
+        <li><b>Ernten</b> — alle Kraft in das Sammeln von Ressourcen.</li>
       </ul>
     </div>
     <figure><img src="help/panel_mode.jpg" alt="Leiste Modus"><figcaption>Die Leiste Modus</figcaption></figure>
@@ -412,6 +427,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <div class="card"><h4><img src="Textures/order_gather_food_1.png" alt="">Auf Nahrung / einen Pilz</h4><p>Arbeiterinnen sammeln Nahrung in der Nähe, auch außerhalb der Zonen, und tragen sie heim. Einen Pilz nagen sie an (wenn Pilze erforscht sind).</p></div>
     <div class="card"><h4><img src="Textures/order_gather_wood_1.png" alt="">Auf Holz</h4><p>Architektinnen sammeln Holz in der Nähe.</p></div>
     <div class="card"><h4><img src="Textures/order_flag_red_1.png" alt="">Auf einen Feind / ein Tier</h4><p>Die Ausgewählten greifen das Ziel an (roter gestrichelter Kreis). Ist es tot, wechseln sie zu den Jungen am Nest, sonst warten sie.</p></div>
+    <div class="card"><h4><img src="Textures/sklad.png" alt="">Auf ein Lager / eine Brücke</h4><p>Linksklick — die Ausgewählten reißen das Lager oder die Brücke ab (rote gestrichelte Linie). Die letzte Brücke über den Bach lässt sich nicht abreißen.</p></div>
+    <div class="card"><h4><img src="Textures/bridge_fixed.png" alt="">Reparieren</h4><p>Rechtsklick mit ausgewählten Architektinnen — eine kaputte Brücke oder ein halb abgerissenes Lager reparieren (gelbe gestrichelte Linie).</p></div>
   </div>
   <p>Das grüne Fadenkreuz am Cursor zeigt, wohin Ameisen geschickt werden können. Einen Befehl führen die Ameisen auch nach Aufheben der Auswahl aus
      und kehren dann zu ihrer üblichen Arbeit zurück. Per Klick auf einen Feind befohlene Angriffe erscheinen ebenfalls in den Diagrammen.</p>
@@ -428,7 +445,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         <li><b>„‹ 1 ›"</b> — wie viele Ameisen geschickt werden (Halten — schnell). Die Gewählten sind mit einem Ring markiert.</li>
         <li><b>Angriff</b> — den Trupp losschicken.</li>
         <li><b>Angriffsart</b>: <i>Direkt</i> — frontal; <i>Manöver</i> — im Bogen herum (braucht die Forschung Manöver).</li>
-        <li><b>Dauerangriff</b> — Kriegerinnen werden ununterbrochen gegen den Feind geschickt; die Leiste bleibt offen und zeigt, wie viele „im Angriff" sind.</li>
+        <li><b>Manöverpfeil.</b> Bei offenem Angriffsfeld und gewähltem „Manöver“ legt ein Klick an beliebiger Stelle des Feldes fest, von wo angegriffen wird: auf der gegnerischen Hälfte steht der Pfeil am Klickpunkt, auf der eigenen auf der Linie vom gegnerischen Ameisenhügel aus. Der gegnerische Ameisenhügel muss nicht sichtbar sein. Nach dem Klick bleibt 2 Sekunden lang ein verblassender Spurpfeil, und auf der Minikarte markiert ein oranges Zeichen den Pfeil.</li>
+        <li><b>Dauerangriff</b> — Kriegerinnen werden ununterbrochen gegen den Feind geschickt. Solange er läuft, steht unter dem Reiter „Angriff" eine Zeile: ein Schwert, das Zeichen ∞ (darauf zeigen — wer wen angreift) und ein Kreuz, das ihn ausschaltet.</li>
       </ul>
     </div>
     <figure><img src="help/panel_attack.jpg" alt="Leiste Angriff"><figcaption>Die Leiste Angriff</figcaption></figure>
@@ -441,6 +459,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Wird die Kolonie angegriffen, ertönt ein Alarm, und die Musik wechselt zu Kampfmusik.</li>
     <li><b>Auto-Angriff</b> (Technologie „Angriff“, eingeschaltet mit „Auto“ im Reiter „Angriff“): kurz bevor sie an Altersschwäche stirbt, lässt jede Ihrer Ameisen – Arbeiterin, Bauarbeiterin oder Kriegerin – ihre Arbeit liegen und greift die Ameisen des Gegners an, etwas schneller als sonst. Ohne die Technologie sterben alte Ameisen einfach. Der Gegner nutzt seinen Auto-Angriff immer.</li>
     <li>Verteidigen können sich Kriegerinnen auch ohne diese Technologie: im Modus <b>„Alle angreifen“</b> (Reiter „Modus“, Einheitenverhalten) greift eine Kriegerin jeden Feind in der Nähe von selbst an – in einer Zone, an der Kolonie, unterwegs. Im Modus <b>„Ernten“</b> greifen Kriegerinnen nicht von selbst an. Um Kriegerinnen zu einem fernen Ziel oder zur feindlichen Kolonie zu schicken, nutzen Sie das Angriffspanel oder wählen Sie sie aus und zeigen Sie auf das Ziel.</li>
+    <li><b>Krieger ohne Befehl</b> (in jedem Modus — „Ernten“ wie „Alle angreifen“) greifen selbst Wespen an, die über deine Sammelzonen fliegen, und gegnerische Ameisen, die dein Lager abreißen. Der Gegner verteidigt seine Zonen und Lager genauso. Auf der Gigantischen Karte bemerken Krieger einen Angriff auf ein Lager schon von weiter weg.</li>
   </ul>
 </section>
 
@@ -462,6 +481,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <figure><img src="help/spider.jpg" alt="Netz an den Steinen"><figcaption>Ein Netz an den Steinen und ein Teich auf der Seite des Gegners</figcaption></figure>
   </div>
   <p>Es gibt einen bis vier Teiche, und beide Seiten bekommen gleich viel: einer in der Mitte, Paare gespiegelt. Hat die Karte einen Bach, führen von ihm Seitenarme zu den nahen Teichen — schmale Rinnen, die in den Teich münden (gespiegelt auf beiden Hälften). Eine Rinne lässt sich wie der Bach nicht überqueren: Man geht um den Teich herum.</p>
+  <h3>Regen</h3>
+  <p>Ab und zu kommt ein Schauer. Vorher zieht der Schatten einer Wolke von Westen über das Feld; unter der Uhr oben rechts läuft ein Countdown bis zum Regen und während des Regens bis zu seinem Ende. Im Schauer wird es dunkler, bei starkem Regen blitzt und donnert es. Die Ameisen laufen 15 % langsamer, der Regen wäscht die Pfade weg. Um die Pfützen gehen die Ameisen und alle Tiere herum.</p>
+  <p>Teiche und Bach treten über die Ufer: Die Nahrung am Ufer wird überflutet, und eine Ameise, die zu lange im tiefen Wasser steht, ertrinkt. Das Wasser tritt ungleichmäßig aus: an manchen Stellen weit über die Ufer, an anderen kaum.</p>
+  <p>Auf dem Höhepunkt der Flut kann sie eine Brücke wegspülen (und ihr Gegenstück auf der anderen Hälfte des Feldes); dann führt kein Weg darüber, alle gehen über die anderen Brücken (ein Ufer wird nie abgeschnitten). Die Meldung „Weggespülte Brücke“ oben am Bildschirm weist darauf hin. Zum Reparieren Architektinnen auswählen und sie mit der rechten Maustaste anklicken: 20 Holz, bis zu 3 Architektinnen; der Gegner repariert seine von selbst.</p>
+  <p>Solange der Boden nass ist, wachsen Gras und Pilze bis zu 40 % schneller. Die Wespen fliegen in ihre Nester, die Bombardierkäfer verstecken sich (hinter dem Feldrand oder im Loch eines Laufkäfers), und die Schnecken kommen dreimal so oft aus dem Wasser.</p>
+  <p>Nach dem Regen trocknen die Pfützen langsam, das Wasser kehrt in die Ufer zurück. In den Welteinstellungen, unter „Naturgewalten“: „Regen“ — etwa alle 8, 5, 3 oder 2 Minuten; er lässt sich ausschalten.</p>
+  <p>Eine Brücke lässt sich auch abbauen: Ameisen auswählen und mit der linken Maustaste darauf klicken — bis zu 3 Ameisen bauen sie ab, eine Kriegerin arbeitet für vier. Der letzte Weg über den Bach lässt sich nicht abbauen. Eine halb abgebaute Brücke reparieren Architektinnen kostenlos (Rechtsklick). Der Gegner repariert seine Brücken, wenn das Wasser ruhig ist.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -470,18 +496,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <div class="row">
     <figure><img src="Textures/cave_peat_open.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
     <figure><img src="Textures/cave_peat_closed.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
+    <figure><img src="Textures/cave_magic_help.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
   </div>
-  <p>Auf dem Feld kann es Höhlen geben (Welteinstellungen: <i>Wenig / Normal / Viel</i> — 2, 4 oder 6, paarweise: je eine auf jeder Hälfte). Jede sieht anders aus: Stein, Schwarzerde, Lehm, unter Wurzeln, Sandstein, Kalkstein, Torf; drinnen leuchtet ein Licht — in jeder Höhle ein anderes.</p>
+  <p>Auf dem Feld kann es Höhlen geben (Welteinstellungen: <i>Wenig / Normal / Viel</i> — 2, 4 oder 6, paarweise: je eine auf jeder Hälfte). Bei einem Bach auf <i>Normal</i>, <i>Viel</i> oder <i>Massenhaft</i> liegen die Höhlen und die Nester der Roten Ameisen jenseits des Wassers von beiden Kolonien — auf den Oasen zwischen den Bächen, hinter dem Gebiet der Kolonien: die gefährlichsten und reichsten Orte der Karte. Jede sieht anders aus: Stein, Schwarzerde, Lehm, unter Wurzeln, Sandstein, Kalkstein, Torf; drinnen leuchtet ein Licht — in jeder Höhle ein anderes.</p>
 <ul>
   <li>Wähle <b>10 Arbeiterinnen oder Architektinnen</b> und klicke auf die Höhle: Genau die 10 nächsten gehen. Mit weniger als 10 beginnt die Erkundung nicht. Kriegerinnen gehen nicht in Höhlen.</li>
   <li>Drinnen gehören die Ameisen weiter zur Kolonie (Limit und Sieg zählen sie mit), sammeln aber nichts. Die Erkundung dauert etwa 90 Sekunden; über der Höhle zeigt ein Ring den Fortschritt.</li>
   <li>Das Ergebnis: <b>Glück</b> — 500 Nahrung, oder 200 Holz, oder 300 Nahrung und 75 Holz; <b>nichts</b> — die Ameisen kommen einfach heraus; <b>Pech</b> — die Ameisen verschwinden. So oder so stürzt der Eingang ein: Die Höhle ist erkundet und leuchtet nicht mehr; ein paar Minuten später verschwindet sie ganz.</li>
   <li>Stirbt unterwegs auch nur eine der zehn, kehren die anderen um, und die Höhle bleibt unerkundet.</li>
+  <li><b>Verzauberte Höhle.</b> Etwa die Hälfte der Höhlen ist verzaubert (beide Höhlen eines Paares gleich): Aus ihrem Eingang steigen leuchtende Sporen in der Farbe ihres Lichts. Sie braucht <b>20 Arbeiterinnen oder Architektinnen</b> statt 10, dafür ist ein Glücksfund doppelt so groß: 1000 Nahrung, oder 400 Holz, oder 600 Nahrung und 150 Holz. Die Chancen sind gleich; bei Pech verschwinden alle 20, und stirbt unterwegs auch nur eine der zwanzig, wird die Erkundung abgebrochen. Dein erster Glücksfund in einer verzauberten Höhle bringt die Errungenschaft „Verzauberte Höhle“.</li>
   <li>Auch der Gegner erkundet die Höhlen auf seiner Hälfte, wenn er Ameisen entbehren kann: Bei viel Nahrung schickt er Arbeiterinnen, sonst Architektinnen.</li>
   <li>Solange der Trupp drinnen ist, steigt Rauch aus der Höhle.</li>
   <li><img src="Textures/truffle_1_5.png" alt="" style="height:1.6em;vertical-align:middle"> <b>Trüffel.</b> Wo eine Höhle verschwunden ist, die Ressourcen gab oder den Trupp verschlang, wächst ein Trüffel (bei einer leeren nicht). Er wächst etwa 2,5 Minuten und kann erst ausgewachsen gesammelt werden – mit der Technologie „Neue Ressourcenart“ I, wie Pilze: automatisch in einer Zone oder per Klick mit ausgewählten Arbeiterinnen. Ein Trüffel hat 4 Stücke zu je 26 Nahrung (doppelt so viel wie der größte Pilz); mehrere Arbeiterinnen können gleichzeitig daran nagen. Aufgegessen wächst er nach einer Weile an derselben Stelle nach. Pilzzucht gilt nicht für Trüffel. Auf einen Trüffel lässt sich eine Sammelzone setzen; sie bleibt, während er nachwächst. Der Gegner frisst die Trüffel auf seiner Hälfte ebenfalls. 10 Stücke in einer Partie nach Hause gebracht geben das Erfolgsziel „Trüffeljagd“. Trüffel lassen sich in den Welteinstellungen abschalten (Häkchen „Trüffel“ in der Gruppe „Ressource“; Trüffel gibt es nur, wenn „Höhlen“ und „Pilze“ an sind).</li>
   <li>Alle Höhlen einer Karte sind verschieden: Art, Licht und seine Farbe wiederholen sich nicht. Um jede liegt Staub in der Farbe ihrer Erde.</li>
-  <li>Die Ergebnisse stehen in der Zeile „Höhlen“ der Spielauswertung und im Hauptmenü → Statistik (dort sieht man auch, welche der 7 Arten du schon erkundet hast). Für Höhlen gibt es drei Errungenschaften: „Schatz“, „Alle Tiefen“ und „Keine auslassen“.</li>
+  <li>Die Ergebnisse stehen in der Zeile „Höhlen“ der Spielauswertung und im Hauptmenü → Statistik (dort sieht man auch, welche der 7 Arten du schon erkundet hast). Für Höhlen gibt es vier Errungenschaften: „Schatz“, „Alle Tiefen“, „Keine auslassen“ und „Verzauberte Höhle“.</li>
 </ul>
 </section>
 
@@ -498,7 +526,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <li>Ein abgenagter Ast wächst nach ein paar Minuten nach — zuerst klein.</li>
   <li>Ab und zu schwankt der Baum im Wind: Von den Ästen, die niemand annagt, fallen <b>Eicheln</b> (Eiche, Nahrung) oder <b>Zapfen</b> (Kiefer, Holz). Eine Eichel oder einen Zapfen trägt ein Architekt; wird er getötet, bleibt die Last liegen, und ein anderer hebt sie auf.</li>
   <li>Die Wahl liegt bei dir: Markiere einen Baum mit dem Werkzeug „Forst“, dann nagen die Architekten ihn nicht mehr an — er gibt nur noch Früchte. Der Gegner entscheidet selbst: Solange er genug Holz hat, schont er seine Bäume für die Früchte. Die automatische Forstwirtschaft lässt die Bäume in Ruhe und ändert Ihre Wahl nie.</li>
-  <li><b>Wespen.</b> Mit der Zeit bekommt ein ausgewachsener Baum ein Wespennest <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. Die Wespen <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> kreisen über dem Baum und stechen jede Ameise darunter: Ein Arbeiter oder Architekt stirbt sofort, ein Krieger wird verwundet. Hoch in der Luft ist eine Wespe unerreichbar — Krieger beißen nur eine, die zum Stechen herabstößt. Solange Wespen leben, meiden die Architekten den Baum. Töten Sie die Wespen mit Kriegern, dann nagen die Architekten den Ast mit dem Nest ab (auch bei einem mit „Forst“ markierten Baum): Das Nest fällt und platzt, die Larven (je 5 Nahrung) tragen Arbeiter und Architekten heim. Ein paar Minuten später kann ein neues Nest erscheinen. Abgenagte Nester und getötete Wespen erscheinen in der Spielauswertung und in der Statistik; das erste abgenagte Nest bringt die Errungenschaft „Wespennest“. Wespen lassen sich in den Welteinstellungen abschalten (Kästchen „Wespen“ in der Gruppe „Wildtiere“; ohne Bäume keine Wespen).</li>
+  <li><b>Wespen.</b> Mit der Zeit bekommt ein ausgewachsener Baum ein Wespennest <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. Die Wespen <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> kreisen über dem Baum und stechen jede Ameise darunter: Ein Arbeiter oder Architekt stirbt sofort, ein Krieger wird verwundet. Hoch in der Luft ist eine Wespe unerreichbar — Krieger beißen nur eine, die zum Stechen herabstößt. Solange Wespen leben, meiden die Architekten den Baum. Töten Sie die Wespen mit Kriegern, dann nagen die Architekten den Ast mit dem Nest ab (auch bei einem mit „Forst“ markierten Baum): Das Nest fällt und platzt, die Larven (je 5 Nahrung) tragen Arbeiter und Architekten heim. Ein paar Minuten später kann ein neues Nest erscheinen. Nisten sich Wespen auf einem Baum auf Ihrer Hälfte ein, erscheint oben am Bildschirm die Meldung „Auf einem Baum haben sich Wespen eingenistet“. Im Platzregen entstehen keine neuen Nester — die Wespen ziehen ein, sobald der Regen vorbei ist. Abgenagte Nester und getötete Wespen erscheinen in der Spielauswertung und in der Statistik; das erste abgenagte Nest bringt die Errungenschaft „Wespennest“. Wespen lassen sich in den Welteinstellungen abschalten (Kästchen „Wespen“ in der Gruppe „Wildtiere“; ohne Bäume keine Wespen).</li>
   <li>Eine Wespe, die über ein Spinnennetz fliegt, bleibt darin hängen und zappelt nur noch schwach, bis eine Spinne kommt und sie in einen Kokon einspinnt — er zählt wie der Kokon eines Kriegers. Reißt das Netz (die Spinnen sind fort), fliegt die Wespe davon; Krieger können eine festhängende Wespe erledigen.</li>
   <li>Solange Ameisen unter einer Krone sind, wird sie durchscheinend.</li>
 </ul>
@@ -551,15 +579,19 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
      In den Welteinstellungen: Schnecken — Wenig / Normal / Viel (nur mit Teichen oder Bach).</p>
 
   <h3><img src="Textures/bombardier_icon.png" alt="" style="width:28px;vertical-align:middle"> Bombardierkäfer</h3>
-  <div class="stats"><span class="hp">Gesundheit 60</span><span>greift nicht an</span><span class="dmg">Wolke: Kriegerin −6</span><span>Belohnung 60 Nahrung</span></div>
-  <p>Ein friedlicher Wanderer ohne Zuhause: Er läuft in kurzen Etappen mit Pausen über das ganze Feld, hält sich von den Ameisenhügeln fern und tut niemandem etwas. Kriegerinnen greifen ihn nicht von selbst an — nur auf deinen Befehl (Rechtsklick auf den Käfer). Eine oder zwei Kriegerinnen erlegen ihn gefahrlos: Er geht nur langsam weg. Beißen ihn aber drei oder mehr zugleich, feuert der Käfer eine heiße Wolke nach hinten: Arbeiterinnen und Baumeisterinnen in der Wolke sterben, Kriegerinnen erhalten −6 und werden weggeschleudert. Danach lädt er 5 Sekunden nach und flieht — in dieser Zeit ist er wehrlos. In der Menge anzugreifen ist schlechter als zu zweit. Die Käfer kommen vom Feldrand: der erste nach etwa anderthalb Minuten, der nächste einige Minuten später. Der Gegner jagt ihn nicht. In den Welteinstellungen: „Bombardierkäfer“ — Wenig / Normal / Viel (1 / 2 / 3 Käfer gleichzeitig auf dem Feld; bei „Viel“ kommen neue schneller). Fallen bemerkt der Käfer nicht: Tritt er auf eine scharfe, verliert er 40 Gesundheit und rennt weit weg; eine zweite Falle tötet ihn, und der Besitzer der Falle bekommt die 60 Nahrung.</p>
+  <div class="stats"><span class="hp">Gesundheit 60</span><span>greift nicht an</span><span class="dmg">Wolke: Kriegerin −6</span><span>Belohnung 25 Nahrung</span></div>
+  <p>Ein friedlicher Wanderer ohne Zuhause: Er läuft in kurzen Etappen mit Pausen über das ganze Feld, hält sich von den Ameisenhügeln fern und tut niemandem etwas. Kriegerinnen greifen ihn nicht von selbst an — nur auf deinen Befehl (Kriegerinnen auswählen und den Käfer anklicken). Eine oder zwei Kriegerinnen erlegen ihn gefahrlos: Er geht nur langsam weg. Beißen ihn aber drei oder mehr zugleich, feuert der Käfer eine heiße Wolke nach hinten: Arbeiterinnen und Baumeisterinnen in der Wolke sterben, Kriegerinnen erhalten −6 und werden weggeschleudert. Danach lädt er 5 Sekunden nach und flieht — in dieser Zeit ist er wehrlos. In der Menge anzugreifen ist schlechter als zu zweit.</p>
+  <p>Die Käfer kommen vom Feldrand: der erste nach etwa anderthalb Minuten, der nächste einige Minuten später. Der Gegner jagt ihn nicht. In den Welteinstellungen: „Bombardierkäfer“ — Wenig / Normal / Viel (gleichzeitig so viele Käfer auf dem Feld wie Laufkäfer bei derselben Einstellung, aber sie wohnen nicht an Baumstümpfen, sondern kommen vom Feldrand; je mehr es sind, desto schneller kommen neue).</p>
+  <p>Fallen bemerkt der Käfer nicht: Tritt er auf eine scharfe, verliert er 40 Gesundheit und rennt weit weg; eine zweite Falle tötet ihn, und der Besitzer der Falle bekommt die 25 Nahrung.</p>
 
-  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Igel — Naturgewalten</h3>
+  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Igel</h3>
   <div class="stats"><span class="hp">unverwundbar</span><span>frisst Arbeiter und Baumeister</span><span class="dmg">Stacheln: Krieger −1</span></div>
-  <p>Ein Gast vom Feldrand, der nicht getötet werden kann. Er plant seinen Weg im Voraus um Steine, Hügel, Teiche und Nester der Roten Ameisen herum (den Bach überquert er nur auf einer Brücke); durch Sümpfe kriecht er langsamer, über Spinnennetze und Baumstümpfe geht er wie gewohnt; ab und zu bleibt er stehen und schnuppert. Einen Arbeiter oder Baumeister in der Nähe verfolgt und frisst er; nach 3 Ameisen ist er satt und jagt etwa 50 Sekunden lang niemanden. Im eigenen Ameisenhaufen sind die Ameisen vor ihm sicher. Beißen ihn Krieger (auf Ihren Befehl), rollt er sich für 4 Sekunden zu einer Stachelkugel ein: ihm passiert nichts, jeder Krieger bei ihm wird gestochen. Danach läuft er weg und lässt die Ameisen eine Weile in Ruhe — so lässt er sich mit Kriegern vertreiben. Der Gegner schickt einige Krieger auf ihn, wenn er an dessen Kolonie jagt. Nach 2–3 Minuten verlässt der Igel das Feld, später kommt ein neuer. In den Welteinstellungen, Abschnitt „Naturgewalten“: „Igel“ — Wenig / Normal / Viel (bei Viel bis zu zwei gleichzeitig, und sie kommen öfter). Fahren Sie mit der Maus über den Igel: Der Hinweis zeigt, ob er hungrig ist und wie viele Ameisen er noch frisst, oder satt und wann er wieder hungrig wird (Countdown).</p>
+  <p>Ein Gast vom Feldrand, der nicht getötet werden kann. Er plant seinen Weg im Voraus um Steine, Hügel, Teiche und Nester der Roten Ameisen herum (den Bach überquert er nur auf einer Brücke); durch Sümpfe kriecht er langsamer, über Spinnennetze und Baumstümpfe geht er wie gewohnt; ab und zu bleibt er stehen und schnuppert. Einen Arbeiter oder Baumeister in der Nähe verfolgt und frisst er; nach 3 Ameisen ist er satt und jagt etwa 50 Sekunden lang niemanden. Im eigenen Ameisenhaufen sind die Ameisen vor ihm sicher.</p>
+  <p>Beißen ihn Krieger (auf Ihren Befehl), rollt er sich für 4 Sekunden zu einer Stachelkugel ein: ihm passiert nichts, jeder Krieger bei ihm wird gestochen. Danach läuft er weg und lässt die Ameisen eine Weile in Ruhe — so lässt er sich mit Kriegern vertreiben. Der Gegner schickt einige Krieger auf ihn, wenn er an dessen Kolonie jagt. Nach 2–3 Minuten verlässt der Igel das Feld, später kommt ein neuer. In den Welteinstellungen, Abschnitt „Naturgewalten“: „Igel“ — Wenig / Normal / Viel (bei Viel bis zu zwei gleichzeitig, und sie kommen öfter).</p>
+  <p>Fahren Sie mit der Maus über den Igel: Der Hinweis zeigt, ob er hungrig ist und wie viele Ameisen er noch frisst, oder satt und wann er wieder hungrig wird (Countdown).</p>
   <p>Der Igel achtet auf niemanden — alle weichen ihm aus. Ameisen und Tiere gehen um ihn herum wie um einen wandernden Stein, mit reichlich Abstand (nur Krieger, die auf ihn geschickt wurden, kommen ganz heran). Wer ihm im Weg steht, geht beiseite: Gottesanbeterin und Bombardierkäfer treten ein Stück zur Seite; der Laufkäfer versteckt sich mit seinen Jungen im Bau unter dem Baumstumpf und kommt wieder heraus, wenn der Igel fort ist; Spinnen verlassen ihr Netz (es verschwindet bald) und laufen mit den Jungspinnen zu einem neuen Platz — stirbt die Mutter unterwegs, wächst eine der Jungen heran und spinnt das Netz selbst. Ein zusammengerollter Igel zuckt unter den Bissen der Krieger kaum merklich.</p>
 
-  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Gottesanbeterin — der Boss</h3>
+  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Gottesanbeterin</h3>
   <div class="stats"><span class="hp">Gesundheit 150</span><span class="dmg">Schlag gegen Kriegerin −8</span><span>Belohnung 60 Nahrung</span></div>
   <p>Wie viele es gibt, legen die Welteinstellungen fest: <i>Wenig</i> — eine, <i>Normal</i> — zwei (auf einer kleinen Karte eine), <i>Viel</i> — zwei bis vier.
         Sie lauert im neutralen Streifen, fast unsichtbar im Gras. Jede Ameise in Reichweite der Fangbeine trifft sie blitzschnell: Eine Arbeiterin stirbt,
@@ -574,7 +606,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="redants">
-  <h2><img src="Textures/red_ant_1.png" alt="">Rote Ameisen</h2>
+  <h2><img src="Textures/red_walk_0.png" alt="">Rote Ameisen</h2>
   <div class="stats"><span class="hp">Ameise 12</span><span class="hp">Nest 250</span><span>neutral</span></div>
   <p>Eine neutrale Kolonie: ein Nest in der Mitte (<i>Wenig</i>), zwei gespiegelt (<i>Normal</i>) oder je zwei auf jeder Hälfte (<i>Viel</i>).
         Die Roten sammeln Krümel um ihr Zuhause und <b>tun niemandem etwas</b>, bis man ihnen etwas tut.</p>
@@ -584,6 +616,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
           und ab und zu zieht ein Trupp der Roten zu einem <b>Überfall</b> auf ihre Arbeiterinnen.</li>
         <li>Ein zerstörtes Nest gibt seinen ganzen Nahrungsvorrat der Seite mit mehr Kriegerinnen in der Nähe. Der Vorrat steht im Hinweis.</li>
         <li>An Nestern der Roten Ameisen wachsen keine Nahrung und keine Pilze; Patrouillen gehen um sie herum.</li>
+        <li><b>Spinnen und Laufkäfer</b> jagen auch die Roten Ameisen — für sie ist das dieselbe Beute wie deine Ameisen und die des Gegners. Die Roten wehren sich: die gebissene und ihre Nachbarinnen stürzen sich auf den Jäger, und eine schwer verletzte Spinne oder ein Käfer zieht an einen neuen Ort.</li>
       </ul>
       <h3>Neue Kolonien</h3>
       <p>Hat ein Nest 200 Nahrung gesammelt, gibt es 75 davon und die Hälfte seiner Ameisen für eine <b>neue Kolonie</b> ab: Der Trupp zieht zu einem freien Platz am selben Ufer
@@ -595,12 +628,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="enemy">
-  <h2><img src="Textures/sect_warr_a.png" alt="">Der Gegner</h2>
+  <h2><img src="Textures/ant_warr_0.png" alt="">Der Gegner</h2>
   <p>Der Computergegner spielt nach denselben Regeln: Er brütet Ameisen aus, baut ein Labor und eine Kette von Lagern, setzt Zonen (rot gestrichelt), forscht,
         stellt Fallen, greift an und überquert den Bach über die Übergänge.</p>
       <ul>
         <li>Jagt störende Tiere, wenn er genug Kriegerinnen hat.</li>
-        <li>Schützt seine Arbeiterinnen im aggressiven Modus.</li>
+        <li>Schützt seine Arbeiterinnen: Freie Kriegerinnen stürzen sich auf die Angreifer.</li>
         <li>Sein Verhalten hängt von der gewählten <a href="#start">Schwierigkeit</a> ab.</li>
       </ul>
 </section>
@@ -615,11 +648,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       von den Kolonien getötete Wildtiere.</li>
     <li><b>Diagramme</b> — Ameisenzahl und Ressourcen beider Seiten über die Zeit. Schwerter markieren Angriffe: Die Zahl am Symbol ist, wie viele verschiedene Ameisen
       teilnahmen (auch per Klick auf einen Feind befohlene Angriffe zählen).</li>
+    <li>Symbole über den Diagrammen markieren die Entwicklung — Technologien, Automatisierer, Lager, das Labor — und abgerissene Lager („Lager zerstört"); auf ein Symbol zeigen, um zu sehen, was wann geschah.</li>
   </ul>
   <h3>Statistik und Bestenlisten</h3>
   <ul>
     <li><b>Statistik</b> (Hauptmenü) — Zähler über alle Partien: gespielte Partien (eine Partie zählt nach 2 Minuten Spiel oder wenn sie früher endet), Siege und Niederlagen
       nach Schwierigkeit, Spielzeit, gesammelte Ressourcen, vernichtete und verlorene Ameisen, Lager und Fallen, besiegte Tiere. Die Zähler liegen neben dem Spiel und in Steam.</li>
+    <li>In der Statistik gibt es auch die <b>„Bilanz der Kolonie"</b>: Brücken (zerstört / repariert), verlorene eigene und zerstörte feindliche Lager, erfolgreiche verzauberte Höhlen (der Name des Zählers erscheint beim Darüberzeigen).</li>
     <li><b>Bestenlisten</b> — der schnellste Sieg für jede Schwierigkeit, Kartengröße und jeden Modus (normal / reich): Welt-Top und deine Steam-Freunde.
       Nach einem Sieg zeigt der Ergebnisbildschirm deinen Platz. Ergebnisse im Modus Entdecker werden nicht gespeichert.</li>
   </ul>
@@ -654,6 +689,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><span class="k">S</span></td><td>Lager</td><td><span class="k">Home</span></td><td>Zum eigenen Ameisenhaufen</td></tr>
     <tr><td><span class="k">B</span></td><td>Falle</td><td><span class="k">Esc</span></td><td>Hauptmenü</td></tr>
     <tr><td><span class="k">Alt</span>+<span class="k">Enter</span></td><td>Vollbild / Fenster</td><td><span class="k">R</span></td><td>Neue Anordnung (erste Sekunden)</td></tr>
+    <tr><td><span class="k">Leertaste</span></td><td>Pause</td><td><span class="k">[</span> / <span class="k">]</span></td><td>Langsamer / schneller</td></tr>
   </table>
   <p>Maus: linke Taste — Auswahl, Rahmen, Befehl; rechte — ein Klick hebt die Auswahl auf und schließt Leisten, gehalten zieht sie das Feld; Rad — Zoom; mittlere Taste — zieht ebenfalls das Feld.</p>
 </section>
@@ -664,11 +700,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li>Beginne mit einigen Arbeiterinnen und nach 30 Sekunden ein paar Architektinnen: 35 Holz fürs Labor und 25 fürs Lager sind die wichtigste frühe Etappe.</li>
     <li>Stelle Lager an ressourcenreiche Stellen fern vom Ameisenhaufen — die Lieferung wird kurz, und die Pfade beschleunigen die Ameisen.</li>
-    <li>Schalte Alle angreifen ein und halte ein paar Kriegerinnen an den Sammelzonen — sie schützen die Arbeiterinnen vor Spinnen, Laufkäfern und Wasserläufern.</li>
+    <li>Schalte Alle angreifen ein und stelle ein paar Kriegerinnen als Posten an eine Sammelzone (zweiter Klick auf denselben Punkt) — sie laufen nicht auseinander und schützen die Arbeiterinnen vor Spinnen, Laufkäfern und Wasserläufern.</li>
     <li>Schicke Arbeiterinnen nicht durch Sümpfe: Dort sind sie langsam und altern schnell.</li>
     <li>Rühre die Roten nicht ohne Not an — eine Fehde bringt Überfälle auf deine Arbeiterinnen. Ein zerstörtes Nest gibt aber seinen ganzen Nahrungsvorrat.</li>
     <li>Geh die Gottesanbeterin mit einer großen Menge an oder locke sie auf Fallen — 60 Nahrung sind es wert.</li>
-    <li>Stelle Kriegerinnen als Posten an eine Sammelzone (zweiter Klick auf denselben Punkt) — sie laufen nicht auseinander und schützen die Arbeiterinnen.</li>
     <li>Schicke Arbeiterinnen an eine große Schnecke, die über deine Nahrung kriecht — sie bringt bis zu 70 Nahrung.</li>
     <li>Lager ausbauen wirkt prozentual auf den Vorrat — es lohnt sich mehr, wenn du viele Ressourcen hast.</li>
   </ul>

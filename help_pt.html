@@ -68,6 +68,7 @@ h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 16px;
   font: 700 28px/1.15 var(--title); letter-spacing: 1px; color: var(--wood-d); }
 h2 img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
 h3 { font: 700 19px var(--title); color: #7a3d10; margin: 22px 0 8px; letter-spacing: .5px; }
+h4 { font: 700 16px var(--title); color: #7a3d10; margin: 14px 0 6px; letter-spacing: .5px; }
 p { margin: 0 0 10px; }
 a { color: #8a3d0c; }
 ul { margin: 6px 0 12px; padding-left: 22px; }
@@ -94,6 +95,7 @@ figure img:hover { transform: scale(1.01); }
 figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; font-style: italic; text-align: center; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: start; }
 .side { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.side > :only-child { grid-column: 1 / -1; }   /* (no picture beside it: the whole width) */
 
 /* ---------- cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 10px 0 6px; }
@@ -154,7 +156,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#start"><img src="Textures/icon_difficulty.png" alt="">Início da partida</a>
   <a href="#ui"><img src="Textures/icon_mode.png" alt="">Interface</a>
   <a href="#res"><img src="Textures/order_gather_food_1.png" alt="">Recursos</a>
-  <a href="#units"><img src="Textures/sect_work_a.png" alt="">Unidades</a>
+  <a href="#units"><img src="Textures/ant_work_0.png" alt="">Unidades</a>
   <a href="#build"><img src="Textures/sklad.png" alt="">Construções e armadilhas</a>
   <a href="#tech"><img src="Textures/tech_dna.png" alt="">Pesquisa</a>
   <a href="#auto"><img src="Textures/auto_zones.png" alt="">Automação</a>
@@ -166,8 +168,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#trees"><img src="Textures/tree_oak_full.png" alt="">Árvores</a>
   <a href="#mush"><img src="Textures/mushroom_3.png" alt="">Cogumelos</a>
   <a href="#fauna"><img src="Textures/fauna_spider_1.png" alt="">Vida selvagem</a>
-  <a href="#redants"><img src="Textures/red_ant_1.png" alt="">Formigas ruivas</a>
-  <a href="#enemy"><img src="Textures/sect_warr_a.png" alt="">O inimigo</a>
+  <a href="#redants"><img src="Textures/red_walk_0.png" alt="">Formigas ruivas</a>
+  <a href="#enemy"><img src="Textures/ant_warr_0.png" alt="">O inimigo</a>
   <a href="#result"><img src="Textures/icon_win.png" alt="">Resultados e gráficos</a>
   <a href="#settings"><img src="Textures/icon_map.png" alt="">Opções</a>
   <a href="#keys"><img src="Textures/backspace.png" alt="">Teclas de atalho</a>
@@ -186,7 +188,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li><b>Vitória</b> — o inimigo não tem mais nenhuma operária (incluindo os ovos na incubadora) e tem menos de 5 de comida, então não pode chocar uma nova.</li>
     <li><b>Derrota</b> — o mesmo aconteceu com sua colônia.</li>
-    <li>Construções não podem ser destruídas: as colônias só matam as formigas uma da outra.</li>
+    <li>As construções não são eternas: armazéns e pontes podem ser derrubados (veja <a href="#build">«Construções e armadilhas»</a>), mas quem decide a partida são só as formigas.</li>
   </ul>
 </section>
 
@@ -204,8 +206,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         em melhorias e armazéns ele gasta só o que tem além das suas reservas. Assim, a vitória mais rápida não se consegue com uma investida precoce.</p>
       <p>Durante uma partida, o menu também mostra <b>Continuar</b> e <b>Recomeçar</b> (o mesmo mapa desde o início). Há ainda as <b>Estatísticas</b> — seus contadores
         de todas as partidas — e as <b>Classificações</b> da Steam das vitórias mais rápidas.</p>
+      <p>Depois de escolher o modo, abre-se a tela de ajustes da partida; o jogo começa com <b>Começar</b>. A escolha fica salva.</p>
       <p>Não gostou da disposição dos objetos? Logo depois do início, enquanto a dica aparece embaixo (cerca de 10 segundos após o mapa surgir), pressione <span class="k">R</span>: pedras, pântanos, lagos, árvores, cavernas e criaturas somem de trás para frente e são dispostos de novo; os formigueiros ficam no lugar. Não é o mesmo que «Recomeçar», que repete o mesmo mapa.</p>
-      <p>Depois abre-se a tela de ajustes da partida; o jogo começa com <b>Começar</b>. A escolha fica salva.</p>
   <h3>Dificuldade</h3>
   <p>A dificuldade muda apenas o rival do computador:</p>
   <p>Em todos os níveis ele primeiro se defende: parte dos guerreiros sempre fica em casa, vigia suas zonas e protege suas formigas dos predadores; só os guerreiros de sobra atacam, quando há o bastante.</p>
@@ -218,7 +220,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   </table>
   <h3>Mapa e visibilidade</h3>
   <ul>
-    <li><b>Mapa</b>: Pequeno (800×600), Médio (1152×864), Grande (1440×1080), Enorme (1728×1296). Num mapa maior há proporcionalmente mais pedras, pântanos e grama.</li>
+    <li><b>Mapa</b>: Pequeno (800×600), Médio (1152×864), Grande (1440×1080), Enorme (1728×1296), Gigante (3840×2880). Num mapa maior há proporcionalmente mais pedras, pântanos e grama.</li>
+    <li><b>Mapa gigante</b> — quase 5 vezes maior que o Enorme e feito para uma exploração longa: tem o triplo de cavernas, árvores, caracóis, ouriços, lagoas, pântanos, louva-a-deus e outros habitantes. Joga-se só com zoom — «Mapa inteiro visível» não está disponível nele. No canto inferior direito aparece um minimapa: em verde — as suas formigas (guerreiras maiores), armazéns (quadrados) e formigueiro (anel); em vermelho — os inimigos visíveis agora; a moldura clara é o que está na tela. Um clique ou arrastar no minimapa leva a câmera até lá. Quando o painel de texto aparece embaixo, o minimapa sobe acima dele. O minimapa também mostra os lagos, o riacho com seus canais e, na chuva, as poças; a seta laranja indica de onde virá a manobra. O minimapa fica sempre acima das dicas (abaixo do menu de pausa) e, enquanto o cursor está sobre ele, dicas e silhuetas de posicionamento do campo não aparecem.</li>
     <li><b>Névoa de guerra</b> — só se vê o que está perto do seu formigueiro, dos seus armazéns e das suas formigas. O terreno explorado fica semivisível; um formigueiro inimigo encontrado e seus armazéns permanecem no mapa. Explosões e efeitos na névoa não são vistos. Cada nível do Salto genético aumenta o alcance de visão.</li>
     <li><b>Mapa inteiro visível</b> — com a roda do mouse dá para afastar até ver o campo inteiro. Sem esta opção, não além de 800×600 — o campo rola.</li>
   </ul>
@@ -241,20 +244,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li><b>Construir</b> — chocar formigas e construções.</li>
     <li><b>Tecnologia</b> — melhorias, automação e armadilhas (depois de construir o laboratório).</li>
     <li><span class="res"><img src="Textures/eda_1.png" alt=""></span> <b>Comida</b> e <span class="res"><img src="Textures/der_1.png" alt=""></span> <b>Madeira</b> — suas reservas.</li>
-    <li><b>Zona</b> — desenhar zonas de coleta: <b>On</b> — adicionar, <b>Off</b>; teclas <span class="k">=</span> / <span class="k">-</span>.</li>
+    <li><b>Zona</b> — desenhar zonas de coleta: o interruptor ao lado do botão escolhe entre adicionar zonas ou apagá-las; teclas <span class="k">=</span> / <span class="k">-</span>.</li>
     <li><b>Ataque</b> — painel de ordens e ataque. <b>Modo</b> — silvicultura, micocultura e conduta das unidades.</li>
-    <li>À direita — o tempo de jogo. Embaixo — a linha de dicas e o painel das formigas selecionadas.</li>
+    <li>À direita — o tempo de jogo; um clique nele pausa o jogo (ou <span class="k">Espaço</span>). Os botões ‹ › ao lado do relógio ou as teclas <span class="k">[</span> e <span class="k">]</span> mudam a velocidade: ×1, ×2, ×3, ×4. O relógio segue o tempo do jogo: na pausa para, acelerado corre mais rápido. Acelerar e pausar não afetam os placares — conta o tempo de jogo. A placa entre os botões mostra a velocidade (›, ››, ›››, ››››) ou a pausa ‖. Na pausa o campo fica escurecido e não aceita ordens; para voltar ao jogo, aperte <span class="k">Espaço</span>, clique no relógio ou no botão ▶ embaixo da tela. Embaixo — a linha de dicas e o painel das formigas selecionadas.</li>
   </ul>
   <h3>Câmera</h3>
   <ul>
     <li>Roda do mouse — aproximar/afastar em direção ao cursor (até 2,5×).</li>
-    <li>Botão direito pressionado — arrastar o campo («pegar e puxar»); um clique direito curto continua cancelando a seleção.</li>
-    <li>Setas — rolar o campo; botão direito (ou do meio) pressionado — arrastar o campo.</li>
+    <li>Botão direito pressionado — arrastar o campo; um clique direito curto cancela a seleção.</li>
+    <li>Setas — rolar o campo; o botão do meio também arrasta o campo.</li>
     <li><span class="k">Home</span> — voltar ao seu formigueiro.</li>
   </ul>
   <h3>Dicas ao passar o mouse</h3>
   <p>Aponte para uma formiga, planta, cogumelo, armadilha, animal ou formigueiro — aparece um cartão: saúde, idade,
-    crescimento, amadurecimento, apodrecimento, carga da armadilha, as reservas de um ninho de formigas ruivas etc.</p>
+    crescimento, amadurecimento, apodrecimento, carga da armadilha, as reservas de um ninho de formigas ruivas etc. Sobre o minimapa (mapa Gigante) as dicas não aparecem.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -282,16 +285,17 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="units">
-  <h2><img src="Textures/sect_work_a.png" alt="">Unidades</h2>
+  <h2><img src="Textures/ant_work_0.png" alt="">Unidades</h2>
   <p>As formigas são chocadas no painel <b>Construir</b>: primeiro aparece um ovo na incubadora ao redor do formigueiro (até 16 de uma vez), e dele sai a formiga.
      <b>Shift + tecla</b> encomenda 16 formigas de uma vez.</p>
   <table>
         <tr><th>Unidade</th><th>Preço</th><th>Função</th></tr>
-        <tr><td><img src="Textures/sect_work_a.png" alt=""><b>Operária</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Coleta comida e cogumelos. 1 ponto de saúde.</td></tr>
-        <tr><td><img src="Textures/sect_arch_a.png" alt=""><b>Construtora</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Coleta madeira e junco. 1 ponto de saúde. No Novo jogo, nem você nem o inimigo podem chocar construtoras nos primeiros 30 segundos após o início (a primeira operária), para que a partida comece de forma justa; no modo muitos recursos, imediatamente.</td></tr>
-        <tr><td><img src="Textures/sect_warr_a.png" alt=""><b>Guerreira</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Ataque e defesa. Saúde 10 (15/20/25 com Guerreiras fortes). Requer o laboratório.</td></tr>
+        <tr><td><img src="Textures/ant_work_0.png" alt=""><b>Operária</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Coleta comida e cogumelos. 1 ponto de saúde.</td></tr>
+        <tr><td><img src="Textures/ant_arch_0.png" alt=""><b>Construtora</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Coleta madeira e junco. 1 ponto de saúde.**</td></tr>
+        <tr><td><img src="Textures/ant_warr_0.png" alt=""><b>Guerreira</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Ataque e defesa. Saúde 10 (15/20/25 com Guerreiras fortes). Requer o laboratório.</td></tr>
       </table>
       <p style="font-size:13px">* A cada nível de Guerreiras fortes a guerreira fica mais cara: 35/15, 45/25, 50/30. A melhoria vale só para guerreiras novas.</p>
+      <p style="font-size:13px">** No Novo jogo nenhum lado pode chocar construtoras nos primeiros 30 segundos após o nascimento da primeira operária, para que o início seja justo; no modo muitos recursos, pode-se imediatamente.</p>
   <h3>Limite e idade</h3>
   <ul>
     <li>No máximo 40 operárias e 40 construtoras; cada armazém aumenta cada limite em 10. Guerreiras não têm limite.</li>
@@ -337,6 +341,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>As armadilhas do inimigo são igualmente perigosas. O inimigo coloca armadilhas a partir da dificuldade Normal.</li>
     <li>A automação Armadilhas as coloca sozinha.</li>
   </ul>
+  <h3>Construir, derrubar e consertar</h3>
+  <ul>
+    <li>O laboratório ou o armazém comprados são erguidos pelas <b>construtoras</b>: até 10 de uma vez, quanto mais, mais rápido (uma construtora ergue um armazém em cerca de 100 segundos). Durante a obra, o prédio vai aparecendo por etapas. Uma armadilha é colocada por uma construtora.</li>
+    <li><b>Derrubar um armazém</b>: selecione quaisquer formigas e clique com o botão esquerdo num armazém seu ou num armazém inimigo encontrado. Até 10 formigas o derrubam; uma guerreira trabalha por quatro. A ordem é marcada por uma linha tracejada vermelha e um anel vermelho com bandeirinha. Um armazém derrubado deixa de dar +10 ao limite, e suas ruínas somem aos poucos.</li>
+    <li><b>Consertar</b>: as construtoras consertam de graça um armazém seu meio derrubado — selecione-as e clique no armazém com o botão direito (marca amarela); é tão rápido quanto construir. O inimigo conserta seus armazéns sozinho.</li>
+    <li>O inimigo também faz incursões: quando tem guerreiras livres suficientes (não no primeiro minuto), envia quatro para derrubar o seu armazém mais próximo dele e, depois de uma incursão, espera pelo menos um minuto e meio.</li>
+  </ul>
 </section>
 
 <!-- ===================================================================== -->
@@ -350,7 +361,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><img src="Textures/tech_maneuver.png" alt=""><b>Manobra</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">70</span></td><td>Libera o tipo de ataque Manobra — as guerreiras contornam o inimigo em arco e atacam pelo flanco; mais rápido a cada nível.</td></tr>
     <tr><td><img src="Textures/tech_dna.png" alt=""><b>Salto genético</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">85</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">95</span></td><td>Velocidade das formigas ×1,2 / ×1,4 / ×1,6 e alcance de visão na névoa.</td></tr>
     <tr><td><img src="Textures/tech_swords.png" alt=""><b>Guerreiras fortes</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">30</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">7</span></td><td>As guerreiras novas têm 15 / 20 / 25 de saúde em vez de 10.</td></tr>
-    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Ampliar armazém</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Criação de comida e madeira: +5% / +10% / +18% de renda dos armazéns.</td></tr>
+    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Ampliar armazém</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>As reservas de comida e madeira crescem sozinhas: +5% / +10% / +18% de tempos em tempos.</td></tr>
     <tr><td><img src="Textures/tech_depots.png" alt=""><b>Mais armazéns</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">30</span> <span class="res"><img src="Textures/der_1.png" alt="">15</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">25</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span> <span class="res"><img src="Textures/der_1.png" alt="">40</span></td><td>+1 armazém além de cinco por nível.</td></tr>
     <tr><td><img src="Textures/tech_mushroom.png" alt=""><b>Novo tipo de recurso</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">125</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">180</span></td><td>I — as operárias coletam cogumelos, dá para pôr zonas sobre cogumelos; II — os cogumelos da nossa metade crescem 20% mais rápido; III — crescem 20% mais.</td></tr>
   </table>
@@ -361,12 +372,14 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="auto">
   <h2><img src="Textures/auto_zones.png" alt="">Automação</h2>
   <p>É comprada uma vez na coluna direita do painel Tecnologia. Depois, a maioria se liga e desliga com o botão <i>Auto / Manual</i>.</p>
+  <p>Interruptor de um automatizador: <b>«Manual»</b> — trilho escuro, botão à esquerda; <b>«Auto»</b> — trilho dourado, botão à direita. Um clique alterna.</p>
+  <figure style="max-width:452px"><img src="help/auto_switch.png" alt=""><figcaption>Esquerda — «Manual», direita — «Auto»</figcaption></figure>
   <div class="cards">
     <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Zonas</h4><p>As zonas de coleta são colocadas automaticamente ao redor dos recursos.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Silvicultura</h4><p>Parte do matagal automaticamente não é coletada — vira madeira.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
     <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Micocultura</h4><p>Nos micélios da sua metade fica ~40% dos cogumelos — os micélios crescem mais rápido. Requer Novo tipo de recurso I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
     <div class="card"><h4><img src="Textures/auto_build.png" alt="">Construção</h4><p>Choca automática: a colônia choca sozinha as formigas necessárias.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Ataque</h4><p>Ataque automático. Libera o interruptor <b>“Auto”</b> da aba Ataque. Quando está ligado, suas formigas prestes a morrer de velhice — operárias, construtoras e guerreiras — não morrem simplesmente: largam tudo (inclusive a carga) e partem para cima das formigas inimigas. O inimigo sempre faz isso.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Ataque</h4><p>Ataque automático: as formigas velhas partem para cima do inimigo antes de morrer. Liga-se com o interruptor <b>“Auto”</b> da aba Ataque; mais em <a href="#attack">«Ataque»</a>.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Armadilhas</h4><p>Autoarmadilhas: as armadilhas são colocadas sozinhas enquanto houver recursos. Com <i>Auto</i> ligado, aparece ao lado o controle <b>Frequência de pôr armadilhas</b>: mais à esquerda, mais raro (no extremo esquerdo as armadilhas não são postas); mais à direita, mais vezes — de 1 armadilha a cada 7,5 s a 1 armadilha a cada 0,8 s.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
@@ -383,9 +396,11 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       <ul>
         <li><b>Silvicultura</b> <span class="k">F</span> — marque as plantas que as operárias não vão tocar: elas crescerão até virar madeira. «+» no cursor — marcar, «−» — tirar a marca.</li>
         <li><b>Micocultura</b> <span class="k">G</span> — da mesma forma marcam-se os cogumelos que não serão coletados.</li>
-        <li><b>Conduta das unidades</b>:
-          <ul><li><b>Atacar todos</b> — as guerreiras livres protegem as operárias: atiram-se sobre qualquer animal ou inimigo que as tenha atacado.</li>
-              <li><b>Colheita</b> — todas as forças na coleta de recursos.</li></ul></li>
+      </ul>
+      <h4>Conduta das unidades</h4>
+      <ul>
+        <li><b>Atacar todos</b> — as guerreiras livres protegem as operárias: atiram-se sobre qualquer animal ou inimigo que as tenha atacado.</li>
+        <li><b>Colheita</b> — todas as forças na coleta de recursos.</li>
       </ul>
     </div>
     <figure><img src="help/panel_mode.jpg" alt="Painel Modo"><figcaption>O painel Modo</figcaption></figure>
@@ -412,6 +427,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <div class="card"><h4><img src="Textures/order_gather_food_1.png" alt="">Na comida / num cogumelo</h4><p>As operárias coletam a comida próxima, mesmo fora das zonas, e levam para casa. Um cogumelo, elas roem (se os cogumelos estiverem pesquisados).</p></div>
     <div class="card"><h4><img src="Textures/order_gather_wood_1.png" alt="">Na madeira</h4><p>As construtoras coletam a madeira próxima.</p></div>
     <div class="card"><h4><img src="Textures/order_flag_red_1.png" alt="">Num inimigo / animal</h4><p>As selecionadas atacam o alvo (círculo tracejado vermelho). Se ele morrer, passam para os filhotes do ninho; senão, esperam.</p></div>
+    <div class="card"><h4><img src="Textures/sklad.png" alt="">Num armazém / numa ponte</h4><p>Botão esquerdo — as selecionadas derrubam o armazém ou a ponte (linha tracejada vermelha). A última ponte sobre o riacho não pode ser derrubada.</p></div>
+    <div class="card"><h4><img src="Textures/bridge_fixed.png" alt="">Consertar</h4><p>Botão direito com construtoras selecionadas — consertar uma ponte quebrada ou um armazém meio derrubado (linha tracejada amarela).</p></div>
   </div>
   <p>A mira verde no cursor mostra para onde as formigas podem ser enviadas. As formigas cumprem a ordem mesmo depois de cancelada a seleção
      e depois voltam ao trabalho habitual. Ataques ordenados com clique num inimigo também aparecem nos gráficos.</p>
@@ -428,7 +445,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         <li><b>«‹ 1 ›»</b> — quantas formigas enviar (segurar — rápido). As escolhidas ficam marcadas com um anel.</li>
         <li><b>Ataque</b> — enviar o destacamento.</li>
         <li><b>Tipo de ataque</b>: <i>Direto</i> — de frente; <i>Manobra</i> — em arco contornando (requer a pesquisa Manobra).</li>
-        <li><b>Ataque constante</b> — as guerreiras são enviadas sem parar contra o inimigo; o painel fica aberto e mostra quantas estão «atacando».</li>
+        <li><b>Seta de manobra.</b> Com o painel «Ataque» aberto e «Manobra» escolhida, um clique em qualquer ponto do campo define de onde atacar: na metade inimiga a seta vai para o ponto do clique; na sua, para a linha a partir do formigueiro inimigo. Não é preciso ver o formigueiro inimigo. Depois do clique, uma seta-rastro que se apaga fica por 2 segundos, e no minimapa a seta é marcada por um ícone laranja.</li>
+        <li><b>Ataque constante</b> — as guerreiras são enviadas sem parar contra o inimigo. Enquanto está ativo, sob a aba «Ataque» aparece uma linha: uma espada, o sinal ∞ (passe o mouse: quem ataca quem) e um x que o desliga.</li>
       </ul>
     </div>
     <figure><img src="help/panel_attack.jpg" alt="Painel Ataque"><figcaption>O painel Ataque</figcaption></figure>
@@ -441,6 +459,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Quando a colônia é atacada, toca um alarme e a música muda para a de combate.</li>
     <li><b>Ataque automático</b> (tecnologia Ataque, ligado com “Auto” na aba Ataque): pouco antes de morrer de velhice, qualquer formiga sua — operária, construtora ou guerreira — larga o trabalho e corre para atacar as formigas inimigas, um pouco mais rápido que o normal. Sem a tecnologia, as formigas velhas simplesmente morrem. O inimigo sempre usa seu ataque automático.</li>
     <li>As guerreiras se defendem mesmo sem essa tecnologia: no modo <b>“Atacar todos”</b> (aba Modo, Conduta das unidades) uma guerreira ataca sozinha qualquer inimigo por perto — numa zona, junto à colônia, no caminho. No modo <b>“Colheita”</b> as guerreiras não atacam sozinhas. Para mandar guerreiras a um alvo distante ou à colônia inimiga, use o painel Ataque ou selecione-as e aponte o alvo.</li>
+    <li><b>Guerreiros sem ordens</b> (em qualquer modo — “Colheita” ou “Atacar todos”) atacam sozinhos as vespas que voam sobre suas zonas de coleta e as formigas inimigas que derrubam seu armazém. O inimigo defende suas zonas e armazéns do mesmo jeito. No mapa Gigante os guerreiros percebem o ataque a um armazém de mais longe.</li>
   </ul>
 </section>
 
@@ -462,6 +481,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <figure><img src="help/spider.jpg" alt="Teia junto às pedras"><figcaption>Uma teia junto às pedras e um lago do lado inimigo</figcaption></figure>
   </div>
   <p>Há de um a quatro lagos, e os dois lados recebem igual: um no centro, os pares espelhados. Se o mapa tem riacho, dele saem braços laterais para os lagos próximos — canais estreitos que desembocam no lago (espelhados nas duas metades). Um canal, como o riacho, não pode ser atravessado: contorna-se o lago.</p>
+  <h3>Chuva</h3>
+  <p>De vez em quando cai um aguaceiro. Antes dele, a sombra de uma nuvem avança sobre o campo vinda do oeste; sob o relógio, no canto superior direito, uma contagem regressiva mostra o tempo até a chuva e, durante ela, até o fim. No aguaceiro escurece; quando é forte, relampeja e troveja. As formigas andam 15% mais devagar e a chuva apaga as trilhas. As formigas e todas as criaturas contornam as poças.</p>
+  <p>Os lagos e o riacho transbordam: a comida na margem fica alagada, e uma formiga que fica tempo demais em água funda se afoga. A água transborda de forma desigual: em alguns lugares bem além das margens, em outros quase nada.</p>
+  <p>No auge da cheia ela pode arrastar uma ponte (e a sua gêmea na outra metade do campo); então não há passagem por ela, e todos dão a volta pelas outras pontes (uma margem nunca fica isolada). A mensagem «Ponte arrastada» no alto da tela avisa disso. Para consertá-la, selecione construtoras e clique nela com o botão direito: 20 de madeira, até 3 construtoras; o inimigo conserta as suas sozinho.</p>
+  <p>Enquanto o chão está molhado, a grama e os cogumelos crescem até 40% mais rápido. As vespas voltam aos ninhos, os besouros-bombardeiros se escondem (além da borda do campo ou na toca de um carabídeo) e os caracóis saem da água três vezes mais.</p>
+  <p>Depois da chuva as poças secam aos poucos e a água volta ao leito. Nas configurações do mundo, em «Elementos»: «Chuva» — mais ou menos a cada 8, 5, 3 ou 2 minutos; pode ser desligada.</p>
+  <p>Uma ponte também pode ser desmontada: selecione formigas e clique nela com o botão esquerdo — até 3 formigas a desmontam; uma guerreira trabalha por quatro. A última passagem sobre o riacho não pode ser desmontada. As construtoras consertam de graça uma ponte meio desmontada (botão direito). O inimigo conserta suas pontes quando a água está calma.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -470,18 +496,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <div class="row">
     <figure><img src="Textures/cave_peat_open.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
     <figure><img src="Textures/cave_peat_closed.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
+    <figure><img src="Textures/cave_magic_help.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
   </div>
-  <p>O campo pode ter cavernas (ajustes do mundo: <i>Poucos / Normal / Muitos</i> — 2, 4 ou 6, em pares: uma em cada metade). Cada uma tem seu aspecto: pedra, terra preta, argila, sob as raízes, arenito, calcário, turfa; lá dentro brilha uma luz — diferente em cada caverna.</p>
+  <p>O campo pode ter cavernas (ajustes do mundo: <i>Poucos / Normal / Muitos</i> — 2, 4 ou 6, em pares: uma em cada metade). Com um riacho <i>Normal</i>, <i>Muitos</i> ou <i>Abundância</i>, as cavernas e os ninhos de formigas-vermelhas ficam do outro lado da água em relação às duas colônias — nos oásis entre os riachos, além do terreno das colônias: os lugares mais perigosos e mais ricos do mapa. Cada uma tem seu aspecto: pedra, terra preta, argila, sob as raízes, arenito, calcário, turfa; lá dentro brilha uma luz — diferente em cada caverna.</p>
 <ul>
   <li>Selecione <b>10 operárias ou construtoras</b> e clique na caverna: vão exatamente as 10 mais próximas. Com menos de 10 a exploração não começa. Guerreiras não entram em cavernas.</li>
   <li>Lá dentro as formigas continuam sendo da colônia (contam no limite e na vitória), mas não coletam nada. A exploração leva cerca de 90 segundos; sobre a caverna aparece um anel de progresso.</li>
   <li>O resultado: <b>sorte</b> — 500 de comida, ou 200 de madeira, ou 300 de comida e 75 de madeira; <b>nada</b> — as formigas simplesmente saem; <b>azar</b> — as formigas somem. De qualquer forma a entrada desaba: a caverna está explorada e não brilha mais; alguns minutos depois some de vez.</li>
   <li>Se uma das dez morrer no caminho, as outras voltam e a caverna fica sem explorar.</li>
+  <li><b>Caverna encantada.</b> Cerca de metade das cavernas são encantadas (as duas de um par por igual): da sua entrada sobem esporos luminosos da cor da sua luz. São precisas <b>20 operárias ou construtoras</b> em vez de 10, mas um achado vale o dobro: 1000 de comida, ou 400 de madeira, ou 600 de comida e 150 de madeira. As probabilidades são as mesmas; com azar desaparecem as 20, e se uma só das vinte morrer pelo caminho, a exploração é cancelada. O seu primeiro achado de sorte numa caverna encantada dá a conquista «Caverna encantada».</li>
   <li>O inimigo também explora as cavernas da sua metade quando pode dispensar formigas: com muita comida manda operárias; senão, construtoras.</li>
   <li>Enquanto a expedição está lá dentro, sobe fumaça da caverna.</li>
   <li><img src="Textures/truffle_1_5.png" alt="" style="height:1.6em;vertical-align:middle"> <b>Trufa.</b> Onde some uma caverna que deu recursos ou engoliu a expedição, nasce uma trufa (numa vazia, não). Ela cresce por cerca de 2,5 minutos e só pode ser colhida depois de crescida, com a tecnologia «Novo tipo de recurso» I, como os cogumelos: automaticamente numa zona ou com um clique das operárias selecionadas. Uma trufa tem 4 pedaços de 26 de comida (o dobro do maior cogumelo); várias operárias podem roê-la ao mesmo tempo. Comida por inteiro, depois de um tempo volta a crescer no mesmo lugar. O cultivo de cogumelos não vale para as trufas. Dá para pôr uma zona de coleta sobre uma trufa, e ela não some enquanto a trufa volta a crescer. O inimigo também come as trufas da sua metade. 10 pedaços levados para casa em uma partida dão a conquista «Caçadora de trufas». As trufas podem ser desligadas nas configurações do mundo (caixa «Trufas» no grupo «Recurso»; só há trufas com «Cavernas» e «Cogumelos» ligados).</li>
   <li>Todas as cavernas de um mapa são diferentes: o tipo, a luz e a cor dela não se repetem. Ao redor de cada uma há poeira da cor da sua terra.</li>
-  <li>Os resultados estão na linha «Cavernas» do resumo da partida e em menu principal → Estatísticas (onde também se vê quais dos 7 tipos você já explorou). As cavernas têm três conquistas: «Tesouro», «Todas as profundezas» e «Nenhuma para trás».</li>
+  <li>Os resultados estão na linha «Cavernas» do resumo da partida e em menu principal → Estatísticas (onde também se vê quais dos 7 tipos você já explorou). As cavernas têm quatro conquistas: «Tesouro», «Todas as profundezas», «Nenhuma para trás» e «Caverna encantada».</li>
 </ul>
 </section>
 
@@ -498,7 +526,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <li>Um galho roído volta a crescer após alguns minutos — pequeno no início.</li>
   <li>De vez em quando a árvore balança ao vento: dos galhos que ninguém rói caem <b>bolotas</b> (carvalho, comida) ou <b>pinhas</b> (pinheiro, madeira). Uma bolota ou uma pinha é levada por um arquiteto; se ele for morto, a carga fica no chão e outro a apanha.</li>
   <li>A escolha é sua: marque uma árvore com a ferramenta «Florestas» e os arquitetos param de roê-la — ela só dará frutos. O inimigo decide sozinho: enquanto tiver madeira suficiente, poupa as suas árvores pelos frutos. A silvicultura automática não mexe nas árvores nem muda a sua escolha.</li>
-  <li><b>Vespas.</b> Com o tempo, uma árvore crescida ganha um ninho de vespas <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. As vespas <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> voam em círculo sobre a árvore e picam qualquer formiga embaixo: um operário ou arquiteto morre na hora, um guerreiro fica ferido. No alto, a vespa está fora de alcance — os guerreiros só mordem a que mergulha para picar. Enquanto houver vespas vivas, os arquitetos evitam a árvore. Mate as vespas com guerreiros e os arquitetos roerão o galho do ninho (mesmo numa árvore marcada com «Florestas»): o ninho cai e se rompe, e operários e arquitetos levam as larvas (5 de comida cada). Alguns minutos depois pode surgir um novo ninho. Ninhos derrubados e vespas mortas entram no resultado da partida e nas Estatísticas, e o primeiro ninho derrubado dá a conquista «Ninho de vespas». As vespas podem ser desligadas nas configurações do mundo (caixa «Vespas» no grupo «Vida selvagem»; sem árvores não há vespas).</li>
+  <li><b>Vespas.</b> Com o tempo, uma árvore crescida ganha um ninho de vespas <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. As vespas <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> voam em círculo sobre a árvore e picam qualquer formiga embaixo: um operário ou arquiteto morre na hora, um guerreiro fica ferido. No alto, a vespa está fora de alcance — os guerreiros só mordem a que mergulha para picar. Enquanto houver vespas vivas, os arquitetos evitam a árvore. Mate as vespas com guerreiros e os arquitetos roerão o galho do ninho (mesmo numa árvore marcada com «Florestas»): o ninho cai e se rompe, e operários e arquitetos levam as larvas (5 de comida cada). Alguns minutos depois pode surgir um novo ninho. Quando vespas fazem ninho numa árvore da sua metade, no alto da tela aparece a mensagem «Vespas fizeram ninho numa árvore». Durante um temporal não surgem ninhos novos — as vespas se instalam quando a chuva acaba. Ninhos derrubados e vespas mortas entram no resultado da partida e nas Estatísticas, e o primeiro ninho derrubado dá a conquista «Ninho de vespas». As vespas podem ser desligadas nas configurações do mundo (caixa «Vespas» no grupo «Vida selvagem»; sem árvores não há vespas).</li>
   <li>Uma vespa que passa voando sobre uma teia fica presa nela e pende, mal se mexendo, até uma aranha chegar e envolvê-la num casulo — ele conta como o casulo de um guerreiro. Se a teia se desfaz (as aranhas foram embora), a vespa se solta; os guerreiros podem acabar com uma vespa presa.</li>
   <li>Enquanto houver formigas sob uma copa, ela fica transparente.</li>
 </ul>
@@ -551,15 +579,19 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
      Nos ajustes do mundo: Caracóis — Poucos / Normal / Muitos (só com lagos ou riacho).</p>
 
   <h3><img src="Textures/bombardier_icon.png" alt="" style="width:28px;vertical-align:middle"> Besouro-bombardeiro</h3>
-  <div class="stats"><span class="hp">saúde 60</span><span>não ataca</span><span class="dmg">nuvem: guerreira −6</span><span>recompensa 60 comida</span></div>
-  <p>Um andarilho pacífico e sem casa: percorre todo o campo em corridas curtas com descansos, fica longe dos formigueiros e não toca em ninguém. As guerreiras não o atacam por conta própria — só por ordem sua (clique direito no besouro). Uma ou duas guerreiras acabam com ele sem perigo: ele apenas se afasta devagar. Mas, mordido por três ou mais ao mesmo tempo, dispara para trás uma nuvem quente: operárias e arquitetas dentro da nuvem morrem, guerreiras levam −6 e são arremessadas. Depois recarrega por 5 segundos e foge — indefeso nesse tempo. Atacar em multidão é pior do que em dupla. Os besouros chegam da borda do campo: o primeiro depois de cerca de um minuto e meio, o seguinte alguns minutos depois. O inimigo não o caça. Nas configurações do mundo: «Besouro-bombardeiro» — Poucos / Normal / Muitos (1 / 2 / 3 besouros ao mesmo tempo no campo; com Muitos, os novos chegam mais cedo). O besouro não percebe as armadilhas: ao pisar numa armada, perde 40 de vida e foge para longe; uma segunda armadilha o mata, e o dono da armadilha recebe os 60 de comida.</p>
+  <div class="stats"><span class="hp">saúde 60</span><span>não ataca</span><span class="dmg">nuvem: guerreira −6</span><span>recompensa 25 comida</span></div>
+  <p>Um andarilho pacífico e sem casa: percorre todo o campo em corridas curtas com descansos, fica longe dos formigueiros e não toca em ninguém. As guerreiras não o atacam por conta própria — só por ordem sua (selecione guerreiras e clique no besouro). Uma ou duas guerreiras acabam com ele sem perigo: ele apenas se afasta devagar. Mas, mordido por três ou mais ao mesmo tempo, dispara para trás uma nuvem quente: operárias e arquitetas dentro da nuvem morrem, guerreiras levam −6 e são arremessadas. Depois recarrega por 5 segundos e foge — indefeso nesse tempo. Atacar em multidão é pior do que em dupla.</p>
+  <p>Os besouros chegam da borda do campo: o primeiro depois de cerca de um minuto e meio, o seguinte alguns minutos depois. O inimigo não o caça. Nas configurações do mundo: «Besouro-bombardeiro» — Poucos / Normal / Muitos (ao mesmo tempo no campo tantos besouros quanto carabídeos com a mesma configuração, mas não vivem junto aos troncos: chegam pela borda do campo; quanto mais houver, mais cedo chegam os novos).</p>
+  <p>O besouro não percebe as armadilhas: ao pisar numa armada, perde 40 de vida e foge para longe; uma segunda armadilha o mata, e o dono da armadilha recebe os 25 de comida.</p>
 
-  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Ouriço — os elementos</h3>
+  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Ouriço</h3>
   <div class="stats"><span class="hp">invulnerável</span><span>come operárias e construtoras</span><span class="dmg">espinhos: guerreiro −1</span></div>
-  <p>Um visitante da borda do campo que não pode ser morto. Traça o caminho com antecedência contornando pedras, colinas, lagos e ninhos de formigas ruivas (atravessa o riacho só por uma ponte); no pântano rasteja mais devagar, sobre teias e tocos anda como sempre; de vez em quando para para farejar. Uma operária ou construtora que vê por perto é perseguida e comida; depois de 3 formigas fica satisfeito e não caça ninguém por cerca de 50 segundos. No formigueiro as formigas estão a salvo. Se for mordido por guerreiros (por sua ordem), o ouriço vira uma bola de espinhos por 4 segundos: nada lhe acontece, e cada guerreiro junto dele é espetado. Depois foge e deixa as formigas em paz por um tempo — assim os guerreiros podem afugentá-lo. O inimigo envia alguns guerreiros contra ele quando caça perto da sua colônia. Após 2–3 minutos sai pela borda, e mais tarde chega outro. Configurações do mundo, seção «Elementos»: «Ouriço» — Poucos / Normal / Muitos (Muitos: até dois de uma vez, e vêm mais vezes). Passe o cursor sobre o ouriço: o cartão mostra se ele está faminto e quantas formigas ainda vai comer, ou se está satisfeito e quanto falta para sentir fome (contagem regressiva).</p>
+  <p>Um visitante da borda do campo que não pode ser morto. Traça o caminho com antecedência contornando pedras, colinas, lagos e ninhos de formigas ruivas (atravessa o riacho só por uma ponte); no pântano rasteja mais devagar, sobre teias e tocos anda como sempre; de vez em quando para para farejar. Uma operária ou construtora que vê por perto é perseguida e comida; depois de 3 formigas fica satisfeito e não caça ninguém por cerca de 50 segundos. No formigueiro as formigas estão a salvo.</p>
+  <p>Se for mordido por guerreiros (por sua ordem), o ouriço vira uma bola de espinhos por 4 segundos: nada lhe acontece, e cada guerreiro junto dele é espetado. Depois foge e deixa as formigas em paz por um tempo — assim os guerreiros podem afugentá-lo. O inimigo envia alguns guerreiros contra ele quando caça perto da sua colônia. Após 2–3 minutos sai pela borda, e mais tarde chega outro. Configurações do mundo, seção «Elementos»: «Ouriço» — Poucos / Normal / Muitos (Muitos: até dois de uma vez, e vêm mais vezes).</p>
+  <p>Passe o cursor sobre o ouriço: o cartão mostra se ele está faminto e quantas formigas ainda vai comer, ou se está satisfeito e quanto falta para sentir fome (contagem regressiva).</p>
   <p>O ouriço não liga para ninguém — todos abrem caminho para ele. Formigas e animais o contornam como uma pedra que anda, com folga (só os guerreiros enviados contra ele chegam perto). Quem estiver no caminho se afasta: o louva-a-deus e o besouro-bombardeiro dão um passo para o lado; o besouro-do-chão se esconde com os filhotes na toca sob o toco e sai quando o ouriço vai embora; as aranhas abandonam a teia (ela logo some) e correm com os filhotes para um lugar novo — se a mãe morrer no caminho, um dos filhotes cresce e tece a teia sozinho. Enrolado, o ouriço estremece de leve com as mordidas dos guerreiros.</p>
 
-  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Louva-a-deus — o chefe</h3>
+  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Louva-a-deus</h3>
   <div class="stats"><span class="hp">saúde 150</span><span class="dmg">golpe na guerreira −8</span><span>recompensa 60 comida</span></div>
   <p>Quantos há, definem os ajustes do mundo: <i>Poucos</i> — um, <i>Normal</i> — dois (num mapa pequeno, um), <i>Muitos</i> — de dois a quatro.
         Fica à espreita na faixa neutra, quase invisível na grama. Golpeia como um raio qualquer formiga ao alcance das patas raptoriais: uma operária morre,
@@ -574,7 +606,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="redants">
-  <h2><img src="Textures/red_ant_1.png" alt="">Formigas ruivas</h2>
+  <h2><img src="Textures/red_walk_0.png" alt="">Formigas ruivas</h2>
   <div class="stats"><span class="hp">formiga 12</span><span class="hp">ninho 250</span><span>neutras</span></div>
   <p>Uma colônia neutra: um ninho no centro (<i>Poucos</i>), dois espelhados (<i>Normal</i>) ou dois em cada metade (<i>Muitos</i>).
         As ruivas juntam migalhas ao redor de casa e <b>não mexem com ninguém</b> enquanto ninguém mexer com elas.</p>
@@ -584,6 +616,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
           e de vez em quando um destacamento de ruivas sai num <b>ataque</b> contra suas operárias.</li>
         <li>Um ninho destruído entrega toda a reserva de comida ao lado com mais guerreiras por perto. A reserva aparece no cartão.</li>
         <li>Junto aos ninhos de formigas ruivas não crescem comida nem cogumelos; as patrulhas os contornam.</li>
+        <li><b>As aranhas e os carabídeos</b> também caçam as formigas-ruivas — para eles é a mesma presa que as suas formigas e as do inimigo. As ruivas se defendem: a mordida e as vizinhas atacam o caçador, e uma aranha ou um carabídeo muito ferido vai procurar um novo lugar.</li>
       </ul>
       <h3>Novas colônias</h3>
       <p>Quando um ninho junta 200 de comida, entrega 75 e metade das suas formigas a uma <b>nova colônia</b>: o destacamento vai para um lugar livre na mesma margem
@@ -595,12 +628,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="enemy">
-  <h2><img src="Textures/sect_warr_a.png" alt="">O inimigo</h2>
+  <h2><img src="Textures/ant_warr_0.png" alt="">O inimigo</h2>
   <p>O rival do computador joga pelas mesmas regras: choca formigas, constrói um laboratório e uma cadeia de armazéns, põe zonas (tracejado vermelho), pesquisa,
         coloca armadilhas, ataca e atravessa o riacho pelas travessias.</p>
       <ul>
         <li>Caça animais incômodos se tiver guerreiras suficientes.</li>
-        <li>Protege suas operárias no modo agressivo.</li>
+        <li>Protege suas operárias: as guerreiras livres partem para cima de quem ataca.</li>
         <li>Seu comportamento depende da <a href="#start">dificuldade</a> escolhida.</li>
       </ul>
 </section>
@@ -615,11 +648,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       animais mortos pelas colônias.</li>
     <li><b>Gráficos</b> — número de formigas e recursos dos dois lados ao longo do tempo. Espadas marcam os ataques: o número junto ao ícone é quantas formigas diferentes
       participaram (ataques ordenados com clique num inimigo também contam).</li>
+    <li>Ícones acima dos gráficos marcam o desenvolvimento — tecnologias, automatizadores, armazéns, o laboratório — e os armazéns derrubados («Armazém destruído»); passe o mouse sobre um ícone para ver o que aconteceu e quando.</li>
   </ul>
   <h3>Estatísticas e classificações</h3>
   <ul>
     <li><b>Estatísticas</b> (menu principal) — contadores de todas as partidas: partidas jogadas (uma partida conta depois de 2 minutos de jogo ou se terminar antes), vitórias e derrotas
       por dificuldade, tempo de jogo, recursos coletados, formigas destruídas e perdidas, armazéns e armadilhas, animais vencidos. Os contadores ficam guardados junto ao jogo e na Steam.</li>
+    <li>As estatísticas também têm o <b>«Balanço da colônia»</b>: pontes (destruídas / consertadas), armazéns próprios perdidos e armazéns inimigos destruídos, cavernas encantadas com sorte (o nome do contador aparece ao passar o mouse).</li>
     <li><b>Classificações</b> — a vitória mais rápida para cada dificuldade, tamanho de mapa e modo (normal / rico): o top mundial e seus amigos da Steam.
       Depois de uma vitória, a tela de resultados mostra sua posição. Resultados no modo Explorador não são salvos.</li>
   </ul>
@@ -654,6 +689,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><span class="k">S</span></td><td>Armazém</td><td><span class="k">Home</span></td><td>Para minha colônia</td></tr>
     <tr><td><span class="k">B</span></td><td>Armadilha</td><td><span class="k">Esc</span></td><td>Menu principal</td></tr>
     <tr><td><span class="k">Alt</span>+<span class="k">Enter</span></td><td>Tela cheia / janela</td><td><span class="k">R</span></td><td>Nova disposição (primeiros segundos)</td></tr>
+    <tr><td><span class="k">Espaço</span></td><td>Pausa</td><td><span class="k">[</span> / <span class="k">]</span></td><td>Mais devagar / mais rápido</td></tr>
   </table>
   <p>Mouse: botão esquerdo — seleção, moldura, ordem; direito — um clique cancela a seleção e fecha painéis, pressionado arrasta o campo; roda — zoom; botão do meio — também arrasta o campo.</p>
 </section>
@@ -664,11 +700,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li>Comece com algumas operárias e, depois de 30 segundos, um par de construtoras: 35 de madeira para o laboratório e 25 para o armazém são a etapa-chave do início.</li>
     <li>Ponha armazéns em lugares ricos longe do formigueiro — a entrega fica curta, e as trilhas aceleram as formigas.</li>
-    <li>Ligue Atacar todos e mantenha algumas guerreiras junto às zonas de coleta — elas protegem as operárias de aranhas, carabídeos e alfaiates.</li>
+    <li>Ligue Atacar todos e ponha algumas guerreiras de posto junto a uma zona de coleta (segundo clique no mesmo ponto) — elas não se dispersam e protegem as operárias de aranhas, carabídeos e alfaiates.</li>
     <li>Não mande operárias através de pântanos: lá elas ficam lentas e envelhecem rápido.</li>
     <li>Não mexa com as ruivas sem necessidade — a rixa traz ataques contra suas operárias. Mas um ninho destruído entrega toda a reserva de comida.</li>
     <li>Ataque o louva-a-deus com uma grande multidão ou atraia-o para armadilhas — 60 de comida valem a pena.</li>
-    <li>Ponha guerreiras de posto junto a uma zona de coleta (segundo clique no mesmo ponto) — elas não se dispersam e protegem as operárias.</li>
     <li>Envie operárias a um caracol grande que rasteja sobre sua comida — ele dá até 70 de comida.</li>
     <li>Ampliar armazém age em porcentagem da reserva — compensa mais quando você tem muitos recursos.</li>
   </ul>

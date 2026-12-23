@@ -68,6 +68,7 @@ h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 16px;
   font: 700 28px/1.15 var(--title); letter-spacing: 1px; color: var(--wood-d); }
 h2 img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
 h3 { font: 700 19px var(--title); color: #7a3d10; margin: 22px 0 8px; letter-spacing: .5px; }
+h4 { font: 700 16px var(--title); color: #7a3d10; margin: 14px 0 6px; letter-spacing: .5px; }
 p { margin: 0 0 10px; }
 a { color: #8a3d0c; }
 ul { margin: 6px 0 12px; padding-left: 22px; }
@@ -94,6 +95,7 @@ figure img:hover { transform: scale(1.01); }
 figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; font-style: italic; text-align: center; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: start; }
 .side { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.side > :only-child { grid-column: 1 / -1; }   /* (no picture beside it: the whole width) */
 
 /* ---------- cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 10px 0 6px; }
@@ -154,7 +156,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#start"><img src="Textures/icon_difficulty.png" alt="">Oyuna başlangıç</a>
   <a href="#ui"><img src="Textures/icon_mode.png" alt="">Arayüz</a>
   <a href="#res"><img src="Textures/order_gather_food_1.png" alt="">Kaynaklar</a>
-  <a href="#units"><img src="Textures/sect_work_a.png" alt="">Birimler</a>
+  <a href="#units"><img src="Textures/ant_work_0.png" alt="">Birimler</a>
   <a href="#build"><img src="Textures/sklad.png" alt="">Yapılar ve tuzaklar</a>
   <a href="#tech"><img src="Textures/tech_dna.png" alt="">Araştırma</a>
   <a href="#auto"><img src="Textures/auto_zones.png" alt="">Otomasyon</a>
@@ -166,8 +168,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#trees"><img src="Textures/tree_oak_full.png" alt="">Ağaçlar</a>
   <a href="#mush"><img src="Textures/mushroom_3.png" alt="">Mantarlar</a>
   <a href="#fauna"><img src="Textures/fauna_spider_1.png" alt="">Yaban hayatı</a>
-  <a href="#redants"><img src="Textures/red_ant_1.png" alt="">Kızıl karıncalar</a>
-  <a href="#enemy"><img src="Textures/sect_warr_a.png" alt="">Düşman</a>
+  <a href="#redants"><img src="Textures/red_walk_0.png" alt="">Kızıl karıncalar</a>
+  <a href="#enemy"><img src="Textures/ant_warr_0.png" alt="">Düşman</a>
   <a href="#result"><img src="Textures/icon_win.png" alt="">Sonuçlar ve grafikler</a>
   <a href="#settings"><img src="Textures/icon_map.png" alt="">Ayarlar</a>
   <a href="#keys"><img src="Textures/backspace.png" alt="">Kısayol tuşları</a>
@@ -186,7 +188,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li><b>Zafer</b> — düşmanın tek bir işçisi kalmadı (kuluçkadaki yumurtalar dahil) ve 5'ten az yiyeceği var, yani yeni bir işçi çıkaramaz.</li>
     <li><b>Yenilgi</b> — aynısı senin kolonine oldu.</li>
-    <li>Yapılar yıkılamaz: koloniler yalnızca birbirlerinin karıncalarını öldürür.</li>
+    <li>Yapılar sonsuz değildir: depolar ve köprüler yıkılabilir (bkz. <a href="#build">«Yapılar ve tuzaklar»</a>), ama oyunu yalnızca karıncalar belirler.</li>
   </ul>
 </section>
 
@@ -204,8 +206,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         geliştirmelere ve depolara yalnızca senin rezervlerinin üstünde kalanı harcar. Böylece en hızlı zafer erken bir hücumla alınamaz.</p>
       <p>Oyun sürerken menüde <b>Devam et</b> ve <b>Yeniden</b> (aynı harita baştan) de görünür. Ayrıca <b>İstatistikler</b> — tüm oyunlardaki sayaçların —
         ve en hızlı zaferlerin Steam <b>Lider tabloları</b> vardır.</p>
+      <p>Mod seçilince oyun ayarları ekranı açılır; oyun <b>Başla</b> ile başlar. Seçimin hatırlanır.</p>
       <p>Nesnelerin düzenini beğenmedin mi? Oyun başlar başlamaz, altta ipucu görünürken (harita belirdikten sonra yaklaşık 10 saniye) <span class="k">R</span> tuşuna bas: taşlar, bataklıklar, göletler, ağaçlar, mağaralar ve canlılar tersine kaybolur ve yeniden yerleşir; yuvalar yerinde kalır. Bu, aynı haritayı tekrarlayan «Yeniden» ile aynı değildir.</p>
-      <p>Ardından oyun ayarları ekranı açılır; oyun <b>Başla</b> ile başlar. Seçimin hatırlanır.</p>
   <h3>Zorluk</h3>
   <p>Zorluk yalnızca bilgisayar rakibini değiştirir:</p>
   <p>Her seviyede önce savunur: savaşçıların bir kısmı hep yuvada kalır, bölgelerini korur ve karıncalarını avcılardan savunur; yalnızca fazla savaşçılar, yeterince olunca saldırır.</p>
@@ -218,7 +220,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   </table>
   <h3>Harita ve görünürlük</h3>
   <ul>
-    <li><b>Harita</b>: Küçük (800×600), Orta (1152×864), Büyük (1440×1080), Devasa (1728×1296). Daha büyük haritada orantılı olarak daha çok taş, bataklık ve çimen olur.</li>
+    <li><b>Harita</b>: Küçük (800×600), Orta (1152×864), Büyük (1440×1080), Devasa (1728×1296), Dev (3840×2880). Daha büyük haritada orantılı olarak daha çok taş, bataklık ve çimen olur.</li>
+    <li><b>Dev harita</b> — Devasa'dan neredeyse 5 kat büyüktür ve uzun keşif için tasarlanmıştır: mağara, ağaç, salyangoz, kirpi, gölet, bataklık, peygamberdevesi ve diğer canlılar üç kat fazladır. Yalnızca yakınlaştırılmış oynanır — «Tüm harita görünür» burada kullanılamaz. Sağ altta bir mini harita belirir: yeşil — karıncaların (savaşçılar daha büyük), depoların (kareler) ve yuvan (halka); kırmızı — şu anda görünen düşmanlar; açık renkli çerçeve ekranda olanı gösterir. Mini haritaya tıklamak ya da üzerinde sürüklemek kamerayı oraya götürür. Altta metin paneli belirince mini harita onun üstüne çıkar. Mini haritada göletler, kollarıyla dere ve yağmurda su birikintileri de görünür; turuncu ok manevranın nereden geleceğini gösterir. Mini harita her zaman ipuçlarının üstündedir (duraklatma menüsünün altında) ve imleç üzerindeyken alandan ipucu ya da yerleştirme gölgesi gösterilmez.</li>
     <li><b>Savaş sisi</b> — yalnızca karınca yuvana, depolarına ve karıncalarına yakın yerler görünür. Keşfedilen arazi yarı görünür kalır; bulunan düşman yuvası ve depoları haritada kalır. Sisin içindeki patlamalar ve efektler görünmez. Genetik sıçramanın her seviyesi görüş mesafesini artırır.</li>
     <li><b>Tüm harita görünür</b> — fare tekerleğiyle tüm alana kadar uzaklaştırabilirsin. Bu seçenek olmadan 800×600'den öteye gidilmez — alan kayar.</li>
   </ul>
@@ -241,20 +244,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li><b>İnşaat</b> — karınca çıkarma ve yapılar.</li>
     <li><b>Teknoloji</b> — geliştirmeler, otomasyon ve tuzaklar (laboratuvar inşa edildikten sonra).</li>
     <li><span class="res"><img src="Textures/eda_1.png" alt=""></span> <b>Yiyecek</b> ve <span class="res"><img src="Textures/der_1.png" alt=""></span> <b>Odun</b> — rezervlerin.</li>
-    <li><b>Alan</b> — toplama alanları çiz: <b>On</b> — ekle, <b>Off</b>; tuşlar <span class="k">=</span> / <span class="k">-</span>.</li>
+    <li><b>Alan</b> — toplama alanları çiz: düğmenin yanındaki anahtar alan eklemeyi ya da silmeyi seçer; tuşlar <span class="k">=</span> / <span class="k">-</span>.</li>
     <li><b>Saldırı</b> — emir ve saldırı paneli. <b>Mod</b> — ormancılık, mantarcılık ve birim davranışı.</li>
-    <li>Sağda — oyun süresi. Altta — ipucu satırı ve seçili karıncalar paneli.</li>
+    <li>Sağda — oyun süresi; üzerine tıklamak oyunu duraklatır (veya <span class="k">Boşluk</span>). Saatin yanındaki ‹ › düğmeleri ya da <span class="k">[</span> ve <span class="k">]</span> tuşları hızı değiştirir: ×1, ×2, ×3, ×4. Saat oyun zamanına göre işler: duraklatınca durur, hızlanınca daha hızlı akar. Hızlandırmak ve duraklatmak liderlik tablolarını etkilemez — tablolar oyun süresini sayar. Düğmelerin arasındaki plaka hızı (›, ››, ›››, ››››) ya da duraklamayı ‖ gösterir. Duraklamada alan kararır ve emir almaz; oyuna dönmek için <span class="k">Boşluk</span> tuşuna basın, saate ya da ekranın altındaki ▶ düğmesine tıklayın. Altta — ipucu satırı ve seçili karıncalar paneli.</li>
   </ul>
   <h3>Kamera</h3>
   <ul>
     <li>Fare tekerleği — imlece doğru yakınlaştır/uzaklaştır (2,5×'e kadar).</li>
-    <li>Basılı sağ tuş — alanı sürükle («tut ve çek»); kısa bir sağ tıklama yine seçimi iptal eder.</li>
-    <li>Ok tuşları — alanı kaydır; basılı sağ (veya orta) tuş — alanı sürükle.</li>
+    <li>Basılı sağ tuş — alanı sürükle; kısa bir sağ tıklama seçimi iptal eder.</li>
+    <li>Ok tuşları — alanı kaydır; orta tuş da alanı sürükler.</li>
     <li><span class="k">Home</span> — kendi yuvana dön.</li>
   </ul>
   <h3>Üzerine gelince ipuçları</h3>
   <p>İmleci bir karıncanın, bitkinin, mantarın, tuzağın, hayvanın veya yuvanın üzerine getir — bir kart çıkar: sağlık, yaş,
-    büyüme, olgunlaşma, çürüme, tuzağın dolumu, kızıl karınca yuvasının erzakı vb.</p>
+    büyüme, olgunlaşma, çürüme, tuzağın dolumu, kızıl karınca yuvasının erzakı vb. Mini haritanın (Dev harita) üzerinde ipucu çıkmaz.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -282,16 +285,17 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="units">
-  <h2><img src="Textures/sect_work_a.png" alt="">Birimler</h2>
+  <h2><img src="Textures/ant_work_0.png" alt="">Birimler</h2>
   <p>Karıncalar <b>İnşaat</b> panelinden çıkarılır: önce yuvanın çevresindeki kuluçkada bir yumurta belirir (aynı anda 16'ya kadar), karınca ondan çıkar.
      <b>Shift + tuş</b> tek seferde 16 karınca sipariş eder.</p>
   <table>
         <tr><th>Birim</th><th>Fiyat</th><th>Görev</th></tr>
-        <tr><td><img src="Textures/sect_work_a.png" alt=""><b>İşçi</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Yiyecek ve mantar toplar. 1 sağlık puanı.</td></tr>
-        <tr><td><img src="Textures/sect_arch_a.png" alt=""><b>Mimar</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Odun ve saz toplar. 1 sağlık puanı. Yeni oyunda ne sen ne de düşman, oyunun başlangıcından (ilk işçiden) sonraki ilk 30 saniye mimar çıkaramaz — oyun adil başlasın diye; bol kaynak modunda hemen.</td></tr>
-        <tr><td><img src="Textures/sect_warr_a.png" alt=""><b>Savaşçı</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Saldırı ve savunma. Sağlık 10 (Güçlü savaşçılarla 15/20/25). Laboratuvar gerekir.</td></tr>
+        <tr><td><img src="Textures/ant_work_0.png" alt=""><b>İşçi</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Yiyecek ve mantar toplar. 1 sağlık puanı.</td></tr>
+        <tr><td><img src="Textures/ant_arch_0.png" alt=""><b>Mimar</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Odun ve saz toplar. 1 sağlık puanı.**</td></tr>
+        <tr><td><img src="Textures/ant_warr_0.png" alt=""><b>Savaşçı</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Saldırı ve savunma. Sağlık 10 (Güçlü savaşçılarla 15/20/25). Laboratuvar gerekir.</td></tr>
       </table>
       <p style="font-size:13px">* Güçlü savaşçıların her seviyesiyle savaşçı pahalanır: 35/15, 45/25, 50/30. Geliştirme yalnızca yeni savaşçılara uygulanır.</p>
+      <p style="font-size:13px">** Yeni oyunda hiçbir taraf ilk işçinin doğumundan sonraki ilk 30 saniye mimar çıkaramaz — başlangıç adil olsun diye; bol kaynak modunda hemen çıkarılabilir.</p>
   <h3>Sınır ve yaş</h3>
   <ul>
     <li>En fazla 40 işçi ve 40 mimar; her depo her sınırı 10 artırır. Savaşçılar sınırsızdır.</li>
@@ -337,6 +341,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Düşmanın tuzakları da aynı derecede tehlikelidir. Düşman Normal zorluktan itibaren tuzak kurar.</li>
     <li>Tuzaklar otomasyonu onları kendisi kurar.</li>
   </ul>
+  <h3>İnşa, yıkım ve onarım</h3>
+  <ul>
+    <li>Satın alınan laboratuvarı ve depoyu <b>mimarlar</b> kurar: aynı anda en fazla 10, ne kadar çok olursa o kadar hızlı (bir mimar bir depoyu yaklaşık 100 saniyede kurar). İnşa sürerken yapı aşama aşama belirir. Tuzağı tek bir mimar kurar.</li>
+    <li><b>Depo yıkmak</b>: herhangi karıncaları seçip kendi deponuza ya da bulduğunuz bir düşman deposuna sol tıklayın. En fazla 10 karınca yıkar, bir savaşçı dört karınca sayılır. Emir kırmızı kesik çizgi ve bayraklı kırmızı halkayla işaretlenir. Yıkılan depo artık sınıra +10 vermez, yıkıntısı yavaşça kaybolur.</li>
+    <li><b>Onarım</b>: yarı yıkılmış kendi deponuzu mimarlar ücretsiz onarır — onları seçip depoya sağ tıklayın (sarı işaret); inşa kadar hızlıdır. Düşman kendi depolarını kendisi onarır.</li>
+    <li>Düşman da baskın yapar: yeterince boşta savaşçısı olduğunda (ilk dakikada değil) kendisine en yakın deponuzu yıkmak için dört savaşçı gönderir, baskından sonra en az bir buçuk dakika bekler.</li>
+  </ul>
 </section>
 
 <!-- ===================================================================== -->
@@ -350,7 +361,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><img src="Textures/tech_maneuver.png" alt=""><b>Manevra</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">70</span></td><td>Manevra saldırı türünü açar — savaşçılar düşmanı bir yay çizerek dolanır ve yandan vurur; her seviyede daha hızlı.</td></tr>
     <tr><td><img src="Textures/tech_dna.png" alt=""><b>Genetik sıçrama</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">85</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">95</span></td><td>Karınca hızı ×1,2 / ×1,4 / ×1,6 ve siste görüş mesafesi.</td></tr>
     <tr><td><img src="Textures/tech_swords.png" alt=""><b>Güçlü savaşçılar</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">30</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">7</span></td><td>Yeni savaşçıların 10 yerine 15 / 20 / 25 sağlığı olur.</td></tr>
-    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Depo artışı</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Yiyecek ve odun üretimi: depolardan +%5 / +%10 / +%18 gelir.</td></tr>
+    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Depo artışı</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Yiyecek ve odun stokları kendiliğinden artar: ara sıra +%5 / +%10 / +%18.</td></tr>
     <tr><td><img src="Textures/tech_depots.png" alt=""><b>Daha fazla depo</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">30</span> <span class="res"><img src="Textures/der_1.png" alt="">15</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">25</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span> <span class="res"><img src="Textures/der_1.png" alt="">40</span></td><td>Her seviyede beşin üstüne +1 depo.</td></tr>
     <tr><td><img src="Textures/tech_mushroom.png" alt=""><b>Yeni kaynak türü</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">125</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">180</span></td><td>I — işçiler mantar toplar, alanlar mantarların üzerine kurulabilir; II — bizim yarıdaki mantarlar %20 daha hızlı büyür; III — %20 daha çok büyür.</td></tr>
   </table>
@@ -361,12 +372,14 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="auto">
   <h2><img src="Textures/auto_zones.png" alt="">Otomasyon</h2>
   <p>Teknoloji panelinin sağ sütunundan bir kez satın alınır. Çoğu daha sonra <i>Oto / Elle</i> düğmesiyle açılıp kapatılır.</p>
+  <p>Otomatikleştirici anahtarı: <b>«Elle»</b> — koyu yol, düğme solda; <b>«Oto»</b> — altın yol, düğme sağda. Tıklama değiştirir.</p>
+  <figure style="max-width:452px"><img src="help/auto_switch.png" alt=""><figcaption>Solda — «Elle», sağda — «Oto»</figcaption></figure>
   <div class="cards">
     <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Alanlar</h4><p>Toplama alanları kaynakların çevresine otomatik kurulur.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Ormancılık</h4><p>Çalılığın bir kısmı otomatik olarak toplanmaz — oduna dönüşür.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
     <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Mantarcılık</h4><p>Kendi yarındaki misellerde mantarların ~%40'ı bırakılır — miseller daha hızlı büyür. Yeni kaynak türü I gerekir.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
     <div class="card"><h4><img src="Textures/auto_build.png" alt="">İnşaat</h4><p>Otomatik çıkarma: koloni gereken karıncaları kendisi çıkarır.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Saldırı</h4><p>Otomatik saldırı. Saldırı sekmesindeki <b>“Oto”</b> anahtarını açar. Açıkken yaşlılıktan ölmek üzere olan karıncalarınız — işçiler, inşaatçılar ve savaşçılar — öylece ölmez: her şeyi (taşıdıklarını da) bırakıp düşman karıncalarına saldırır. Düşman bunu her zaman yapar.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Saldırı</h4><p>Otomatik saldırı: yaşlı karıncalar ölmeden önce düşmana saldırır. Saldırı sekmesindeki <b>“Oto”</b> anahtarıyla açılır; ayrıntılar <a href="#attack">«Saldırı»</a> bölümünde.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Tuzaklar</h4><p>Oto-tuzaklar: kaynak olduğu sürece tuzaklar kendiliğinden kurulur. <i>Oto</i> açıkken yanında <b>Tuzak kurma sıklığı</b> kaydırıcısı belirir: sola gittikçe daha seyrek (en solda tuzak kurulmaz), sağa gittikçe daha sık — 7,5 saniyede 1 tuzaktan 0,8 saniyede 1 tuzağa kadar.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
@@ -383,9 +396,11 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       <ul>
         <li><b>Ormancılık</b> <span class="k">F</span> — işçilerin dokunmayacağı bitkileri işaretle: oduna dönüşecekler. İmleçte «+» — işaretle, «−» — işareti kaldır.</li>
         <li><b>Mantarcılık</b> <span class="k">G</span> — aynı şekilde toplanmayacak mantarlar işaretlenir.</li>
-        <li><b>Birim davranışı</b>:
-          <ul><li><b>Herkese saldır</b> — boştaki savaşçılar işçileri korur: onlara saldıran her hayvana veya düşmana atılırlar.</li>
-              <li><b>Hasat</b> — tüm güç kaynak toplamaya.</li></ul></li>
+      </ul>
+      <h4>Birim davranışı</h4>
+      <ul>
+        <li><b>Herkese saldır</b> — boştaki savaşçılar işçileri korur: onlara saldıran her hayvana veya düşmana atılırlar.</li>
+        <li><b>Hasat</b> — tüm güç kaynak toplamaya.</li>
       </ul>
     </div>
     <figure><img src="help/panel_mode.jpg" alt="Mod paneli"><figcaption>Mod paneli</figcaption></figure>
@@ -412,6 +427,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <div class="card"><h4><img src="Textures/order_gather_food_1.png" alt="">Yiyeceğe / mantara</h4><p>İşçiler yakındaki yiyeceği, alanların dışında da olsa toplar ve eve taşır. Mantarı kemirirler (mantarlar araştırıldıysa).</p></div>
     <div class="card"><h4><img src="Textures/order_gather_wood_1.png" alt="">Oduna</h4><p>Mimarlar yakındaki odunu toplar.</p></div>
     <div class="card"><h4><img src="Textures/order_flag_red_1.png" alt="">Düşmana / hayvana</h4><p>Seçilenler hedefe saldırır (kırmızı kesik daire). Hedef ölürse yuvadaki yavrulara geçerler, yoksa beklerler.</p></div>
+    <div class="card"><h4><img src="Textures/sklad.png" alt="">Depoya / köprüye</h4><p>Sol tık — seçilenler depoyu ya da köprüyü yıkar (kırmızı kesik çizgi). Derenin üzerindeki son köprü yıkılamaz.</p></div>
+    <div class="card"><h4><img src="Textures/bridge_fixed.png" alt="">Onarım</h4><p>Mimarlar seçiliyken sağ tık — kırık bir köprüyü ya da yarı yıkılmış bir depoyu onarır (sarı kesik çizgi).</p></div>
   </div>
   <p>İmleçteki yeşil nişangâh karıncaların nereye gönderilebileceğini gösterir. Karıncalar emri seçim iptal edildikten sonra da yerine getirir,
      ardından olağan işlerine döner. Bir düşmana tıklanarak verilen saldırılar da grafiklerde görünür.</p>
@@ -428,7 +445,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         <li><b>«‹ 1 ›»</b> — kaç karınca gönderilecek (basılı tutmak — hızlı). Seçilenler bir halkayla işaretlenir.</li>
         <li><b>Saldır</b> — birliği gönder.</li>
         <li><b>Saldırı türü</b>: <i>Doğrudan</i> — cepheden; <i>Manevra</i> — yay çizerek dolanma (Manevra araştırması gerekir).</li>
-        <li><b>Sürekli saldırı</b> — savaşçılar düşmana durmadan gönderilir; panel açık kalır ve kaçının «saldırıda» olduğunu gösterir.</li>
+        <li><b>Manevra oku.</b> «Saldırı» paneli açıkken ve «Manevra» seçiliyken alanın herhangi bir yerine tıklamak saldırının nereden yapılacağını belirler: rakibin yarısında ok tıklanan noktaya, kendi yarınızda ise rakip yuvasından çıkan çizgiye yerleşir. Rakip yuvasını görmek gerekmez. Tıklamadan sonra 2 saniye boyunca solan bir iz oku kalır ve mini haritada ok turuncu bir işaretle gösterilir.</li>
+        <li><b>Sürekli saldırı</b> — savaşçılar düşmana durmadan gönderilir. Açıkken «Saldırı» sekmesinin altında bir satır görünür: kılıç, ∞ işareti (üzerine gelince kimin kime saldırdığı görünür) ve onu kapatan çarpı.</li>
       </ul>
     </div>
     <figure><img src="help/panel_attack.jpg" alt="Saldırı paneli"><figcaption>Saldırı paneli</figcaption></figure>
@@ -441,6 +459,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Koloniye saldırıldığında alarm çalar ve müzik savaş müziğine geçer.</li>
     <li><b>Otomatik saldırı</b> (Saldırı teknolojisi, Saldırı sekmesinde “Oto” ile açılır): yaşlılıktan ölmeden kısa süre önce her karıncanız — işçi, inşaatçı ya da savaşçı — işini bırakıp düşman karıncalarına saldırmaya koşar, normalden biraz daha hızlı. Teknoloji olmadan yaşlı karıncalar öylece ölür. Düşman otomatik saldırısını her zaman kullanır.</li>
     <li>Savaşçılar bu teknoloji olmadan da kendilerini savunur: <b>“Herkese saldır”</b> modunda (Mod sekmesi, Birim davranışı) bir savaşçı yakındaki her düşmana kendiliğinden saldırır — bölgede, koloninin yanında, yolda. <b>“Hasat”</b> modunda savaşçılar kendiliğinden saldırmaz. Savaşçıları uzak bir hedefe ya da düşman kolonisine göndermek için Saldırı panelini kullanın ya da onları seçip hedefi gösterin.</li>
+    <li><b>Emri olmayan savaşçılar</b> (her modda — «Hasat» da «Herkese saldır» da) toplama bölgelerinizin üzerinde uçan eşek arılarına ve deponuzu yıkan düşman karıncalara kendiliğinden saldırır. Rakip de bölgelerini ve depolarını aynı şekilde korur. Dev haritada savaşçılar depoya yapılan saldırıyı daha uzaktan fark eder.</li>
   </ul>
 </section>
 
@@ -462,6 +481,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <figure><img src="help/spider.jpg" alt="Taşlardaki ağ"><figcaption>Taşlardaki bir ağ ve düşman tarafında bir gölet</figcaption></figure>
   </div>
   <p>Bir ila dört gölet olur ve iki taraf eşit pay alır: biri ortada, çiftler ayna simetrisiyle. Haritada dere varsa, ondan yakın göletlere yan kollar ayrılır — gölete dökülen dar kanallar (iki yarıda da ayna simetrisiyle). Kanal da dere gibi geçilemez: göletin etrafından dolanılır.</p>
+  <h3>Yağmur</h3>
+  <p>Ara sıra sağanak yağar. Ondan önce bir bulutun gölgesi batıdan alanın üzerine gelir; sağ üst köşedeki saatin altında yağmura kadar, yağmur sırasında da bitişine kadar geri sayım görünür. Sağanakta hava kararır, şiddetlisinde şimşek çakar ve gök gürler. Karıncalar %15 daha yavaş yürür, yağmur patikaları siler. Karıncalar da, tüm canlılar da su birikintilerinin çevresinden dolaşır.</p>
+  <p>Göletler ve dere taşar: kıyıdaki yiyeceği su basar, derin suda çok uzun duran karınca boğulur. Su eşit taşmaz: bazı yerlerde kıyıların çok ötesine, bazı yerlerde neredeyse hiç.</p>
+  <p>Selin en yüksek anında bir köprüyü (ve alanın öbür yarısındaki eşini) sürükleyip götürebilir; o zaman üzerinden geçilmez, herkes öbür köprülerden dolaşır (hiçbir kıyı tamamen kopmaz). Bunu ekranın üstündeki «Sel götürmüş köprü» mesajı bildirir. Onarmak için mimarları seçip ona sağ tıklayın: 20 odun, en fazla 3 mimar; düşman kendininkileri kendisi onarır.</p>
+  <p>Toprak ıslakken çimen ve mantarlar %40'a kadar daha hızlı büyür. Eşekarıları yuvalarına uçar, bombacı böcekler saklanır (alanın kenarından dışarı ya da bir toprak böceğinin deliğine), salyangozlar sudan üç kat daha sık çıkar.</p>
+  <p>Yağmurdan sonra birikintiler yavaş yavaş kurur, su yatağına döner. Dünya ayarlarında, «Doğa güçleri» bölümünde: «Yağmur» — yaklaşık her 8, 5, 3 ya da 2 dakikada bir; kapatılabilir.</p>
+  <p>Köprü sökülebilir de: karıncaları seçip köprüye sol tıklayın — en fazla 3 karınca söker, bir savaşçı dört karınca sayılır. Dereyi geçen son yol sökülemez. Yarı sökülmüş köprüyü mimarlar ücretsiz onarır (sağ tık). Düşman kendi köprülerini su durgunken onarır.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -470,18 +496,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <div class="row">
     <figure><img src="Textures/cave_peat_open.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
     <figure><img src="Textures/cave_peat_closed.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
+    <figure><img src="Textures/cave_magic_help.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
   </div>
-  <p>Alanda mağaralar olabilir (dünya ayarları: <i>Az / Normal / Çok</i> — 2, 4 veya 6, çiftler halinde: her yarıda bir). Her birinin görünüşü farklıdır: taş, kara toprak, kil, köklerin altı, kumtaşı, kireçtaşı, turba; içeriden bir ışık parlar — her mağarada başka.</p>
+  <p>Alanda mağaralar olabilir (dünya ayarları: <i>Az / Normal / Çok</i> — 2, 4 veya 6, çiftler halinde: her yarıda bir). <i>Normal</i>, <i>Çok</i> ya da <i>Bolluk</i> derede mağaralar ve kızıl karıncaların yuvaları iki koloniden de suyun öbür yanındadır — dereler arasındaki vahalarda, kolonilerin kendi topraklarının ötesinde: haritanın en tehlikeli ve en zengin yerleri. Her birinin görünüşü farklıdır: taş, kara toprak, kil, köklerin altı, kumtaşı, kireçtaşı, turba; içeriden bir ışık parlar — her mağarada başka.</p>
 <ul>
   <li><b>10 işçi veya mimar</b> seç ve mağaraya tıkla: tam olarak en yakın 10'u gider. 10'dan azıyla keşif başlamaz. Savaşçılar mağaraya girmez.</li>
   <li>İçeride karıncalar koloniye ait kalır (sınırda ve zaferde sayılır) ama hiçbir şey toplamaz. Keşif yaklaşık 90 saniye sürer; mağaranın üstünde bir ilerleme halkası görünür.</li>
   <li>Sonuç: <b>şans</b> — 500 yiyecek, ya da 200 odun, ya da 300 yiyecek ve 75 odun; <b>hiçbir şey</b> — karıncalar sadece dışarı çıkar; <b>talihsizlik</b> — karıncalar kaybolur. Her durumda giriş çöker: mağara keşfedilmiştir ve artık parlamaz; birkaç dakika sonra da tamamen kaybolur.</li>
   <li>Yolda onlardan biri bile ölürse, diğerleri geri döner ve mağara keşfedilmemiş kalır.</li>
+  <li><b>Büyülü mağara.</b> Mağaraların yaklaşık yarısı büyülüdür (bir çiftin iki mağarası da aynı): girişinden ışığının renginde parlayan sporlar yükselir. 10 yerine <b>20 işçi veya mimar</b> gerekir, ama şanslı bir buluntu iki kat büyüktür: 1000 yiyecek, ya da 400 odun, ya da 600 yiyecek ve 150 odun. Olasılıklar aynıdır; kötü şansta 20’si de kaybolur, ve yolda yirmiden biri bile ölürse keşif iptal edilir. Büyülü bir mağaradaki ilk şanslı buluşun «Büyülü mağara» başarımını kazandırır.</li>
   <li>Düşman da yarısındaki mağaraları, karınca ayırabildiğinde keşfeder: yiyeceği boldur ise işçi, yoksa mimar gönderir.</li>
   <li>Ekip içerideyken mağaradan duman yükselir.</li>
   <li><img src="Textures/truffle_1_5.png" alt="" style="height:1.6em;vertical-align:middle"> <b>Yer mantarı.</b> Kaynak veren ya da ekibi yutan bir mağaranın kaybolduğu yerde yer mantarı biter (boş çıkanda bitmez). Yaklaşık 2,5 dakikada büyür ve ancak büyüyünce toplanabilir — mantarlar gibi «Yeni kaynak türü» I teknolojisiyle: bir alanda kendiliğinden ya da seçili işçilerle üzerine tıklayarak. Bir yer mantarında 26'şar yiyecekli 4 parça vardır (en büyük mantarın iki katı); birkaç işçi aynı anda kemirebilir. Tamamen yenince bir süre sonra aynı yerde yeniden biter. Mantar yetiştiriciliği yer mantarlarına uygulanmaz. Bir yer mantarına toplama alanı konabilir; o yeniden büyürken alan kaybolmaz. Düşman da kendi yarısındaki yer mantarlarını yer. Tek oyunda yuvaya getirilen 10 parça «Yer mantarı avı» başarımını verir. Yer mantarları dünya ayarlarından kapatılabilir («Kaynak» grubundaki «Yer mantarları» kutusu; yer mantarı için «Mağaralar» ve «Mantarlar» açık olmalı).</li>
   <li>Bir haritadaki tüm mağaralar farklıdır: türü, ışığı ve ışığın rengi tekrarlanmaz. Her birinin çevresinde kendi toprağı renginde toz vardır.</li>
-  <li>Sonuçlar maç özetindeki «Mağaralar» satırında ve ana menü → İstatistikler'de (7 türden hangilerini keşfettiğin de orada görünür). Mağaraların üç başarımı var: «Hazine», «Tüm derinlikler» ve «Hiçbirini atlama».</li>
+  <li>Sonuçlar maç özetindeki «Mağaralar» satırında ve ana menü → İstatistikler'de (7 türden hangilerini keşfettiğin de orada görünür). Mağaraların dört başarımı var: «Hazine», «Tüm derinlikler», «Hiçbirini atlama» ve «Büyülü mağara».</li>
 </ul>
 </section>
 
@@ -498,7 +526,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <li>Kemirilen dal birkaç dakika sonra yeniden çıkar — önce küçük.</li>
   <li>Ağaç zaman zaman rüzgârda sallanır: kimsenin kemirmediği dallardan <b>palamutlar</b> (meşe, yiyecek) ya da <b>kozalaklar</b> (çam, odun) düşer. Palamudu ya da kozalağı bir mimar taşır; öldürülürse yük yerde kalır ve onu başka biri alır.</li>
   <li>Seçim sizin: bir ağacı «Ormancılık» aracıyla işaretleyin, mimarlar onu kemirmeyi bırakır — yalnızca meyve verir. Düşman kendi karar verir: yeterince odunu olduğu sürece ağaçlarını meyveleri için korur. Otomatik ormancılık ağaçlara dokunmaz ve seçiminizi değiştirmez.</li>
-  <li><b>Eşek arıları.</b> Zamanla büyümüş bir ağaçta bir eşek arısı yuvası <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle"> belirir. Arılar <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> ağacın üstünde döner ve altındaki her karıncayı sokar: bir işçi ya da mimar hemen ölür, bir savaşçı yaralanır. Yüksekteki arıya ulaşılamaz — savaşçılar yalnızca sokmak için dalan arıyı ısırabilir. Arılar yaşadıkça mimarlar ağaca yaklaşmaz. Arıları savaşçılarla öldürün; mimarlar yuvalı dalı kemirir («Ormancılık» ile işaretli ağaçta bile): yuva düşüp parçalanır, larvalarını (her biri 5 yiyecek) işçiler ve mimarlar eve taşır. Birkaç dakika sonra yeni bir yuva belirebilir. Düşürülen yuvalar ve öldürülen arılar oyun sonucunda ve İstatistikler’de sayılır; ilk düşürdüğün yuva «Arı yuvası» başarımını kazandırır. Arılar dünya ayarlarından kapatılabilir («Yaban hayatı» grubundaki «Eşek arıları» kutusu; ağaç yoksa arı da olmaz).</li>
+  <li><b>Eşek arıları.</b> Zamanla büyümüş bir ağaçta bir eşek arısı yuvası <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle"> belirir. Arılar <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> ağacın üstünde döner ve altındaki her karıncayı sokar: bir işçi ya da mimar hemen ölür, bir savaşçı yaralanır. Yüksekteki arıya ulaşılamaz — savaşçılar yalnızca sokmak için dalan arıyı ısırabilir. Arılar yaşadıkça mimarlar ağaca yaklaşmaz. Arıları savaşçılarla öldürün; mimarlar yuvalı dalı kemirir («Ormancılık» ile işaretli ağaçta bile): yuva düşüp parçalanır, larvalarını (her biri 5 yiyecek) işçiler ve mimarlar eve taşır. Birkaç dakika sonra yeni bir yuva belirebilir. Sizin yarınızdaki bir ağaca eşek arıları yerleşince ekranın üstünde «Bir ağaca eşek arıları yuva yaptı» mesajı çıkar. Sağanakta yeni yuva oluşmaz — arılar yağmur bitince yerleşir. Düşürülen yuvalar ve öldürülen arılar oyun sonucunda ve İstatistikler’de sayılır; ilk düşürdüğün yuva «Arı yuvası» başarımını kazandırır. Arılar dünya ayarlarından kapatılabilir («Yaban hayatı» grubundaki «Eşek arıları» kutusu; ağaç yoksa arı da olmaz).</li>
   <li>Örümcek ağının üstünden geçen eşek arısı ağa takılır ve zar zor kıpırdayarak asılı kalır; sonunda bir örümcek gelip onu koza haline getirir — bu koza bir savaşçının kozası gibi sayılır. Ağ dağılırsa (örümcekler gitmişse) arı kurtulur; savaşçılar ağa takılmış arıyı öldürebilir.</li>
   <li>Bir taç altında karıncalar varken taç yarı saydam olur.</li>
 </ul>
@@ -551,15 +579,19 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
      Dünya ayarlarında: Salyangozlar — Az / Normal / Çok (yalnızca gölet veya dereyle).</p>
 
   <h3><img src="Textures/bombardier_icon.png" alt="" style="width:28px;vertical-align:middle"> Bombacı böcek</h3>
-  <div class="stats"><span class="hp">sağlık 60</span><span>saldırmaz</span><span class="dmg">bulut: savaşçıya −6</span><span>ödül 60 yiyecek</span></div>
-  <p>Yuvası olmayan barışçıl bir gezgin: bütün alanı kısa koşular ve molalarla dolaşır, karınca yuvalarından uzak durur ve kimseye dokunmaz. Savaşçılar ona kendiliğinden saldırmaz — yalnızca senin emrinle (böceğe sağ tıkla). Bir veya iki savaşçı onu güvenle öldürür: yalnızca yavaşça uzaklaşır. Ama aynı anda üç veya daha fazla karınca ısırırsa arkaya doğru sıcak bir bulut püskürtür: buluttaki işçiler ve mimarlar ölür, savaşçılar −6 alır ve savrulur. Sonra 5 saniye doldurur ve kaçar — bu sürede savunmasızdır. Kalabalıkla saldırmak, iki savaşçıyla saldırmaktan kötüdür. Böcekler alanın kenarından gelir: ilki yaklaşık bir buçuk dakika sonra, sonraki birkaç dakika sonra. Düşman onu avlamaz. Dünya ayarlarında: «Bombacı böcek» — Az / Normal / Çok (alanda aynı anda 1 / 2 / 3 böcek; Çok seçiliyken yenileri daha çabuk gelir). Böcek tuzakları fark etmez: kurulu bir tuzağa basınca 40 can kaybeder ve uzağa kaçar; ikinci tuzak onu öldürür ve 60 yiyeceği tuzağın sahibi alır.</p>
+  <div class="stats"><span class="hp">sağlık 60</span><span>saldırmaz</span><span class="dmg">bulut: savaşçıya −6</span><span>ödül 25 yiyecek</span></div>
+  <p>Yuvası olmayan barışçıl bir gezgin: bütün alanı kısa koşular ve molalarla dolaşır, karınca yuvalarından uzak durur ve kimseye dokunmaz. Savaşçılar ona kendiliğinden saldırmaz — yalnızca senin emrinle (savaşçıları seçip böceğe tıkla). Bir veya iki savaşçı onu güvenle öldürür: yalnızca yavaşça uzaklaşır. Ama aynı anda üç veya daha fazla karınca ısırırsa arkaya doğru sıcak bir bulut püskürtür: buluttaki işçiler ve mimarlar ölür, savaşçılar −6 alır ve savrulur. Sonra 5 saniye doldurur ve kaçar — bu sürede savunmasızdır. Kalabalıkla saldırmak, iki savaşçıyla saldırmaktan kötüdür.</p>
+  <p>Böcekler alanın kenarından gelir: ilki yaklaşık bir buçuk dakika sonra, sonraki birkaç dakika sonra. Düşman onu avlamaz. Dünya ayarlarında: «Bombacı böcek» — Az / Normal / Çok (alanda aynı anda, aynı ayardaki toprak böceği kadar böcek olur, ama kütüklerin yanında yaşamazlar, alanın kenarından gelirler; ne kadar çok olurlarsa yenileri o kadar çabuk gelir).</p>
+  <p>Böcek tuzakları fark etmez: kurulu bir tuzağa basınca 40 can kaybeder ve uzağa kaçar; ikinci tuzak onu öldürür ve 25 yiyeceği tuzağın sahibi alır.</p>
 
-  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Kirpi — doğa güçleri</h3>
+  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Kirpi</h3>
   <div class="stats"><span class="hp">öldürülemez</span><span>işçileri ve mimarları yer</span><span class="dmg">dikenler: savaşçı −1</span></div>
-  <p>Alanın kenarından gelen, öldürülemeyen bir ziyaretçi. Yolunu önceden çizer; taşların, tepeciklerin, göletlerin ve kızıl karınca yuvalarının çevresinden dolaşır (dereyi yalnızca köprüden geçer); bataklıkta daha yavaş ilerler, ağların ve kütüklerin üzerinden her zamanki gibi yürür; ara sıra durup koklanır. Yakında gördüğü bir işçiyi ya da mimarı kovalayıp yer; 3 karıncadan sonra tok olur ve yaklaşık 50 saniye kimseyi avlamaz. Kendi yuvasındaki karıncalar ondan güvendedir. Savaşçılar (sizin emrinizle) ısırırsa kirpi 4 saniyeliğine dikenli bir top olur: ona bir şey olmaz, yanındaki her savaşçı dikenlere batar. Sonra kaçar ve bir süre karıncalara dokunmaz — böylece savaşçılar onu kovalayabilir. Düşman, kirpi kendi kolonisinin yanında avlanırken üzerine birkaç savaşçı gönderir. 2–3 dakika sonra alanın kenarından çıkar, daha sonra yenisi gelir. Dünya ayarları, «Doğa güçleri» bölümü: «Kirpi» — Az / Normal / Çok (Çok: aynı anda en fazla iki ve daha sık gelir). İmleci kirpinin üzerine getirin: kart aç olup olmadığını ve kaç karınca daha yiyeceğini, ya da tok olduğunu ve ne zaman acıkacağını (geri sayım) gösterir.</p>
+  <p>Alanın kenarından gelen, öldürülemeyen bir ziyaretçi. Yolunu önceden çizer; taşların, tepeciklerin, göletlerin ve kızıl karınca yuvalarının çevresinden dolaşır (dereyi yalnızca köprüden geçer); bataklıkta daha yavaş ilerler, ağların ve kütüklerin üzerinden her zamanki gibi yürür; ara sıra durup koklanır. Yakında gördüğü bir işçiyi ya da mimarı kovalayıp yer; 3 karıncadan sonra tok olur ve yaklaşık 50 saniye kimseyi avlamaz. Kendi yuvasındaki karıncalar ondan güvendedir.</p>
+  <p>Savaşçılar (sizin emrinizle) ısırırsa kirpi 4 saniyeliğine dikenli bir top olur: ona bir şey olmaz, yanındaki her savaşçı dikenlere batar. Sonra kaçar ve bir süre karıncalara dokunmaz — böylece savaşçılar onu kovalayabilir. Düşman, kirpi kendi kolonisinin yanında avlanırken üzerine birkaç savaşçı gönderir. 2–3 dakika sonra alanın kenarından çıkar, daha sonra yenisi gelir. Dünya ayarları, «Doğa güçleri» bölümü: «Kirpi» — Az / Normal / Çok (Çok: aynı anda en fazla iki ve daha sık gelir).</p>
+  <p>İmleci kirpinin üzerine getirin: kart aç olup olmadığını ve kaç karınca daha yiyeceğini, ya da tok olduğunu ve ne zaman acıkacağını (geri sayım) gösterir.</p>
   <p>Kirpi kimseye aldırmaz — herkes ona yol verir. Karıncalar ve hayvanlar onu hareket eden bir taş gibi, payını bırakarak dolaşır (yalnızca kirpiye gönderilen savaşçılar yanına kadar gelir). Yolunun üstündeki kenara çekilir: peygamberdevesi ve bombardıman böceği biraz yana geçer; toprak böceği yavrularıyla kütüğün altındaki yuvasına saklanır ve kirpi gidince çıkar; örümcekler ağlarını bırakır (ağ kısa sürede kaybolur) ve yavrularıyla yeni bir yere koşar — anne yolda ölürse yavrulardan biri büyüyüp ağı kendisi örer. Kıvrılmış kirpi savaşçıların ısırıklarıyla belli belirsiz irkilir.</p>
 
-  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Peygamberdevesi — boss</h3>
+  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Peygamberdevesi</h3>
   <div class="stats"><span class="hp">sağlık 150</span><span class="dmg">savaşçıya darbe −8</span><span>ödül 60 yiyecek</span></div>
   <p>Kaç tane olacağını dünya ayarları belirler: <i>Az</i> — bir, <i>Normal</i> — iki (küçük haritada bir), <i>Çok</i> — ikiden dörde.
         Tarafsız şeritte, çimenin içinde neredeyse görünmez halde pusuda bekler. Kıskaç bacaklarının menzilindeki her karıncaya şimşek gibi vurur: bir işçi ölür,
@@ -574,7 +606,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="redants">
-  <h2><img src="Textures/red_ant_1.png" alt="">Kızıl karıncalar</h2>
+  <h2><img src="Textures/red_walk_0.png" alt="">Kızıl karıncalar</h2>
   <div class="stats"><span class="hp">karınca 12</span><span class="hp">yuva 250</span><span>tarafsız</span></div>
   <p>Tarafsız bir koloni: ortada bir yuva (<i>Az</i>), ayna simetrisiyle iki (<i>Normal</i>) ya da her yarıda ikişer (<i>Çok</i>).
         Kızıllar evlerinin çevresinde kırıntı toplar ve kimse onlara dokunmadıkça <b>kimseye dokunmaz</b>.</p>
@@ -584,6 +616,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
           ve ara sıra bir kızıl birliği işçilerine <b>baskına</b> çıkar.</li>
         <li>Yıkılan yuva tüm yiyecek erzakını yakında daha çok savaşçısı olan tarafa verir. Erzak kartta görünür.</li>
         <li>Kızıl karınca yuvalarının yanında yiyecek ve mantar büyümez; devriyeler etraflarından dolanır.</li>
+        <li><b>Örümcekler ve toprak böcekleri</b> kızıl karıncaları da avlar — onlar için bu, senin ve rakibin karıncaları gibi bir avdır. Kızıllar karşılık verir: ısırılan ve yanındakiler avcıya saldırır; ağır yaralanan örümcek ya da böcek yeni bir yer aramaya gider.</li>
       </ul>
       <h3>Yeni koloniler</h3>
       <p>Bir yuva 200 yiyecek biriktirince bundan 75'ini ve karıncalarının yarısını <b>yeni bir koloniye</b> verir: birlik aynı kıyıda boş bir yere gider
@@ -595,12 +628,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="enemy">
-  <h2><img src="Textures/sect_warr_a.png" alt="">Düşman</h2>
+  <h2><img src="Textures/ant_warr_0.png" alt="">Düşman</h2>
   <p>Bilgisayar rakibi aynı kurallarla oynar: karınca çıkarır, bir laboratuvar ve bir depo zinciri kurar, alanlar koyar (kırmızı kesik çizgi), araştırma yapar,
         tuzak kurar, saldırır ve dereyi geçitlerden geçer.</p>
       <ul>
         <li>Yeterli savaşçısı varsa rahatsız eden hayvanları avlar.</li>
-        <li>Saldırgan modda işçilerini korur.</li>
+        <li>İşçilerini korur: boştaki savaşçıları saldıranların üzerine atılır.</li>
         <li>Davranışı seçilen <a href="#start">zorluğa</a> bağlıdır.</li>
       </ul>
 </section>
@@ -615,11 +648,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       koloniler tarafından öldürülen hayvanlar.</li>
     <li><b>Grafikler</b> — iki tarafın karınca sayısı ve kaynakları zamana göre. Kılıçlar saldırıları işaretler: simgenin yanındaki sayı kaç farklı karıncanın
       katıldığıdır (bir düşmana tıklanarak verilen saldırılar da sayılır).</li>
+    <li>Grafiklerin üzerindeki simgeler gelişmeyi — teknolojiler, otomatikleştiriciler, depolar, laboratuvar — ve yıkılan depoları («Depo yıkıldı») gösterir; neyin ne zaman olduğunu görmek için simgenin üzerine gelin.</li>
   </ul>
   <h3>İstatistikler ve lider tabloları</h3>
   <ul>
     <li><b>İstatistikler</b> (ana menü) — tüm oyunlardaki sayaçlar: oynanan oyunlar (bir oyun 2 dakikalık oyundan sonra veya daha erken biterse sayılır), zorluğa göre zaferler ve yenilgiler,
       oynama süresi, toplanan kaynaklar, yok edilen ve kaybedilen karıncalar, depolar ve tuzaklar, yenilen hayvanlar. Sayaçlar oyunun yanında ve Steam'de saklanır.</li>
+    <li>İstatistiklerde <b>«Koloni özeti»</b> de vardır: köprüler (yıkılan / onarılan), kaybedilen kendi depolarınız ve yıkılan düşman depoları, şanslı büyülü mağaralar (sayacın adı üzerine gelince görünür).</li>
     <li><b>Lider tabloları</b> — her zorluk, harita boyutu ve mod (normal / zengin) için en hızlı zafer: dünya sıralaması ve Steam arkadaşların.
       Zaferden sonra sonuç ekranı sıranı gösterir. Kaşif modundaki sonuçlar kaydedilmez.</li>
   </ul>
@@ -654,6 +689,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><span class="k">S</span></td><td>Depo</td><td><span class="k">Home</span></td><td>Koloniye dön</td></tr>
     <tr><td><span class="k">B</span></td><td>Tuzak</td><td><span class="k">Esc</span></td><td>Ana menü</td></tr>
     <tr><td><span class="k">Alt</span>+<span class="k">Enter</span></td><td>Tam ekran / pencere</td><td><span class="k">R</span></td><td>Yeni düzen (ilk saniyeler)</td></tr>
+    <tr><td><span class="k">Boşluk</span></td><td>Duraklat</td><td><span class="k">[</span> / <span class="k">]</span></td><td>Yavaşlat / hızlandır</td></tr>
   </table>
   <p>Fare: sol tuş — seçim, çerçeve, emir; sağ — tıklama seçimi iptal eder ve panelleri kapatır, basılı tutulunca alanı sürükler; tekerlek — yakınlaştırma; orta tuş — o da alanı sürükler.</p>
 </section>
@@ -664,11 +700,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li>Birkaç işçiyle başla, 30 saniye sonra da birkaç mimar ekle: laboratuvar için 35 ve depo için 25 odun, başlangıcın kilit aşamasıdır.</li>
     <li>Depoları yuvadan uzak zengin yerlere kur — teslimat kısalır ve patikalar karıncaları hızlandırır.</li>
-    <li>Herkese saldır'ı aç ve toplama alanlarının yanında birkaç savaşçı tut — işçileri örümceklerden, toprak böceklerinden ve su örümceklerinden korurlar.</li>
+    <li>Herkese saldır'ı aç ve birkaç savaşçıyı bir toplama alanının yanında nöbete koy (aynı noktaya ikinci tıklama) — dağılmazlar ve işçileri örümceklerden, toprak böceklerinden ve su örümceklerinden korurlar.</li>
     <li>İşçileri bataklıklardan geçirme: orada yavaşlar ve hızla yaşlanırlar.</li>
     <li>Kızıllara gereksiz yere dokunma — kan davası işçilerine baskınlar getirir. Ama yıkılan bir yuva tüm yiyecek erzakını verir.</li>
     <li>Peygamberdevesine büyük bir kalabalıkla git ya da onu tuzaklara çek — 60 yiyecek buna değer.</li>
-    <li>Savaşçıları bir toplama alanının yanında nöbete koy (aynı noktaya ikinci tıklama) — dağılmazlar ve işçileri korurlar.</li>
     <li>Yiyeceğinin üzerinde sürünen büyük bir salyangoza işçi gönder — 70 yiyeceğe kadar verir.</li>
     <li>Depo artışı rezervin yüzdesi olarak çalışır — kaynağın çok olduğunda daha kârlıdır.</li>
   </ul>

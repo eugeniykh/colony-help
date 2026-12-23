@@ -68,6 +68,7 @@ h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 16px;
   font: 700 28px/1.15 var(--title); letter-spacing: 1px; color: var(--wood-d); }
 h2 img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
 h3 { font: 700 19px var(--title); color: #7a3d10; margin: 22px 0 8px; letter-spacing: .5px; }
+h4 { font: 700 16px var(--title); color: #7a3d10; margin: 14px 0 6px; letter-spacing: .5px; }
 p { margin: 0 0 10px; }
 a { color: #8a3d0c; }
 ul { margin: 6px 0 12px; padding-left: 22px; }
@@ -94,6 +95,7 @@ figure img:hover { transform: scale(1.01); }
 figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; font-style: italic; text-align: center; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: start; }
 .side { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.side > :only-child { grid-column: 1 / -1; }   /* (no picture beside it: the whole width) */
 
 /* ---------- cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 10px 0 6px; }
@@ -154,7 +156,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#start"><img src="Textures/icon_difficulty.png" alt="">Début de partie</a>
   <a href="#ui"><img src="Textures/icon_mode.png" alt="">Interface</a>
   <a href="#res"><img src="Textures/order_gather_food_1.png" alt="">Ressources</a>
-  <a href="#units"><img src="Textures/sect_work_a.png" alt="">Unités</a>
+  <a href="#units"><img src="Textures/ant_work_0.png" alt="">Unités</a>
   <a href="#build"><img src="Textures/sklad.png" alt="">Bâtiments et pièges</a>
   <a href="#tech"><img src="Textures/tech_dna.png" alt="">Recherche</a>
   <a href="#auto"><img src="Textures/auto_zones.png" alt="">Automatisation</a>
@@ -166,8 +168,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#trees"><img src="Textures/tree_oak_full.png" alt="">Arbres</a>
   <a href="#mush"><img src="Textures/mushroom_3.png" alt="">Champignons</a>
   <a href="#fauna"><img src="Textures/fauna_spider_1.png" alt="">Faune sauvage</a>
-  <a href="#redants"><img src="Textures/red_ant_1.png" alt="">Fourmis rousses</a>
-  <a href="#enemy"><img src="Textures/sect_warr_a.png" alt="">L'ennemi</a>
+  <a href="#redants"><img src="Textures/red_walk_0.png" alt="">Fourmis rousses</a>
+  <a href="#enemy"><img src="Textures/ant_warr_0.png" alt="">L'ennemi</a>
   <a href="#result"><img src="Textures/icon_win.png" alt="">Résultats et graphiques</a>
   <a href="#settings"><img src="Textures/icon_map.png" alt="">Options</a>
   <a href="#keys"><img src="Textures/backspace.png" alt="">Raccourcis</a>
@@ -186,7 +188,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li><b>Victoire</b> — l'ennemi n'a plus aucune ouvrière (œufs de la couveuse compris) et moins de 5 de nourriture, il ne peut donc pas en faire éclore une nouvelle.</li>
     <li><b>Défaite</b> — la même chose est arrivée à votre colonie.</li>
-    <li>Les bâtiments ne peuvent pas être détruits : les colonies ne tuent que les fourmis de l'autre.</li>
+    <li>Les bâtiments ne sont pas éternels : les entrepôts et les ponts peuvent être démolis (voir <a href="#build">« Bâtiments et pièges »</a>), mais seules les fourmis décident de la partie.</li>
   </ul>
 </section>
 
@@ -204,8 +206,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         il ne dépense en améliorations et entrepôts que ce qu'il a au-delà de vos réserves. On ne décroche donc pas la victoire la plus rapide par une ruée précoce.</p>
       <p>Pendant une partie, le menu affiche aussi <b>Continuer</b> et <b>Rejouer</b> (la même carte depuis le début). On y trouve aussi les <b>Statistiques</b> — vos compteurs
         sur toutes les parties — et les <b>Classements</b> Steam des victoires les plus rapides.</p>
+      <p>Une fois le mode choisi, s'ouvre l'écran des réglages de la partie ; le jeu démarre avec <b>Commencer</b>. Vos choix sont mémorisés.</p>
       <p>La disposition des objets ne vous plaît pas ? Juste après le début, tant que l'indication s'affiche en bas (environ 10 secondes après l'apparition de la carte), appuyez sur <span class="k">R</span> : pierres, marais, mares, arbres, grottes et créatures disparaissent à rebours et sont disposés à nouveau, les fourmilières restent en place. Ce n'est pas « Rejouer », qui rejoue la même carte.</p>
-      <p>Ensuite s'ouvre l'écran des réglages de la partie ; le jeu démarre avec <b>Commencer</b>. Vos choix sont mémorisés.</p>
   <h3>Difficulté</h3>
   <p>La difficulté ne change que l'adversaire informatique :</p>
   <p>À chaque niveau, il se défend d'abord : une partie des guerriers reste toujours au nid, garde ses zones et protège ses fourmis des prédateurs ; seuls les guerriers en trop attaquent, quand ils sont assez nombreux.</p>
@@ -218,7 +220,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   </table>
   <h3>Carte et visibilité</h3>
   <ul>
-    <li><b>Carte</b> : Petite (800×600), Moyenne (1152×864), Grande (1440×1080), Immense (1728×1296). Une carte plus grande a d'autant plus de pierres, de marais et d'herbe.</li>
+    <li><b>Carte</b> : Petite (800×600), Moyenne (1152×864), Grande (1440×1080), Immense (1728×1296), Gigantesque (3840×2880). Une carte plus grande a d'autant plus de pierres, de marais et d'herbe.</li>
+    <li><b>Carte gigantesque</b> — presque 5 fois plus grande qu'Immense, pensée pour une longue exploration : grottes, arbres, escargots, hérissons, mares, marais, mantes et autres habitants y sont trois fois plus nombreux. On y joue uniquement zoomé — « Carte entière visible » n'y est pas disponible. Une mini-carte apparaît en bas à droite : en vert — vos fourmis (les guerrières plus grosses), entrepôts (carrés) et fourmilière (anneau) ; en rouge — les ennemis visibles en ce moment ; le cadre clair montre ce qui est à l'écran. Un clic ou un glisser sur la mini-carte y déplace la caméra. Quand le panneau de texte apparaît en bas, la mini-carte remonte au-dessus. La mini-carte montre aussi les étangs, le ruisseau avec ses bras et, sous la pluie, les flaques ; la flèche orange indique d’où viendra la manœuvre. La mini-carte reste toujours au-dessus des infobulles (sous le menu de pause) et, tant que le curseur la survole, aucune infobulle ni silhouette de placement du terrain n’apparaît.</li>
     <li><b>Brouillard de guerre</b> — seul est visible ce qui est proche de votre fourmilière, de vos entrepôts et de vos fourmis. Le terrain exploré reste à demi visible ; une fourmilière ennemie découverte et ses entrepôts restent sur la carte. Les explosions et effets dans le brouillard ne se voient pas. Chaque niveau de Saut génétique augmente la portée de vue.</li>
     <li><b>Carte entière visible</b> — la molette permet de dézoomer jusqu'au terrain entier. Sans cette option, pas au-delà de 800×600 — le terrain défile.</li>
   </ul>
@@ -241,20 +244,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li><b>Construire</b> — éclosion des fourmis et bâtiments.</li>
     <li><b>Technologie</b> — améliorations, automatisation et pièges (après la construction du laboratoire).</li>
     <li><span class="res"><img src="Textures/eda_1.png" alt=""></span> <b>Nourriture</b> et <span class="res"><img src="Textures/der_1.png" alt=""></span> <b>Bois</b> — vos réserves.</li>
-    <li><b>Zone</b> — dessiner les zones de récolte : <b>On</b> — ajouter, <b>Off</b> ; touches <span class="k">=</span> / <span class="k">-</span>.</li>
+    <li><b>Zone</b> — dessiner les zones de récolte : l’interrupteur à côté du bouton choisit d’ajouter des zones ou de les effacer ; touches <span class="k">=</span> / <span class="k">-</span>.</li>
     <li><b>Attaque</b> — panneau des ordres et de l'attaque. <b>Mode</b> — sylviculture, champignonnière et conduite des unités.</li>
-    <li>À droite — le temps de jeu. En bas — la ligne d'indices et le panneau des fourmis sélectionnées.</li>
+    <li>À droite — le temps de jeu ; un clic dessus met le jeu en pause (ou <span class="k">Espace</span>). Les boutons ‹ › près de l'horloge ou les touches <span class="k">[</span> et <span class="k">]</span> changent la vitesse : ×1, ×2, ×3, ×4. L'horloge suit le temps du jeu : elle s'arrête en pause et court plus vite en accéléré. Accélérer et mettre en pause ne changent rien aux classements : ils comptent le temps de jeu. La plaque entre les boutons indique la vitesse (›, ››, ›››, ››››) ou la pause ‖. En pause, le terrain est assombri et n'accepte aucun ordre ; pour revenir au jeu, appuyez sur <span class="k">Espace</span>, cliquez sur l'horloge ou sur le bouton ▶ en bas de l'écran. En bas — la ligne d'indices et le panneau des fourmis sélectionnées.</li>
   </ul>
   <h3>Caméra</h3>
   <ul>
     <li>Molette — zoom vers le curseur (jusqu'à 2,5×).</li>
-    <li>Bouton droit maintenu — faire glisser le terrain (« attraper et tirer ») ; un bref clic droit annule toujours la sélection.</li>
-    <li>Flèches — faire défiler le terrain ; bouton droit (ou du milieu) maintenu — faire glisser le terrain.</li>
+    <li>Bouton droit maintenu — faire glisser le terrain ; un bref clic droit annule la sélection.</li>
+    <li>Flèches — faire défiler le terrain ; le bouton du milieu fait aussi glisser le terrain.</li>
     <li><span class="k">Home</span> — revenir à votre fourmilière.</li>
   </ul>
   <h3>Infobulles au survol</h3>
   <p>Survolez une fourmi, une plante, un champignon, un piège, un animal ou une fourmilière — une fiche apparaît : santé, âge,
-    croissance, maturation, pourriture, chargement du piège, réserves d'un nid de fourmis rousses, etc.</p>
+    croissance, maturation, pourriture, chargement du piège, réserves d'un nid de fourmis rousses, etc. Au-dessus de la mini-carte (carte Gigantesque), aucune infobulle n’apparaît.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -282,16 +285,17 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="units">
-  <h2><img src="Textures/sect_work_a.png" alt="">Unités</h2>
+  <h2><img src="Textures/ant_work_0.png" alt="">Unités</h2>
   <p>Les fourmis éclosent depuis le panneau <b>Construire</b> : un œuf apparaît d'abord dans la couveuse autour de la fourmilière (jusqu'à 16 à la fois), puis la fourmi en sort.
      <b>Maj + touche</b> commande 16 fourmis d'un coup.</p>
   <table>
         <tr><th>Unité</th><th>Prix</th><th>Rôle</th></tr>
-        <tr><td><img src="Textures/sect_work_a.png" alt=""><b>Ouvrière</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Récolte nourriture et champignons. 1 point de santé.</td></tr>
-        <tr><td><img src="Textures/sect_arch_a.png" alt=""><b>Bâtisseuse</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Récolte bois et roseaux. 1 point de santé. En Nouvelle partie, ni vous ni l'ennemi ne pouvez faire éclore de bâtisseuses pendant les 30 premières secondes après le début (la première ouvrière), pour que la partie commence équitablement ; en mode abondance, tout de suite.</td></tr>
-        <tr><td><img src="Textures/sect_warr_a.png" alt=""><b>Guerrière</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Attaque et défense. Santé 10 (15/20/25 avec Guerrières fortes). Nécessite le laboratoire.</td></tr>
+        <tr><td><img src="Textures/ant_work_0.png" alt=""><b>Ouvrière</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Récolte nourriture et champignons. 1 point de santé.</td></tr>
+        <tr><td><img src="Textures/ant_arch_0.png" alt=""><b>Bâtisseuse</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Récolte bois et roseaux. 1 point de santé.**</td></tr>
+        <tr><td><img src="Textures/ant_warr_0.png" alt=""><b>Guerrière</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Attaque et défense. Santé 10 (15/20/25 avec Guerrières fortes). Nécessite le laboratoire.</td></tr>
       </table>
       <p style="font-size:13px">* Chaque niveau de Guerrières fortes rend une guerrière plus chère : 35/15, 45/25, 50/30. L'amélioration ne s'applique qu'aux nouvelles guerrières.</p>
+      <p style="font-size:13px">** En Nouvelle partie, aucun camp ne peut faire éclore de bâtisseuses pendant les 30 premières secondes après la naissance de la première ouvrière, pour un départ équitable ; en mode abondance, c'est possible tout de suite.</p>
   <h3>Limite et âge</h3>
   <ul>
     <li>Au plus 40 ouvrières et 40 bâtisseuses ; chaque entrepôt relève chaque limite de 10. Les guerrières sont illimitées.</li>
@@ -337,6 +341,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Les pièges ennemis sont tout aussi dangereux. L'ennemi pose des pièges à partir de la difficulté Normal.</li>
     <li>L'automatisation Pièges les pose d'elle-même.</li>
   </ul>
+  <h3>Construire, démolir et réparer</h3>
+  <ul>
+    <li>Le laboratoire ou l'entrepôt achetés sont élevés par les <b>bâtisseuses</b> : jusqu'à 10 à la fois, plus elles sont nombreuses, plus c'est rapide (une bâtisseuse construit un entrepôt en environ 100 secondes). Pendant la construction, le bâtiment apparaît par étapes. Un piège est posé par une seule bâtisseuse.</li>
+    <li><b>Démolir un entrepôt</b> : sélectionnez n'importe quelles fourmis et faites un clic gauche sur votre entrepôt ou sur un entrepôt ennemi découvert. Jusqu'à 10 fourmis le démolissent, une guerrière travaille pour quatre. L'ordre est marqué d'un pointillé rouge et d'un anneau rouge avec un fanion. Un entrepôt démoli ne donne plus +10 à la limite, et ses ruines s'effacent peu à peu.</li>
+    <li><b>Réparer</b> : les bâtisseuses réparent gratuitement votre entrepôt à moitié démoli — sélectionnez-les et faites un clic droit sur l'entrepôt (marque jaune) ; c'est aussi rapide que construire. L'ennemi répare ses entrepôts tout seul.</li>
+    <li>L'ennemi lance aussi des raids : quand il a assez de guerrières libres (pas pendant la première minute), il en envoie quatre démolir votre entrepôt le plus proche de lui, et après un raid il attend au moins une minute et demie.</li>
+  </ul>
 </section>
 
 <!-- ===================================================================== -->
@@ -350,7 +361,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><img src="Textures/tech_maneuver.png" alt=""><b>Manoeuvre</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">70</span></td><td>Débloque le type d'attaque Manoeuvre — les guerrières contournent l'ennemi en arc et frappent de flanc ; plus rapide à chaque niveau.</td></tr>
     <tr><td><img src="Textures/tech_dna.png" alt=""><b>Saut génétique</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">85</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">95</span></td><td>Vitesse des fourmis ×1,2 / ×1,4 / ×1,6 et portée de vue dans le brouillard.</td></tr>
     <tr><td><img src="Textures/tech_swords.png" alt=""><b>Guerrières fortes</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">30</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">7</span></td><td>Les nouvelles guerrières ont 15 / 20 / 25 de santé au lieu de 10.</td></tr>
-    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Agrandir entrepôt</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Élevage de nourriture et de bois : +5 % / +10 % / +18 % de revenu des entrepôts.</td></tr>
+    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Agrandir entrepôt</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Les réserves de nourriture et de bois augmentent d'elles-mêmes : +5 % / +10 % / +18 % de temps en temps.</td></tr>
     <tr><td><img src="Textures/tech_depots.png" alt=""><b>Plus d'entrepôts</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">30</span> <span class="res"><img src="Textures/der_1.png" alt="">15</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">25</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span> <span class="res"><img src="Textures/der_1.png" alt="">40</span></td><td>+1 entrepôt au-delà de cinq par niveau.</td></tr>
     <tr><td><img src="Textures/tech_mushroom.png" alt=""><b>Nouveau type de ressource</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">125</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">180</span></td><td>I — les ouvrières récoltent les champignons, on peut poser des zones sur les champignons ; II — les champignons de notre moitié poussent 20 % plus vite ; III — il en pousse 20 % de plus.</td></tr>
   </table>
@@ -361,12 +372,14 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="auto">
   <h2><img src="Textures/auto_zones.png" alt="">Automatisation</h2>
   <p>S'achète une fois dans la colonne de droite du panneau Technologie. La plupart s'activent ou se désactivent ensuite avec le bouton <i>Auto / Manuel</i>.</p>
+  <p>Interrupteur d’un automatiseur : <b>« Manuel »</b> — piste sombre, bouton à gauche ; <b>« Auto »</b> — piste dorée, bouton à droite. Un clic bascule.</p>
+  <figure style="max-width:452px"><img src="help/auto_switch.png" alt=""><figcaption>À gauche — « Manuel », à droite — « Auto »</figcaption></figure>
   <div class="cards">
     <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Zones</h4><p>Les zones de récolte se posent automatiquement autour des ressources.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Sylviculture</h4><p>Une partie des fourrés n'est automatiquement pas récoltée — elle devient du bois.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
     <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Champignonnière</h4><p>Dans les mycéliums de votre moitié, ~40 % des champignons sont laissés — les mycéliums poussent plus vite. Nécessite Nouveau type de ressource I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
     <div class="card"><h4><img src="Textures/auto_build.png" alt="">Construction</h4><p>Éclosion automatique : la colonie fait éclore elle-même les fourmis nécessaires.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Attaque</h4><p>Attaque auto. Débloque l'interrupteur <b>« Auto »</b> de l'onglet Attaque. Quand il est activé, vos fourmis sur le point de mourir de vieillesse — ouvrières, bâtisseuses et guerrières — ne meurent pas simplement : elles lâchent tout (et leur charge) et foncent sur les fourmis adverses. L'adversaire le fait toujours.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Attaque</h4><p>Attaque auto : les vieilles fourmis foncent sur l'ennemi avant de mourir. S'active avec l'interrupteur <b>« Auto »</b> de l'onglet Attaque ; plus de détails dans <a href="#attack">« Attaque »</a>.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Pièges</h4><p>Pièges automatiques : les pièges se posent d'eux-mêmes tant qu'il y a des ressources. En mode <i>Auto</i>, un curseur <b>Fréquence de pose des pièges</b> apparaît à côté : plus à gauche, plus rarement (tout à gauche, aucun piège n’est posé) ; plus à droite, plus souvent — de 1 piège toutes les 7,5 s à 1 piège toutes les 0,8 s.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
@@ -383,9 +396,11 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       <ul>
         <li><b>Sylviculture</b> <span class="k">F</span> — marquez les plantes que les ouvrières ne toucheront pas : elles deviendront du bois. « + » au curseur — marquer, « − » — retirer la marque.</li>
         <li><b>Champignonnière</b> <span class="k">G</span> — de même, on marque les champignons à ne pas récolter.</li>
-        <li><b>Conduite des unités</b> :
-          <ul><li><b>Attaquer tous</b> — les guerrières libres protègent les ouvrières : elles se jettent sur tout animal ou ennemi qui les a attaquées.</li>
-              <li><b>Récolte</b> — toutes les forces à la récolte des ressources.</li></ul></li>
+      </ul>
+      <h4>Conduite des unités</h4>
+      <ul>
+        <li><b>Attaquer tous</b> — les guerrières libres protègent les ouvrières : elles se jettent sur tout animal ou ennemi qui les a attaquées.</li>
+        <li><b>Récolte</b> — toutes les forces à la récolte des ressources.</li>
       </ul>
     </div>
     <figure><img src="help/panel_mode.jpg" alt="Panneau Mode"><figcaption>Le panneau Mode</figcaption></figure>
@@ -412,6 +427,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <div class="card"><h4><img src="Textures/order_gather_food_1.png" alt="">Sur la nourriture / un champignon</h4><p>Les ouvrières récoltent la nourriture voisine, même hors des zones, et la ramènent. Un champignon, elles le rongent (si les champignons sont recherchés).</p></div>
     <div class="card"><h4><img src="Textures/order_gather_wood_1.png" alt="">Sur le bois</h4><p>Les bâtisseuses récoltent le bois voisin.</p></div>
     <div class="card"><h4><img src="Textures/order_flag_red_1.png" alt="">Sur un ennemi / un animal</h4><p>Les sélectionnées attaquent la cible (cercle pointillé rouge). Une fois morte, elles passent aux petits du nid, sinon elles attendent.</p></div>
+    <div class="card"><h4><img src="Textures/sklad.png" alt="">Sur un entrepôt / un pont</h4><p>Clic gauche — les sélectionnées démolissent l'entrepôt ou le pont (pointillé rouge). Le dernier pont sur le ruisseau ne peut pas être démoli.</p></div>
+    <div class="card"><h4><img src="Textures/bridge_fixed.png" alt="">Réparer</h4><p>Clic droit avec des bâtisseuses sélectionnées — réparer un pont cassé ou un entrepôt à moitié démoli (pointillé jaune).</p></div>
   </div>
   <p>Le viseur vert au curseur montre où l'on peut envoyer les fourmis. Les fourmis exécutent un ordre même après l'annulation de la sélection,
      puis reprennent leur travail habituel. Les attaques ordonnées par clic sur un ennemi figurent aussi dans les graphiques.</p>
@@ -428,7 +445,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         <li><b>« ‹ 1 › »</b> — combien de fourmis envoyer (maintenir — rapide). Les choisies sont marquées d'un anneau.</li>
         <li><b>Assaut</b> — envoyer le détachement.</li>
         <li><b>Type d'attaque</b> : <i>Direct</i> — de front ; <i>Manoeuvre</i> — en arc de contournement (nécessite la recherche Manoeuvre).</li>
-        <li><b>Attaque continue</b> — les guerrières sont envoyées sans arrêt contre l'ennemi ; le panneau reste ouvert et montre combien sont « en attaque ».</li>
+        <li><b>Flèche de manœuvre.</b> Panneau « Attaque » ouvert et « Manœuvre » choisie, un clic n’importe où sur le terrain fixe d’où attaquer : sur la moitié ennemie, la flèche se place au point du clic ; sur la vôtre, sur la ligne partant de la fourmilière ennemie. Il n’est pas nécessaire de voir la fourmilière ennemie. Après le clic, une flèche-trace qui s’efface reste 2 secondes, et sur la mini-carte un repère orange marque la flèche.</li>
+        <li><b>Attaque continue</b> — les guerrières sont envoyées sans arrêt contre l'ennemi. Tant qu'elle est active, une ligne apparaît sous l'onglet « Attaque » : une épée, le signe ∞ (au survol : qui attaque qui) et une croix qui la désactive.</li>
       </ul>
     </div>
     <figure><img src="help/panel_attack.jpg" alt="Panneau Attaque"><figcaption>Le panneau Attaque</figcaption></figure>
@@ -441,6 +459,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Quand la colonie est attaquée, une alarme retentit et la musique passe en mode combat.</li>
     <li><b>Attaque auto</b> (technologie Attaque, activée par « Auto » dans l'onglet Attaque) : peu avant de mourir de vieillesse, chacune de vos fourmis — ouvrière, bâtisseuse ou guerrière — abandonne son travail et court attaquer les fourmis adverses, un peu plus vite que d'habitude. Sans la technologie, les vieilles fourmis meurent simplement. L'adversaire utilise toujours son attaque auto.</li>
     <li>Les guerrières se défendent aussi sans cette technologie : en mode <b>« Attaquer tous »</b> (onglet Mode, Conduite des unités), une guerrière attaque d'elle-même tout ennemi proche — dans une zone, près de la colonie, en chemin. En mode <b>« Récolte »</b>, les guerrières n'attaquent pas d'elles-mêmes. Pour envoyer des guerrières vers une cible lointaine ou sur la colonie adverse, utilisez le panneau Attaque ou sélectionnez-les et désignez la cible.</li>
+    <li><b>Les guerriers sans ordre</b> (dans tous les modes — « Récolte » comme « Attaquer tous ») attaquent d’eux-mêmes les guêpes qui survolent vos zones de récolte et les fourmis ennemies qui démolissent votre entrepôt. L’ennemi défend ses zones et entrepôts de la même façon. Sur la carte Gigantesque, les guerriers repèrent l’attaque d’un entrepôt de plus loin.</li>
   </ul>
 </section>
 
@@ -462,6 +481,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <figure><img src="help/spider.jpg" alt="Toile contre les pierres"><figcaption>Une toile contre les pierres et un étang du côté ennemi</figcaption></figure>
   </div>
   <p>Il y a d'un à quatre étangs, et chaque camp en reçoit autant : un au centre, les paires en miroir. Si la carte a un ruisseau, des bras latéraux en partent vers les étangs voisins — d'étroits chenaux qui se jettent dans l'étang (en miroir sur les deux moitiés). Un chenal, comme le ruisseau, ne se franchit pas : on contourne l'étang.</p>
+  <h3>Pluie</h3>
+  <p>De temps en temps, une averse arrive. Avant elle, l'ombre d'un nuage avance sur le terrain depuis l'ouest ; sous l'horloge en haut à droite, un compte à rebours indique le temps jusqu'à la pluie puis, pendant celle-ci, jusqu'à sa fin. Sous l'averse le ciel s'assombrit ; quand elle est forte, des éclairs brillent et le tonnerre gronde. Les fourmis marchent 15 % plus lentement et la pluie efface les sentiers. Les fourmis comme toutes les créatures contournent les flaques.</p>
+  <p>Les mares et le ruisseau débordent : la nourriture sur la rive est inondée, et une fourmi qui reste trop longtemps en eau profonde se noie. L'eau déborde inégalement : loin des rives par endroits, à peine ailleurs.</p>
+  <p>Au plus fort de la crue, elle peut emporter un pont (et son jumeau sur l'autre moitié du terrain) ; on ne peut alors plus le traverser et tout le monde passe par les autres ponts (une rive n'est jamais coupée). Le message « Pont emporté » en haut de l'écran vous en avertit. Pour le réparer, sélectionnez des bâtisseuses et faites un clic droit dessus : 20 bois, jusqu'à 3 bâtisseuses ; l'ennemi répare les siens tout seul.</p>
+  <p>Tant que le sol est mouillé, l'herbe et les champignons poussent jusqu'à 40 % plus vite. Les guêpes rentrent dans leurs nids, les coléoptères bombardiers se cachent (au-delà du bord du terrain ou dans le terrier d'un carabe), et les escargots sortent de l'eau trois fois plus souvent.</p>
+  <p>Après la pluie, les flaques sèchent peu à peu et l'eau regagne son lit. Dans les réglages du monde, sous « Éléments » : « Pluie » — environ toutes les 8, 5, 3 ou 2 minutes ; on peut la désactiver.</p>
+  <p>Un pont peut aussi être démonté : sélectionnez des fourmis et faites un clic gauche dessus — jusqu'à 3 fourmis le démontent, une guerrière travaille pour quatre. Le dernier passage sur le ruisseau ne peut pas être démonté. Les bâtisseuses réparent gratuitement un pont à moitié démonté (clic droit). L'ennemi répare ses ponts quand l'eau est calme.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -470,18 +496,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <div class="row">
     <figure><img src="Textures/cave_peat_open.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
     <figure><img src="Textures/cave_peat_closed.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
+    <figure><img src="Textures/cave_magic_help.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
   </div>
-  <p>Le terrain peut avoir des grottes (réglages du monde : <i>Peu / Normal / Beaucoup</i> — 2, 4 ou 6, par paires : une sur chaque moitié). Chacune a son aspect : pierre, terre noire, argile, sous les racines, grès, calcaire, tourbe ; une lumière brille à l'intérieur — différente dans chaque grotte.</p>
+  <p>Le terrain peut avoir des grottes (réglages du monde : <i>Peu / Normal / Beaucoup</i> — 2, 4 ou 6, par paires : une sur chaque moitié). Avec un ruisseau <i>Normal</i>, <i>Beaucoup</i> ou <i>Abondance</i>, les grottes et les nids de fourmis rousses se trouvent de l'autre côté de l'eau par rapport aux deux colonies — sur les oasis entre les ruisseaux, au-delà du terrain des colonies : les endroits les plus dangereux et les plus riches de la carte. Chacune a son aspect : pierre, terre noire, argile, sous les racines, grès, calcaire, tourbe ; une lumière brille à l'intérieur — différente dans chaque grotte.</p>
 <ul>
   <li>Sélectionnez <b>10 ouvrières ou bâtisseuses</b> et cliquez sur la grotte : exactement les 10 plus proches y vont. À moins de 10, l'exploration ne commence pas. Les guerrières n'entrent pas dans les grottes.</li>
   <li>À l'intérieur, les fourmis restent à la colonie (la limite et la victoire les comptent) mais ne récoltent rien. L'exploration dure environ 90 secondes ; un anneau de progression s'affiche au-dessus de la grotte.</li>
   <li>Le résultat : <b>chance</b> — 500 de nourriture, ou 200 de bois, ou 300 de nourriture et 75 de bois ; <b>rien</b> — les fourmis ressortent simplement ; <b>malheur</b> — les fourmis disparaissent. Dans tous les cas l'entrée s'effondre : la grotte est explorée et ne brille plus ; quelques minutes plus tard elle disparaît tout à fait.</li>
   <li>Si une seule des dix meurt en chemin, les autres reviennent et la grotte reste inexplorée.</li>
+  <li><b>Grotte enchantée.</b> Environ la moitié des grottes sont enchantées (les deux grottes d’une paire de même) : des spores lumineuses de la couleur de sa lueur s’élèvent de son entrée. Il faut <b>20 ouvrières ou bâtisseuses</b> au lieu de 10, mais une trouvaille est deux fois plus grande : 1000 de nourriture, ou 400 de bois, ou 600 de nourriture et 150 de bois. Les chances sont les mêmes ; en cas de malheur les 20 disparaissent, et si une seule des vingt meurt en chemin, l’exploration est annulée. Votre première trouvaille heureuse dans une grotte enchantée donne le succès « Grotte enchantée ».</li>
   <li>L'ennemi explore aussi les grottes de sa moitié quand il peut se passer de fourmis : avec beaucoup de nourriture il envoie des ouvrières, sinon des bâtisseuses.</li>
   <li>Tant que l'expédition est à l'intérieur, de la fumée s'élève de la grotte.</li>
   <li><img src="Textures/truffle_1_5.png" alt="" style="height:1.6em;vertical-align:middle"> <b>Truffe.</b> Là où disparaît une grotte qui a donné des ressources ou englouti l'expédition, une truffe pousse (pas pour une grotte vide). Elle pousse environ 2,5 minutes et ne se récolte qu'une fois mûre, avec la technologie « Nouveau type de ressource » I, comme les champignons : automatiquement dans une zone, ou d'un clic avec des ouvrières sélectionnées. Une truffe donne 4 morceaux de 26 nourriture (le double du plus gros champignon) ; plusieurs ouvrières peuvent la ronger à la fois. Mangée entièrement, elle repousse au même endroit après un moment. La culture des champignons ne s'applique pas aux truffes. On peut poser une zone de récolte sur une truffe ; elle reste pendant que la truffe repousse. L'ennemi mange lui aussi les truffes de sa moitié. 10 morceaux rapportés au nid en une partie donnent le succès « Chasse aux truffes ». Les truffes se désactivent dans les réglages du monde (case « Truffes » du groupe « Ressource » ; il faut « Grottes » et « Champignons » activés).</li>
   <li>Toutes les grottes d'une carte sont différentes : leur sorte, leur lumière et sa couleur ne se répètent pas. Autour de chacune, une poussière de la couleur de sa terre.</li>
-  <li>Les résultats figurent à la ligne « Grottes » du bilan de partie et dans menu principal → Statistiques (on y voit aussi lesquelles des 7 sortes vous avez explorées). Les grottes ont trois succès : « Trésor », « Toutes les profondeurs » et « N'en oublier aucune ».</li>
+  <li>Les résultats figurent à la ligne « Grottes » du bilan de partie et dans menu principal → Statistiques (on y voit aussi lesquelles des 7 sortes vous avez explorées). Les grottes ont quatre succès : « Trésor », « Toutes les profondeurs », « N'en oublier aucune » et « Grotte enchantée ».</li>
 </ul>
 </section>
 
@@ -498,7 +526,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <li>Une branche rongée repousse au bout de quelques minutes — petite d'abord.</li>
   <li>De temps en temps l'arbre se balance au vent : des branches que personne ne ronge tombent des <b>glands</b> (chêne, nourriture) ou des <b>pommes de pin</b> (pin, bois). Un architecte porte un gland ou une pomme de pin ; s'il est tué, la charge reste au sol et un autre la ramasse.</li>
   <li>À vous de choisir : marquez un arbre avec l'outil « Forêts » et les architectes cessent de le ronger — il ne donne plus que ses fruits. L'ennemi décide seul : tant qu'il a assez de bois, il épargne ses arbres pour leurs fruits. La sylviculture automatique ne touche pas aux arbres et ne change jamais votre choix.</li>
-  <li><b>Guêpes.</b> Avec le temps, un arbre adulte reçoit un nid de guêpes <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. Les guêpes <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> tournent au-dessus de l'arbre et piquent toute fourmi dessous : un ouvrier ou un architecte meurt aussitôt, un guerrier est blessé. Haut dans les airs, une guêpe est hors d'atteinte — les guerriers ne mordent que celle qui plonge pour piquer. Tant que des guêpes vivent, les architectes évitent l'arbre. Tuez les guêpes avec des guerriers, et les architectes rongeront la branche du nid (même sur un arbre marqué avec « Forêts ») : le nid tombe et éclate, ses larves (5 de nourriture chacune) sont rapportées par les ouvriers et les architectes. Quelques minutes plus tard, un nouveau nid peut apparaître. Les nids abattus et les guêpes tuées figurent dans le bilan de la partie et dans les Statistiques, et votre premier nid abattu débloque le succès « Nid de guêpes ». Les guêpes se désactivent dans les réglages du monde (case « Guêpes » dans le groupe « Faune sauvage » ; sans arbres, pas de guêpes).</li>
+  <li><b>Guêpes.</b> Avec le temps, un arbre adulte reçoit un nid de guêpes <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. Les guêpes <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> tournent au-dessus de l'arbre et piquent toute fourmi dessous : un ouvrier ou un architecte meurt aussitôt, un guerrier est blessé. Haut dans les airs, une guêpe est hors d'atteinte — les guerriers ne mordent que celle qui plonge pour piquer. Tant que des guêpes vivent, les architectes évitent l'arbre. Tuez les guêpes avec des guerriers, et les architectes rongeront la branche du nid (même sur un arbre marqué avec « Forêts ») : le nid tombe et éclate, ses larves (5 de nourriture chacune) sont rapportées par les ouvriers et les architectes. Quelques minutes plus tard, un nouveau nid peut apparaître. Quand des guêpes s'installent dans un arbre de votre moitié, le message « Des guêpes se sont installées dans un arbre » apparaît en haut de l'écran. Sous une averse, aucun nouveau nid n'apparaît — les guêpes s'installent une fois la pluie finie. Les nids abattus et les guêpes tuées figurent dans le bilan de la partie et dans les Statistiques, et votre premier nid abattu débloque le succès « Nid de guêpes ». Les guêpes se désactivent dans les réglages du monde (case « Guêpes » dans le groupe « Faune sauvage » ; sans arbres, pas de guêpes).</li>
   <li>Une guêpe qui survole une toile d'araignée s'y prend et reste suspendue, s'agitant à peine, jusqu'à ce qu'une araignée vienne l'emballer dans un cocon — il compte comme le cocon d'un guerrier. Si la toile se déchire (les araignées sont parties), la guêpe s'envole ; les guerriers peuvent achever une guêpe prise au piège.</li>
   <li>Tant que des fourmis sont sous une couronne, elle devient transparente.</li>
 </ul>
@@ -551,15 +579,19 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
      Dans les réglages du monde : Escargots — Peu / Normal / Beaucoup (seulement avec étangs ou ruisseau).</p>
 
   <h3><img src="Textures/bombardier_icon.png" alt="" style="width:28px;vertical-align:middle"> Coléoptère bombardier</h3>
-  <div class="stats"><span class="hp">Santé 60</span><span>n'attaque pas</span><span class="dmg">nuage : guerrière −6</span><span>récompense 60 nourriture</span></div>
-  <p>Un vagabond paisible, sans abri : il parcourt tout le terrain par petites courses entrecoupées de pauses, se tient à l'écart des fourmilières et ne touche personne. Les guerrières ne l'attaquent pas d'elles-mêmes — seulement sur votre ordre (clic droit sur le coléoptère). Une ou deux guerrières en viennent à bout sans danger : il s'éloigne simplement, lentement. Mais mordu par trois fourmis ou plus à la fois, il tire un nuage brûlant vers l'arrière : les ouvrières et les architectes prises dans le nuage meurent, les guerrières perdent 6 et sont projetées. Il recharge ensuite pendant 5 secondes et s'enfuit — sans défense pendant ce temps. Attaquer en foule est pire qu'à deux. Les coléoptères arrivent du bord du terrain : le premier après environ une minute et demie, le suivant quelques minutes plus tard. L'ennemi ne le chasse pas. Dans les réglages du monde : « Coléoptère bombardier » — Peu / Normal / Beaucoup (1 / 2 / 3 coléoptères à la fois sur le terrain ; avec Beaucoup, les nouveaux arrivent plus vite). Le coléoptère ne voit pas les pièges : en marchant sur un piège armé, il perd 40 points de vie et s'enfuit loin ; un second piège le tue, et le propriétaire du piège reçoit les 60 de nourriture.</p>
+  <div class="stats"><span class="hp">Santé 60</span><span>n'attaque pas</span><span class="dmg">nuage : guerrière −6</span><span>récompense 25 nourriture</span></div>
+  <p>Un vagabond paisible, sans abri : il parcourt tout le terrain par petites courses entrecoupées de pauses, se tient à l'écart des fourmilières et ne touche personne. Les guerrières ne l'attaquent pas d'elles-mêmes — seulement sur votre ordre (sélectionnez des guerrières et cliquez sur le coléoptère). Une ou deux guerrières en viennent à bout sans danger : il s'éloigne simplement, lentement. Mais mordu par trois fourmis ou plus à la fois, il tire un nuage brûlant vers l'arrière : les ouvrières et les architectes prises dans le nuage meurent, les guerrières perdent 6 et sont projetées. Il recharge ensuite pendant 5 secondes et s'enfuit — sans défense pendant ce temps. Attaquer en foule est pire qu'à deux.</p>
+  <p>Les coléoptères arrivent du bord du terrain : le premier après environ une minute et demie, le suivant quelques minutes plus tard. L'ennemi ne le chasse pas. Dans les réglages du monde : « Coléoptère bombardier » — Peu / Normal / Beaucoup (autant de coléoptères à la fois sur le terrain que de carabes avec le même réglage, mais ils ne vivent pas près des souches : ils arrivent du bord du terrain ; plus ils sont nombreux, plus vite les nouveaux arrivent).</p>
+  <p>Le coléoptère ne voit pas les pièges : en marchant sur un piège armé, il perd 40 points de vie et s'enfuit loin ; un second piège le tue, et le propriétaire du piège reçoit les 25 de nourriture.</p>
 
-  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Hérisson — les éléments</h3>
+  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Hérisson</h3>
   <div class="stats"><span class="hp">invulnérable</span><span>mange ouvrières et bâtisseuses</span><span class="dmg">piquants : guerrier −1</span></div>
-  <p>Un visiteur venu du bord du terrain, impossible à tuer. Il trace son chemin à l'avance en contournant les pierres, les collines, les étangs et les nids de fourmis rousses (il ne traverse le ruisseau que par un pont) ; dans les marais il avance plus lentement, sur les toiles et les souches il marche normalement ; de temps en temps il s'arrête pour renifler. Une ouvrière ou une bâtisseuse qu'il remarque tout près est poursuivie et mangée ; après 3 fourmis, il est repu et ne chasse personne pendant environ 50 secondes. Dans leur fourmilière, les fourmis sont à l'abri. Mordu par des guerriers (sur votre ordre), le hérisson se roule en boule épineuse pendant 4 secondes : il ne subit rien, et chaque guerrier près de lui est piqué. Ensuite il s'enfuit et laisse les fourmis tranquilles un moment — ainsi les guerriers peuvent le chasser. L'ennemi envoie quelques guerriers contre lui quand il chasse près de sa colonie. Au bout de 2–3 minutes, il quitte le terrain, et plus tard un autre arrive. Paramètres du monde, section « Éléments » : « Hérisson » — Peu / Normal / Beaucoup (Beaucoup : jusqu'à deux à la fois, et ils viennent plus souvent). Survolez le hérisson : l'infobulle indique s'il a faim et combien de fourmis il mangera encore, ou s'il est repu et dans combien de temps il aura faim (compte à rebours).</p>
+  <p>Un visiteur venu du bord du terrain, impossible à tuer. Il trace son chemin à l'avance en contournant les pierres, les collines, les étangs et les nids de fourmis rousses (il ne traverse le ruisseau que par un pont) ; dans les marais il avance plus lentement, sur les toiles et les souches il marche normalement ; de temps en temps il s'arrête pour renifler. Une ouvrière ou une bâtisseuse qu'il remarque tout près est poursuivie et mangée ; après 3 fourmis, il est repu et ne chasse personne pendant environ 50 secondes. Dans leur fourmilière, les fourmis sont à l'abri.</p>
+  <p>Mordu par des guerriers (sur votre ordre), le hérisson se roule en boule épineuse pendant 4 secondes : il ne subit rien, et chaque guerrier près de lui est piqué. Ensuite il s'enfuit et laisse les fourmis tranquilles un moment — ainsi les guerriers peuvent le chasser. L'ennemi envoie quelques guerriers contre lui quand il chasse près de sa colonie. Au bout de 2–3 minutes, il quitte le terrain, et plus tard un autre arrive. Paramètres du monde, section « Éléments » : « Hérisson » — Peu / Normal / Beaucoup (Beaucoup : jusqu'à deux à la fois, et ils viennent plus souvent).</p>
+  <p>Survolez le hérisson : l'infobulle indique s'il a faim et combien de fourmis il mangera encore, ou s'il est repu et dans combien de temps il aura faim (compte à rebours).</p>
   <p>Le hérisson ne fait attention à personne : tout le monde s'écarte devant lui. Fourmis et animaux le contournent comme une pierre qui se déplace, avec de la marge (seuls les guerriers envoyés contre lui s'en approchent tout près). Qui se trouve sur son chemin s'en va : la mante et le bombardier s'écartent un peu ; le carabe se cache avec ses petits dans son terrier sous la souche et ressort une fois le hérisson parti ; les araignées abandonnent leur toile (elle disparaît bientôt) et courent avec leurs petits vers un nouvel endroit — si la mère meurt en chemin, l'un des petits grandit et tisse la toile lui-même. Roulé en boule, le hérisson tressaille à peine sous les morsures des guerriers.</p>
 
-  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Mante religieuse — le boss</h3>
+  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Mante religieuse</h3>
   <div class="stats"><span class="hp">Santé 150</span><span class="dmg">coup contre guerrière −8</span><span>récompense 60 nourriture</span></div>
   <p>Leur nombre dépend des réglages du monde : <i>Peu</i> — une, <i>Normal</i> — deux (une sur une petite carte), <i>Beaucoup</i> — deux à quatre.
         Elle guette dans la bande neutre, presque invisible dans l'herbe. Elle frappe en un éclair toute fourmi à portée de ses pattes ravisseuses : une ouvrière meurt,
@@ -574,7 +606,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="redants">
-  <h2><img src="Textures/red_ant_1.png" alt="">Fourmis rousses</h2>
+  <h2><img src="Textures/red_walk_0.png" alt="">Fourmis rousses</h2>
   <div class="stats"><span class="hp">fourmi 12</span><span class="hp">nid 250</span><span>neutres</span></div>
   <p>Une colonie neutre : un nid au centre (<i>Peu</i>), deux en miroir (<i>Normal</i>) ou deux sur chaque moitié (<i>Beaucoup</i>).
         Les rousses ramassent des miettes autour de chez elles et <b>ne touchent personne</b> tant qu'on ne les touche pas.</p>
@@ -584,6 +616,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
           et de temps en temps un détachement de rousses part en <b>raid</b> contre ses ouvrières.</li>
         <li>Un nid détruit donne toute sa réserve de nourriture au camp qui a le plus de guerrières à proximité. La réserve figure dans l'infobulle.</li>
         <li>Près des nids de fourmis rousses ne poussent ni nourriture ni champignons ; les patrouilles les contournent.</li>
+        <li><b>Les araignées et les carabes</b> chassent aussi les fourmis rousses — pour eux, c'est une proie comme vos fourmis et celles de l'ennemi. Les rousses se défendent : la fourmi mordue et ses voisines se jettent sur le chasseur, et une araignée ou un carabe gravement blessé part chercher un nouvel endroit.</li>
       </ul>
       <h3>Nouvelles colonies</h3>
       <p>Quand un nid a amassé 200 de nourriture, il en cède 75 et la moitié de ses fourmis à une <b>nouvelle colonie</b> : le détachement part vers un emplacement libre sur la même rive
@@ -595,12 +628,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="enemy">
-  <h2><img src="Textures/sect_warr_a.png" alt="">L'ennemi</h2>
+  <h2><img src="Textures/ant_warr_0.png" alt="">L'ennemi</h2>
   <p>L'adversaire informatique joue selon les mêmes règles : il fait éclore des fourmis, construit un laboratoire et une chaîne d'entrepôts, pose des zones (pointillés rouges), fait de la recherche,
         pose des pièges, attaque et franchit le ruisseau par les passages.</p>
       <ul>
         <li>Chasse les animaux gênants s'il a assez de guerrières.</li>
-        <li>Protège ses ouvrières en mode agressif.</li>
+        <li>Protège ses ouvrières : ses guerrières libres se jettent sur les assaillants.</li>
         <li>Son comportement dépend de la <a href="#start">difficulté</a> choisie.</li>
       </ul>
 </section>
@@ -615,11 +648,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       animaux tués par les colonies.</li>
     <li><b>Graphiques</b> — nombre de fourmis et ressources des deux camps au fil du temps. Des épées marquent les attaques : le chiffre près de l'icône indique combien de fourmis différentes
       y ont pris part (les attaques ordonnées par clic sur un ennemi comptent aussi).</li>
+    <li>Des icônes au-dessus des graphiques marquent le développement — technologies, automatiseurs, entrepôts, laboratoire — et les entrepôts démolis (« Entrepôt détruit ») ; survolez une icône pour voir ce qui s'est passé et quand.</li>
   </ul>
   <h3>Statistiques et classements</h3>
   <ul>
     <li><b>Statistiques</b> (menu principal) — compteurs sur toutes les parties : parties jouées (une partie compte après 2 minutes de jeu ou si elle se termine avant), victoires et défaites
       par difficulté, temps de jeu, ressources récoltées, fourmis détruites et perdues, entrepôts et pièges, animaux vaincus. Les compteurs sont gardés à côté du jeu et dans Steam.</li>
+    <li>Les statistiques comportent aussi le <b>« Bilan de la colonie »</b> : ponts (détruits / réparés), entrepôts perdus et entrepôts ennemis détruits, grottes enchantées fructueuses (le nom du compteur s'affiche au survol).</li>
     <li><b>Classements</b> — la victoire la plus rapide pour chaque difficulté, taille de carte et mode (normal / riche) : le top mondial et vos amis Steam.
       Après une victoire, l'écran des résultats affiche votre rang. Les résultats en mode Explorateur ne sont pas enregistrés.</li>
   </ul>
@@ -654,6 +689,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><span class="k">S</span></td><td>Entrepôt</td><td><span class="k">Home</span></td><td>Vers ma colonie</td></tr>
     <tr><td><span class="k">B</span></td><td>Piège</td><td><span class="k">Échap</span></td><td>Menu principal</td></tr>
     <tr><td><span class="k">Alt</span>+<span class="k">Entrée</span></td><td>Plein écran / fenêtre</td><td><span class="k">R</span></td><td>Nouvelle disposition (premières secondes)</td></tr>
+    <tr><td><span class="k">Espace</span></td><td>Pause</td><td><span class="k">[</span> / <span class="k">]</span></td><td>Plus lent / plus vite</td></tr>
   </table>
   <p>Souris : bouton gauche — sélection, cadre, ordre ; droit — un clic annule la sélection et ferme les panneaux, maintenu il fait glisser le terrain ; molette — zoom ; bouton du milieu — fait aussi glisser le terrain.</p>
 </section>
@@ -664,11 +700,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li>Commencez par quelques ouvrières, puis après 30 secondes quelques bâtisseuses : 35 de bois pour le laboratoire et 25 pour l'entrepôt sont l'étape clé du début.</li>
     <li>Placez des entrepôts sur les endroits riches loin de la fourmilière — la livraison devient courte, et les pistes accélèrent les fourmis.</li>
-    <li>Activez Attaquer tous et gardez quelques guerrières près des zones de récolte — elles protègent les ouvrières des araignées, carabes et gerris.</li>
+    <li>Activez Attaquer tous et mettez quelques guerrières en poste près d'une zone de récolte (second clic sur le même point) — elles ne se dispersent pas et protègent les ouvrières des araignées, carabes et gerris.</li>
     <li>N'envoyez pas les ouvrières à travers les marais : elles y sont lentes et vieillissent vite.</li>
     <li>Ne touchez pas aux rousses sans nécessité — une vendetta entraîne des raids sur vos ouvrières. Mais un nid détruit donne toute sa réserve de nourriture.</li>
     <li>Attaquez la mante avec une grande foule ou attirez-la sur des pièges — 60 de nourriture, ça vaut le coup.</li>
-    <li>Mettez des guerrières en poste près d'une zone de récolte (second clic sur le même point) — elles ne se dispersent pas et protègent les ouvrières.</li>
     <li>Envoyez des ouvrières sur un gros escargot qui rampe sur votre nourriture — il rapporte jusqu'à 70 de nourriture.</li>
     <li>Agrandir entrepôt agit en pourcentage des réserves — c'est plus rentable quand vous avez beaucoup de ressources.</li>
   </ul>

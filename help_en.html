@@ -68,6 +68,7 @@ h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 16px;
   font: 700 28px/1.15 var(--title); letter-spacing: 1px; color: var(--wood-d); }
 h2 img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
 h3 { font: 700 19px var(--title); color: #7a3d10; margin: 22px 0 8px; letter-spacing: .5px; }
+h4 { font: 700 16px var(--title); color: #7a3d10; margin: 14px 0 6px; letter-spacing: .5px; }
 p { margin: 0 0 10px; }
 a { color: #8a3d0c; }
 ul { margin: 6px 0 12px; padding-left: 22px; }
@@ -94,6 +95,7 @@ figure img:hover { transform: scale(1.01); }
 figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; font-style: italic; text-align: center; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: start; }
 .side { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.side > :only-child { grid-column: 1 / -1; }   /* (no picture beside it: the whole width) */
 
 /* ---------- cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 10px 0 6px; }
@@ -154,7 +156,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#start"><img src="Textures/icon_difficulty.png" alt="">Starting a game</a>
   <a href="#ui"><img src="Textures/icon_mode.png" alt="">Interface</a>
   <a href="#res"><img src="Textures/order_gather_food_1.png" alt="">Resources</a>
-  <a href="#units"><img src="Textures/sect_work_a.png" alt="">Units</a>
+  <a href="#units"><img src="Textures/ant_work_0.png" alt="">Units</a>
   <a href="#build"><img src="Textures/sklad.png" alt="">Buildings and traps</a>
   <a href="#tech"><img src="Textures/tech_dna.png" alt="">Technologies</a>
   <a href="#auto"><img src="Textures/auto_zones.png" alt="">Automation</a>
@@ -166,8 +168,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#trees"><img src="Textures/tree_oak_full.png" alt="">Trees</a>
   <a href="#mush"><img src="Textures/mushroom_3.png" alt="">Mushrooms</a>
   <a href="#fauna"><img src="Textures/fauna_spider_1.png" alt="">Wildlife</a>
-  <a href="#redants"><img src="Textures/red_ant_1.png" alt="">Red ants</a>
-  <a href="#enemy"><img src="Textures/sect_warr_a.png" alt="">The enemy</a>
+  <a href="#redants"><img src="Textures/red_walk_0.png" alt="">Red ants</a>
+  <a href="#enemy"><img src="Textures/ant_warr_0.png" alt="">The enemy</a>
   <a href="#result"><img src="Textures/icon_win.png" alt="">Results and charts</a>
   <a href="#settings"><img src="Textures/icon_map.png" alt="">Settings</a>
   <a href="#keys"><img src="Textures/backspace.png" alt="">Hotkeys</a>
@@ -186,7 +188,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li><b>Victory</b> — the enemy has no workers left (eggs in the incubator included) and less than 5 food, so it cannot hatch a new worker.</li>
     <li><b>Defeat</b> — the same has happened to your colony.</li>
-    <li>Buildings cannot be destroyed: the colonies only kill each other's ants.</li>
+    <li>Buildings are not forever: warehouses and bridges can be torn down (see <a href="#build">Buildings and traps</a>), but only the ants decide the game.</li>
   </ul>
 </section>
 
@@ -204,8 +206,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         on upgrades and warehouses only what it has above your stores. So the fastest victory cannot be won by one early rush.</p>
       <p>While a game is on, the menu also shows <b>Continue</b> and <b>Restart</b> (the same map from the beginning). There are also <b>Statistics</b> — your counters
         over all games — and the Steam <b>Leaderboards</b> of the fastest victories.</p>
+      <p>After you pick a mode, the game setup screen opens; the game begins with the <b>Start</b> button. Your choices are remembered.</p>
       <p>Don't like how the objects are laid out? Right after the match starts, while the hint is shown at the bottom (about 10 seconds after the field appears), press <span class="k">R</span>: stones, swamps, ponds, trees, caves and creatures vanish in reverse and are laid out anew, the colonies stay where they are. This differs from Restart, which repeats the same field.</p>
-      <p>Then the game setup screen opens; the game begins with the <b>Start</b> button. Your choices are remembered.</p>
   <h3>Difficulty</h3>
   <p>Difficulty changes only the computer opponent:</p>
   <p>On every level it defends first: some warriors always stay at home, guard its zones and protect its ants from predators; only the spare warriors attack, once there are enough of them.</p>
@@ -218,7 +220,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   </table>
   <h3>Map and view</h3>
   <ul>
-    <li><b>Map</b>: Small (800×600), Medium (1152×864), Large (1440×1080), Huge (1728×1296). A larger map has proportionally more stones, swamps and grass.</li>
+    <li><b>Map</b>: Small (800×600), Medium (1152×864), Large (1440×1080), Huge (1728×1296), Giant (3840×2880). A larger map has proportionally more stones, swamps and grass.</li>
+    <li><b>Giant map</b> — almost 5 times larger than Huge and made for long exploration: it has three times as many caves, trees, snails, hedgehogs, ponds, swamps, mantises and other creatures. It is played zoomed in only — “Whole map visible” is not available on it. A minimap appears in the bottom right: green — your ants (warriors bigger), warehouses (squares) and anthill (ring); red — the enemies you can see now; the light frame is what is on screen. A click or a drag on the minimap moves the camera there. When the text panel appears at the bottom, the minimap rises above it. The minimap also shows ponds, the stream with its channels and, in rain, puddles; the orange arrow is where the maneuver will come from. The minimap is always above hints (below the pause menu), and while the cursor is over it, no hints or placement ghosts from the field are shown.</li>
     <li><b>Fog of war</b> — you see only what is near your anthill, warehouses and ants. Explored ground stays half-visible; a found enemy anthill and warehouses stay on the map. Explosions and effects in the fog are hidden. Every level of Genetic boost increases the sight range.</li>
     <li><b>Whole map visible</b> — the mouse wheel can zoom out to the whole field. Without it you cannot zoom out beyond 800×600 — the field scrolls.</li>
   </ul>
@@ -241,20 +244,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li><b>Build</b> — hatching ants and buildings.</li>
     <li><b>Technology</b> — upgrades, automation and traps (after the laboratory is built).</li>
     <li><span class="res"><img src="Textures/eda_1.png" alt=""></span> <b>food</b> and <span class="res"><img src="Textures/der_1.png" alt=""></span> <b>wood</b> — your stores.</li>
-    <li><b>Area</b> — drawing gathering areas: <b>On</b> — add, <b>Off</b>; keys <span class="k">=</span> / <span class="k">-</span>.</li>
+    <li><b>Area</b> — drawing gathering areas: the switch next to the button chooses whether to add areas or erase them; keys <span class="k">=</span> / <span class="k">-</span>.</li>
     <li><b>Attack</b> — the orders and attack panel. <b>Mode</b> — forestry, mushroom farming and unit behavior.</li>
-    <li>On the right — the game time. At the bottom — the hint line and the panel of selected ants.</li>
+    <li>On the right — the game time; a click on it pauses the game (or <span class="k">Space</span>). The ‹ › buttons by the clock or the <span class="k">[</span> and <span class="k">]</span> keys switch the speed: ×1, ×2, ×3, ×4. The clock goes by the game's time: it stands on pause and runs faster sped up. Speeding up and pausing do not affect the leaderboards — they count the game time. The plate between the buttons shows the speed (›, ››, ›››, ››››) or the pause ‖. While paused the field is dimmed and takes no orders; to get back to the game press <span class="k">Space</span>, click the clock or the ▶ button at the bottom of the screen. At the bottom — the hint line and the panel of selected ants.</li>
   </ul>
   <h3>Camera</h3>
   <ul>
-    <li>Mouse wheel — zoom in/out towards the cursor (up to 2.5×).</li>
-    <li>Right button held — drag the field ("grab and pull"); a short right click still clears the selection.</li>
-    <li>Arrow keys — scroll the field; the right (or middle) mouse button held — drag the field.</li>
+    <li>Mouse wheel — zoom towards the point under the cursor (up to 2.5×).</li>
+    <li>Right button held — drag the field; a short right click clears the selection.</li>
+    <li>Arrow keys — scroll the field; the middle mouse button also drags the field.</li>
     <li><span class="k">Home</span> — to your anthill.</li>
   </ul>
   <h3>Hover hints</h3>
   <p>Point at an ant, a plant, a mushroom, a trap, a creature or an anthill — a card shows up: health, age,
-    growth, ripening, rotting, the trap's charging, a red ants' nest's stores and so on.</p>
+    growth, ripening, rotting, the trap's charging, a red ants' nest's stores and so on. Over the minimap (Giant map) no hints appear.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -282,16 +285,17 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="units">
-  <h2><img src="Textures/sect_work_a.png" alt="">Units</h2>
+  <h2><img src="Textures/ant_work_0.png" alt="">Units</h2>
   <p>Ants are hatched on the <b>Build</b> panel: first an egg appears in the incubator around the anthill (up to 16 at once), then an ant hatches from it.
      <b>Shift + key</b> orders 16 ants at once.</p>
   <table>
         <tr><th>Unit</th><th>Cost</th><th>Role</th></tr>
-        <tr><td><img src="Textures/sect_work_a.png" alt=""><b>Worker</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Gathers food and mushrooms. 1 health point.</td></tr>
-        <tr><td><img src="Textures/sect_arch_a.png" alt=""><b>Architect</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Gathers wood and reeds. 1 health point. In a New Game neither you nor the enemy can hatch architects during the first 30 seconds after the game starts (the first worker), so that the match begins fairly; in A Lot Of Resources Mode — right away.</td></tr>
-        <tr><td><img src="Textures/sect_warr_a.png" alt=""><b>Warrior</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Attack and defence. Health 10 (15/20/25 with Mighty Warriors). Needs the laboratory.</td></tr>
+        <tr><td><img src="Textures/ant_work_0.png" alt=""><b>Worker</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Gathers food and mushrooms. 1 health point.</td></tr>
+        <tr><td><img src="Textures/ant_arch_0.png" alt=""><b>Architect</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Gathers wood and reeds. 1 health point.**</td></tr>
+        <tr><td><img src="Textures/ant_warr_0.png" alt=""><b>Warrior</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Attack and defence. Health 10 (15/20/25 with Mighty Warriors). Needs the laboratory.</td></tr>
       </table>
       <p style="font-size:13px">* With every level of Mighty Warriors a warrior costs more: 35/15, 45/25, 50/30. The upgrade affects only new warriors.</p>
+      <p style="font-size:13px">** In a New Game neither side can hatch architects during the first 30 seconds after the first worker is born — so the start is fair; in A Lot Of Resources Mode they can be hatched right away.</p>
   <h3>Limit and age</h3>
   <ul>
     <li>No more than 40 workers and no more than 40 architects; every warehouse adds +10 to each limit. Warriors are not limited.</li>
@@ -337,6 +341,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Enemy traps are dangerous too. The enemy sets traps from Normal difficulty up.</li>
     <li>The Traps automation places them by itself.</li>
   </ul>
+  <h3>Building, tearing down and mending</h3>
+  <ul>
+    <li>A bought laboratory or warehouse is put up by <b>architects</b>: up to 10 at once, the more the faster (one architect builds a warehouse in about 100 seconds). While it is being built, the building shows through in stages. A trap is set by one architect.</li>
+    <li><b>Tearing down a warehouse</b>: select any ants and left-click your own warehouse or an enemy warehouse you have found. Up to 10 ants pull it down, a warrior works for four. The order is marked by a red dashed line and a red ring with a flag. A torn-down warehouse no longer gives +10 to the limit, and its ruins slowly fade.</li>
+    <li><b>Mending</b>: architects mend your half-torn-down warehouse for free — select them and right-click the warehouse (a yellow mark); it is as fast as building. The enemy mends its own warehouses by itself.</li>
+    <li>The enemy raids too: when it has enough free warriors (not in the first minute), it sends four to tear down your warehouse nearest to it, and after a raid it waits at least a minute and a half.</li>
+  </ul>
 </section>
 
 <!-- ===================================================================== -->
@@ -350,7 +361,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><img src="Textures/tech_maneuver.png" alt=""><b>Maneuver</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">70</span></td><td>Unlocks the Maneuver attack — warriors go round the enemy in an arc and strike from the side; with each level the maneuver is faster.</td></tr>
     <tr><td><img src="Textures/tech_dna.png" alt=""><b>Genetic boost</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">85</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">95</span></td><td>Ant speed ×1.2 / ×1.4 / ×1.6 and the sight range in the fog.</td></tr>
     <tr><td><img src="Textures/tech_swords.png" alt=""><b>Mighty Warriors</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">30</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">7</span></td><td>New warriors have 15 / 20 / 25 health instead of 10.</td></tr>
-    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Inventory increase</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Breeding food and wood: +5% / +10% / +18% income from warehouses.</td></tr>
+    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Inventory increase</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Your food and wood stores grow by themselves: +5% / +10% / +18% every so often.</td></tr>
     <tr><td><img src="Textures/tech_depots.png" alt=""><b>More warehouses</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">30</span> <span class="res"><img src="Textures/der_1.png" alt="">15</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">25</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span> <span class="res"><img src="Textures/der_1.png" alt="">40</span></td><td>+1 warehouse over five for every level.</td></tr>
     <tr><td><img src="Textures/tech_mushroom.png" alt=""><b>New resource type</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">125</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">180</span></td><td>I — workers gather mushrooms, areas can be put on mushrooms; II — mushrooms on our half grow 20% faster; III — 20% more of them grow.</td></tr>
   </table>
@@ -361,12 +372,14 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="auto">
   <h2><img src="Textures/auto_zones.png" alt="">Automation</h2>
   <p>Bought once in the right column of the Technology panel. Most can then be switched with the <i>Auto / Manual</i> button.</p>
+  <p>An automator switch: <b>“Manual”</b> — dark track, knob on the left; <b>“Auto”</b> — golden track, knob on the right. A click toggles it.</p>
+  <figure style="max-width:452px"><img src="help/auto_switch.png" alt=""><figcaption>Left — “Manual”, right — “Auto”</figcaption></figure>
   <div class="cards">
     <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Area</h4><p>Gathering areas are placed automatically around resources.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Forestry</h4><p>Part of the thickets is automatically left ungathered — it turns into wood.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
     <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Mushroom farming</h4><p>In the mycelia on your half ~40% of mushrooms are left to grow — the mycelia grow faster. Needs New resource type I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
     <div class="card"><h4><img src="Textures/auto_build.png" alt="">Build</h4><p>Automatic birth: the colony hatches the ants it needs by itself.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Attack</h4><p>Auto-attack. Unlocks the <b>“Auto”</b> switch on the Attack tab. When it is on, your ants that are about to die of old age — workers, builders and warriors — do not just die: they drop what they are doing (and carrying) and charge the enemy's ants. The enemy always does this.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Attack</h4><p>Auto-attack: old ants charge the enemy before they die. Turned on with the <b>“Auto”</b> switch on the Attack tab; more in <a href="#attack">Attack</a>.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Traps</h4><p>Auto traps: traps are placed by themselves while there are resources. When it is on <i>Auto</i>, a slider <b>How often traps are set</b> appears next to it: the further left, the rarer (at the far left no traps are set); the further right, the more often — from 1 trap every 7.5 s to 1 trap every 0.8 s.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
@@ -383,9 +396,11 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       <ul>
         <li><b>Forestry</b> <span class="k">F</span> — mark the plants the workers leave alone: they will grow into wood. "+" by the cursor — mark, "−" — unmark.</li>
         <li><b>Mushroom farming</b> <span class="k">G</span> — the same for mushrooms the workers do not gather.</li>
-        <li><b>Unit behavior</b>:
-          <ul><li><b>Attack everyone</b> — idle warriors protect the workers: they rush at any creature or enemy that attacked them.</li>
-              <li><b>Harvesting</b> — all efforts go to gathering resources.</li></ul></li>
+      </ul>
+      <h4>Unit behavior</h4>
+      <ul>
+        <li><b>Attack everyone</b> — idle warriors protect the workers: they rush at any creature or enemy that attacked them.</li>
+        <li><b>Harvesting</b> — all efforts go to gathering resources.</li>
       </ul>
     </div>
     <figure><img src="help/panel_mode.jpg" alt="The Mode panel"><figcaption>The Mode panel</figcaption></figure>
@@ -412,6 +427,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <div class="card"><h4><img src="Textures/order_gather_food_1.png" alt="">Food / a mushroom</h4><p>Workers gather food near that place, even outside the areas, and carry it home. A mushroom — they gnaw it (if mushrooms are researched).</p></div>
     <div class="card"><h4><img src="Textures/order_gather_wood_1.png" alt="">Wood</h4><p>Architects gather wood near that place.</p></div>
     <div class="card"><h4><img src="Textures/order_flag_red_1.png" alt="">An enemy / a creature</h4><p>The selected ants attack the target (a red dashed circle). When it is killed they switch to the young by the nest, otherwise they wait.</p></div>
+    <div class="card"><h4><img src="Textures/sklad.png" alt="">A warehouse / a bridge</h4><p>Left click — the selected ants tear down the warehouse or the bridge (a red dashed line). The last bridge over the stream cannot be torn down.</p></div>
+    <div class="card"><h4><img src="Textures/bridge_fixed.png" alt="">Mending</h4><p>Right click with architects selected — mend a broken bridge or a half-torn-down warehouse (a yellow dashed line).</p></div>
   </div>
   <p>The green sight by the cursor shows where ants can be sent. Once given an order, the ants carry it out even after the selection is cleared,
      and then go back to their usual work. Attacks ordered by clicking an enemy are shown on the result charts too.</p>
@@ -428,7 +445,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         <li><b>"‹ 1 ›"</b> — how many ants to send (hold — fast). The chosen ones are marked with a ring.</li>
         <li><b>Attack</b> — send the squad.</li>
         <li><b>Type attack</b>: <i>Direct</i> — head on; <i>Maneuver</i> — round in an arc (needs the Maneuver technology).</li>
-        <li><b>Constant attack</b> — warriors are sent at the enemy all the time; the panel stays open and shows how many are "in attack".</li>
+        <li><b>Maneuver arrow.</b> With the Attack panel open and “Maneuver” chosen, a click anywhere on the field sets where to attack from: on the enemy half the arrow goes to the click, on your half — onto the line from the enemy anthill. The enemy anthill does not have to be visible. After the click a fading trace arrow stays for 2 seconds, and an orange mark shows the arrow on the minimap.</li>
+        <li><b>Constant attack</b> — warriors are sent at the enemy all the time. While it is on, a row is shown under the Attack tab: a sword, the ∞ sign (hover it to see who attacks whom) and a cross that turns it off.</li>
       </ul>
     </div>
     <figure><img src="help/panel_attack.jpg" alt="The Attack panel"><figcaption>The Attack panel</figcaption></figure>
@@ -441,6 +459,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>If the colony is attacked, an alarm sounds and the music changes to battle music.</li>
     <li><b>Auto-attack</b> (the Attack technology, switched on with “Auto” on the Attack tab): shortly before dying of old age, any of your ants — worker, builder or warrior — drops its work and runs to attack the enemy's ants, a little faster than usual. Without the technology old ants simply die. The enemy always uses its auto-attack.</li>
     <li>Warriors defend without this technology too: in the <b>“Attack everyone”</b> mode (Mode tab, Unit behavior) a warrior attacks any enemy close by on its own — in a zone, at the colony, on the way. In the <b>“Harvesting”</b> mode warriors do not attack by themselves. To send warriors to a far target or at the enemy colony, use the Attack panel or select them and point at the target.</li>
+    <li><b>Warriors without orders</b> (in any mode — both “Harvesting” and “Attack everyone”) attack wasps that fly over your gathering zones and enemy ants pulling down your warehouse. The enemy defends its zones and warehouses the same way. On the Giant map warriors notice an attack on a warehouse from farther away.</li>
   </ul>
 </section>
 
@@ -462,6 +481,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <figure><img src="help/spider.jpg" alt="A web by the stones"><figcaption>A web by the stones and a pond on the enemy's side</figcaption></figure>
   </div>
   <p>There are one to four ponds, and both sides get them equally: one in the middle, pairs mirrored. If the map has a stream, offshoots run from it to the ponds near it — narrow channels flowing into the pond (mirrored on both halves). A channel, like the stream, cannot be crossed: it is walked round the pond.</p>
+  <h3>Rain</h3>
+  <p>Now and then a shower comes. Before it the shadow of a cloud moves over the field from the west; under the clock in the top right corner a countdown shows the time till the rain and, during it, till its end. In a shower it gets darker; in a heavy one lightning flashes and thunder rolls. Ants walk 15% slower, and the rain washes the trails away. Ants and all the creatures go round the puddles.</p>
+  <p>The ponds and the stream rise over their banks: the food on the shore is flooded, and an ant standing in deep water too long drowns. The water comes out unevenly: far over the banks in some places, hardly at all in others.</p>
+  <p>At the height of the flood the water can wash a bridge away (and its twin on the other half of the field); there is no way over it then, and everyone goes round by the other bridges (a bank is never cut off). The message “Washed-away bridge” at the top of the screen tells you about it. To mend it, select architects and right-click it: 20 wood, up to 3 architects; the enemy mends its own by itself.</p>
+  <p>While the ground is wet, the grass and the mushrooms grow up to 40% faster. The wasps fly home to their nests, the bombardier beetles hide (off the edge of the field or in a ground beetle's hole), and the snails come out of the water three times as often.</p>
+  <p>After the rain the puddles slowly dry up and the water goes back. In the world settings, under "The elements": "Rain" — about once every 8, 5, 3 or 2 minutes; it can be switched off.</p>
+  <p>A bridge can also be pulled down: select ants and left-click it — up to 3 ants do it, a warrior works for four. The last way over the stream cannot be pulled down. Architects mend a half-pulled-down bridge for free (right click). The enemy mends its own bridges when the water is calm.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -470,18 +496,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <div class="row">
     <figure><img src="Textures/cave_peat_open.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
     <figure><img src="Textures/cave_peat_closed.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
+    <figure><img src="Textures/cave_magic_help.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
   </div>
-  <p>The field may have caves (world settings: <i>Few / Normal / Many</i> — 2, 4 or 6, in pairs: one on each half). Each looks different: stone, black earth, clay, under the roots, sandstone, limestone, peat; a light glows inside — each cave its own.</p>
+  <p>The field may have caves (world settings: <i>Few / Normal / Many</i> — 2, 4 or 6, in pairs: one on each half). With a stream of <i>Normal</i>, <i>Many</i> or <i>Plenty</i> the caves and the red ants' nests lie across the water from both colonies — on the oases between the streams, beyond the colonies' own ground: the most dangerous and the richest places of the map. Each looks different: stone, black earth, clay, under the roots, sandstone, limestone, peat; a light glows inside — each cave its own.</p>
 <ul>
   <li>Select <b>10 workers or architects</b> and click the cave: exactly the 10 nearest go. With fewer than 10 the exploring does not start. Warriors do not go into caves.</li>
   <li>Inside, the ants still belong to the colony (the limit and the victory count them) but gather nothing. Exploring takes about 90 seconds; a progress ring shows over the cave.</li>
   <li>The outcome: <b>luck</b> — 500 food, or 200 wood, or 300 food and 75 wood; <b>nothing</b> — the ants simply come out; <b>misfortune</b> — the ants vanish. Either way the mouth caves in: the cave is explored and glows no more; a couple of minutes later it is gone altogether.</li>
   <li>If even one of the ten dies on the way, the others come back and the cave stays unexplored.</li>
+  <li><b>Enchanted cave.</b> About half of the caves are enchanted (both caves of a pair alike): glowing spores the colour of its light rise from its mouth. It takes <b>20 workers or architects</b> instead of 10, but a lucky find is twice as big: 1000 food, or 400 wood, or 600 food and 150 wood. The odds are the same; bad luck takes all 20, and if even one of the twenty dies on the way, the exploration is called off. Your first lucky find in an enchanted cave earns the Enchanted Cave achievement.</li>
   <li>The enemy explores the caves on its half too, when it can spare the ants: with plenty of food it sends workers, otherwise architects.</li>
   <li>While the party is inside, smoke rises from the cave.</li>
   <li><img src="Textures/truffle_1_5.png" alt="" style="height:1.6em;vertical-align:middle"> <b>Truffle.</b> Where a cave that gave resources or took the party has faded away, a truffle grows (not where a cave was empty). It grows for about 2.5 minutes and can only be gathered once grown up, with the New resource type technology I, like mushrooms: automatically in a zone, or by clicking it with selected workers. A truffle has 4 pieces of 26 food each (twice the biggest mushroom); several workers can gnaw it at once. Once eaten up it grows again on the same spot after a while. Mushroom farming does not apply to truffles. A collection zone can be set on a truffle, and it stays while the truffle grows back. The enemy eats the truffles on its half too. 10 pieces carried home in one match give the achievement Truffle Hunt. Truffles can be turned off in the World settings (the Truffles box in the Resource group; truffles need both Caves and Mushrooms on).</li>
   <li>All the caves of one map differ: their kind, their light and its colour never repeat. Round each lies dust the colour of its earth.</li>
-  <li>The results are in the «Caves» row of the end-of-match summary and in main menu → Statistics (which also shows which of the 7 kinds you have explored). Caves have three achievements: Treasure, All the Depths and Leave None Behind.</li>
+  <li>The results are in the «Caves» row of the end-of-match summary and in main menu → Statistics (which also shows which of the 7 kinds you have explored). Caves have four achievements: Treasure, All the Depths, Leave None Behind and Enchanted Cave.</li>
 </ul>
 </section>
 
@@ -498,7 +526,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <li>A gnawed limb grows back after a couple of minutes — small at first.</li>
   <li>Now and then the tree sways in the wind: <b>acorns</b> (oak, food) or <b>cones</b> (pine, wood) fall from the limbs nobody gnaws. One architect carries an acorn or a cone; if it is killed, the load stays on the ground for another to pick up.</li>
   <li>The choice is yours: mark a tree with the Forestry tool and the architects stop gnawing it — it only gives its fruit then. The enemy decides for itself: while it has wood enough it spares its trees for their fruit. Auto forestry leaves the trees alone and never changes your choice.</li>
-  <li><b>Wasps.</b> In time a grown tree gets a wasps' nest <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. The wasps <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> circle over the tree and sting every ant under it: a worker or an architect dies at once, a warrior is wounded. High up a wasp is out of reach — warriors can bite only one that dives to sting. While wasps are alive the architects keep away from the tree. Kill the wasps with warriors, and the architects gnaw off the limb with the nest (even on a tree marked with Forestry): the nest falls and breaks, and its larvae (5 food each) are carried home by workers and architects. A few minutes later a new nest may appear. Nests brought down and wasps killed are counted in the match results and in Statistics, and your first nest brought down earns the “Hornets' Nest” achievement. Wasps can be turned off in the world settings (the “Wasps” box in the “Wildlife” group; no trees, no wasps).</li>
+  <li><b>Wasps.</b> In time a grown tree gets a wasps' nest <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. The wasps <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> circle over the tree and sting every ant under it: a worker or an architect dies at once, a warrior is wounded. High up a wasp is out of reach — warriors can bite only one that dives to sting. While wasps are alive the architects keep away from the tree. Kill the wasps with warriors, and the architects gnaw off the limb with the nest (even on a tree marked with Forestry): the nest falls and breaks, and its larvae (5 food each) are carried home by workers and architects. A few minutes later a new nest may appear. When wasps settle on a tree on your half, the message “Wasps have settled on a tree” appears at the top of the screen. No new nests appear in a downpour — the wasps move in once the rain is over. Nests brought down and wasps killed are counted in the match results and in Statistics, and your first nest brought down earns the “Hornets' Nest” achievement. Wasps can be turned off in the world settings (the “Wasps” box in the “Wildlife” group; no trees, no wasps).</li>
   <li>A wasp flying over a spider's web gets stuck in it and hangs there, barely twitching, until a spider comes and wraps it into a cocoon — it counts just like a warrior's cocoon. If the web is torn (the spiders have left), the wasp flies free; warriors can finish off a stuck wasp.</li>
   <li>While ants are under a crown, it turns see-through.</li>
 </ul>
@@ -551,15 +579,19 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
      In the World settings: Snails — Few / Normal / Many (only with ponds or the stream).</p>
 
   <h3><img src="Textures/bombardier_icon.png" alt="" style="width:28px;vertical-align:middle"> Bombardier beetle</h3>
-  <div class="stats"><span class="hp">health 60</span><span>does not attack</span><span class="dmg">cloud: warrior −6</span><span>reward 60 food</span></div>
-  <p>A peaceful wanderer with no home: it walks all over the field in short runs with rests, keeps away from the anthills and never touches anyone. Warriors do not go for it on their own — only on your order (right-click the beetle). One or two warriors gnaw it down safely: it just slowly walks off. But bitten by three or more at once, the beetle fires a hot cloud backwards: workers and architects in the cloud die, warriors take −6 and are thrown aside. Then it reloads for 5 seconds and runs away — defenceless meanwhile. A crowd is worse than a pair. The beetles come from the edge of the field: the first after about a minute and a half, the next a few minutes later. The enemy does not hunt it. In the world settings: "Bombardier beetle" — Few / Normal / Many (1 / 2 / 3 beetles on the field at a time; with Many, new ones come sooner). The beetle does not notice traps: stepping on an armed one, it loses 40 health and runs far away; a second trap kills it, and the trap's owner gets the 60 food.</p>
+  <div class="stats"><span class="hp">health 60</span><span>does not attack</span><span class="dmg">cloud: warrior −6</span><span>reward 25 food</span></div>
+  <p>A peaceful wanderer with no home: it walks all over the field in short runs with rests, keeps away from the anthills and never touches anyone. Warriors do not go for it on their own — only on your order (select warriors and click the beetle). One or two warriors gnaw it down safely: it just slowly walks off. But bitten by three or more at once, the beetle fires a hot cloud backwards: workers and architects in the cloud die, warriors take −6 and are thrown aside. Then it reloads for 5 seconds and runs away — defenceless meanwhile. A crowd is worse than a pair.</p>
+  <p>The beetles come from the edge of the field: the first after about a minute and a half, the next a few minutes later. The enemy does not hunt it. In the world settings: "Bombardier beetle" — Few / Normal / Many (as many beetles on the field at a time as ground beetles at the same setting, but they do not live at the snags: they come from the edge of the field; the more of them, the sooner new ones come).</p>
+  <p>The beetle does not notice traps: stepping on an armed one, it loses 40 health and runs far away; a second trap kills it, and the trap's owner gets the 25 food.</p>
 
-  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Hedgehog — the elements</h3>
+  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Hedgehog</h3>
   <div class="stats"><span class="hp">can't be killed</span><span>eats workers and architects</span><span class="dmg">spikes: warrior −1</span></div>
-  <p>A visitor from the edge of the field that cannot be killed. It plans its way ahead round the stones, hills, ponds and red ants' nests (it crosses the stream only by a bridge); through swamps it crawls slower, over webs and snags it walks as usual; now and then it stops to sniff about. A worker or an architect it notices close by is chased and eaten; after 3 ants it is full and hunts nobody for about 50 seconds. Ants in their own anthill are safe from it. Bitten by warriors (on your order), the hedgehog rolls into a spiky ball for 4 seconds: it takes no harm, while every warrior at it gets pricked. Unrolled, it runs off and leaves the ants alone for a while — so warriors can drive it away. The enemy sends a few warriors at it when it hunts at the enemy's colony. After 2–3 minutes it leaves over the edge, and later a new one comes. World settings, "The elements" section: "Hedgehog" — Few / Normal / Many (Many: up to two at once, and they come more often). Hover over the hedgehog: the hint shows whether it is hungry and how many more ants it will eat, or full and how long until it is hungry again (a countdown).</p>
+  <p>A visitor from the edge of the field that cannot be killed. It plans its way ahead round the stones, hills, ponds and red ants' nests (it crosses the stream only by a bridge); through swamps it crawls slower, over webs and snags it walks as usual; now and then it stops to sniff about. A worker or an architect it notices close by is chased and eaten; after 3 ants it is full and hunts nobody for about 50 seconds. Ants in their own anthill are safe from it.</p>
+  <p>Bitten by warriors (on your order), the hedgehog rolls into a spiky ball for 4 seconds: it takes no harm, while every warrior at it gets pricked. Unrolled, it runs off and leaves the ants alone for a while — so warriors can drive it away. The enemy sends a few warriors at it when it hunts at the enemy's colony. After 2–3 minutes it leaves over the edge, and later a new one comes. World settings, "The elements" section: "Hedgehog" — Few / Normal / Many (Many: up to two at once, and they come more often).</p>
+  <p>Hover over the hedgehog: the hint shows whether it is hungry and how many more ants it will eat, or full and how long until it is hungry again (a countdown).</p>
   <p>The hedgehog minds nobody — everyone makes way for it. Ants and creatures walk round it like a moving stone, with room to spare (only warriors sent at it come close). Whoever stands in its way moves off: the mantis and the bombardier beetle step a little aside; the ground beetle and its young hide in their hole under the snag and come out once it has gone; spiders abandon their web (it soon disappears) and run with their spiderlings to a new place — if the mother dies on the way, one of the young grows up and spins the web itself. A rolled-up hedgehog flinches faintly at the warriors' bites.</p>
 
-  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Praying mantis — the boss</h3>
+  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Praying mantis</h3>
   <div class="stats"><span class="hp">health 150</span><span class="dmg">strike to a warrior −8</span><span>reward 60 food</span></div>
   <p>How many there are is set in the World settings: <i>Few</i> — one, <i>Normal</i> — two (one on a small map), <i>Many</i> — two to four.
         It lies in ambush in the neutral strip, almost blending with the grass. It strikes any ant within reach of its forelegs like lightning: a worker dies,
@@ -574,7 +606,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="redants">
-  <h2><img src="Textures/red_ant_1.png" alt="">Red ants</h2>
+  <h2><img src="Textures/red_walk_0.png" alt="">Red ants</h2>
   <div class="stats"><span class="hp">ant 12</span><span class="hp">nest 250</span><span>neutral</span></div>
   <p>A neutral colony: one nest in the centre (<i>Few</i>), two mirrored (<i>Normal</i>) or two on each half (<i>Many</i>).
         The red ants gather crumbs around their home and <b>touch no one</b> until they are touched.</p>
@@ -584,6 +616,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
           and from time to time a red squad goes on a <b>raid</b> on its workers.</li>
         <li>A destroyed nest gives all its food stores to the side with more warriors nearby. The stores are shown in the hint.</li>
         <li>No food or mushrooms grow by red ants' nests; patrols go round them.</li>
+        <li><b>Spiders and ground beetles</b> hunt the red ants too — to them it is the same prey as your ants and the enemy's. The red ants fight back: the bitten one and those near it set on the hunter, and a badly wounded spider or beetle leaves to look for a new home.</li>
       </ul>
       <h3>New colonies</h3>
       <p>Having stored 200 food, a nest gives 75 of it and half of its ants to a <b>new colony</b>: the squad goes to a free place on the same bank
@@ -595,12 +628,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="enemy">
-  <h2><img src="Textures/sect_warr_a.png" alt="">The enemy</h2>
+  <h2><img src="Textures/ant_warr_0.png" alt="">The enemy</h2>
   <p>The computer opponent plays by the same rules: hatches ants, builds a laboratory and a chain of warehouses, sets areas (red dashes), researches technologies,
         sets traps, attacks and crosses the stream by the crossings.</p>
       <ul>
         <li>Hunts creatures in its way when it has enough warriors.</li>
-        <li>Protects its workers in the aggressive mode.</li>
+        <li>Protects its workers: its free warriors go for the attackers.</li>
         <li>Its behaviour depends on the chosen <a href="#start">difficulty</a>.</li>
       </ul>
 </section>
@@ -615,11 +648,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       wildlife slain by the colonies.</li>
     <li><b>Charts</b> — the number of ants and the resources of both sides over time. Swords mark attacks: the number on the icon is how many different ants
       took part (attacks ordered by clicking an enemy are counted too).</li>
+    <li>Icons above the charts mark development — technologies, automators, warehouses, the laboratory — and warehouses torn down ("Warehouse destroyed"); hover an icon to see what happened and when.</li>
   </ul>
   <h3>Statistics and leaderboards</h3>
   <ul>
     <li><b>Statistics</b> (main menu) — counters over all games: games played (a game counts after 2 minutes of play or if it ends sooner), victories and defeats
       by difficulty, time played, resources gathered, ants destroyed and lost, warehouses and traps, creatures defeated. The counters are kept next to the game and in Steam.</li>
+    <li>The statistics also have <b>Colony totals</b>: bridges (destroyed / repaired), your own warehouses lost and enemy warehouses destroyed, lucky enchanted caves (the counter's name shows on hover).</li>
     <li><b>Leaderboards</b> — the fastest victory for every difficulty, map size and mode (normal / rich): the world top and your Steam friends.
       After a victory the results screen shows your place. Explorer results are not recorded.</li>
   </ul>
@@ -654,6 +689,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><span class="k">S</span></td><td>Warehouse</td><td><span class="k">Home</span></td><td>To my colony</td></tr>
     <tr><td><span class="k">B</span></td><td>Trap</td><td><span class="k">Esc</span></td><td>Main menu</td></tr>
     <tr><td><span class="k">Alt</span>+<span class="k">Enter</span></td><td>Fullscreen / window</td><td><span class="k">R</span></td><td>New layout (first seconds)</td></tr>
+    <tr><td><span class="k">Space</span></td><td>Pause</td><td><span class="k">[</span> / <span class="k">]</span></td><td>Slower / faster</td></tr>
   </table>
   <p>Mouse: left button — select, box, order; right — a click clears the selection and closes panels, held — drags the field; wheel — zoom; middle button — also drags the field.</p>
 </section>
@@ -664,11 +700,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li>Start with a few workers and, after 30 seconds, a couple of architects: 35 wood for the laboratory and 25 for a warehouse are the main early milestone.</li>
     <li>Place warehouses by resource-rich spots far from the anthill — the delivery gets short and the trails speed the ants up.</li>
-    <li>Turn on Attack everyone and keep a couple of warriors by the gathering areas — they protect the workers from spiders, ground beetles and water striders.</li>
+    <li>Turn on Attack everyone and put a couple of warriors on an outpost by a gathering area (a second click on the same point) — they will not wander off and will protect the workers from spiders, ground beetles and water striders.</li>
     <li>Do not walk workers through swamps: there they are slow and age fast.</li>
     <li>Do not touch the red ants without need — a feud brings raids on your workers. But a destroyed nest gives all its food stores.</li>
     <li>Go at the mantis with a big crowd or lead it onto traps — 60 food is worth it.</li>
-    <li>Put warriors on an outpost by a gathering area (a second click on the same point) — they will not wander off and will protect the workers.</li>
     <li>Send workers to gnaw a big snail crawling over your food — it gives up to 70 food.</li>
     <li>Inventory increase works as a percentage of your stores — it pays more when you have many resources.</li>
   </ul>

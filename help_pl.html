@@ -68,6 +68,7 @@ h2 { display: flex; align-items: center; gap: 14px; margin: 0 0 16px;
   font: 700 28px/1.15 var(--title); letter-spacing: 1px; color: var(--wood-d); }
 h2 img { width: 44px; height: 44px; object-fit: contain; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
 h3 { font: 700 19px var(--title); color: #7a3d10; margin: 22px 0 8px; letter-spacing: .5px; }
+h4 { font: 700 16px var(--title); color: #7a3d10; margin: 14px 0 6px; letter-spacing: .5px; }
 p { margin: 0 0 10px; }
 a { color: #8a3d0c; }
 ul { margin: 6px 0 12px; padding-left: 22px; }
@@ -94,6 +95,7 @@ figure img:hover { transform: scale(1.01); }
 figcaption { font-size: 13px; color: var(--ink-soft); margin-top: 8px; font-style: italic; text-align: center; }
 .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; align-items: start; }
 .side { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.side > :only-child { grid-column: 1 / -1; }   /* (no picture beside it: the whole width) */
 
 /* ---------- cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin: 10px 0 6px; }
@@ -154,7 +156,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#start"><img src="Textures/icon_difficulty.png" alt="">Początek gry</a>
   <a href="#ui"><img src="Textures/icon_mode.png" alt="">Interfejs</a>
   <a href="#res"><img src="Textures/order_gather_food_1.png" alt="">Zasoby</a>
-  <a href="#units"><img src="Textures/sect_work_a.png" alt="">Jednostki</a>
+  <a href="#units"><img src="Textures/ant_work_0.png" alt="">Jednostki</a>
   <a href="#build"><img src="Textures/sklad.png" alt="">Budynki i pułapki</a>
   <a href="#tech"><img src="Textures/tech_dna.png" alt="">Badania</a>
   <a href="#auto"><img src="Textures/auto_zones.png" alt="">Automatyzacja</a>
@@ -166,8 +168,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <a href="#trees"><img src="Textures/tree_oak_full.png" alt="">Drzewa</a>
   <a href="#mush"><img src="Textures/mushroom_3.png" alt="">Grzyby</a>
   <a href="#fauna"><img src="Textures/fauna_spider_1.png" alt="">Dzika przyroda</a>
-  <a href="#redants"><img src="Textures/red_ant_1.png" alt="">Rude mrówki</a>
-  <a href="#enemy"><img src="Textures/sect_warr_a.png" alt="">Przeciwnik</a>
+  <a href="#redants"><img src="Textures/red_walk_0.png" alt="">Rude mrówki</a>
+  <a href="#enemy"><img src="Textures/ant_warr_0.png" alt="">Przeciwnik</a>
   <a href="#result"><img src="Textures/icon_win.png" alt="">Wyniki i wykresy</a>
   <a href="#settings"><img src="Textures/icon_map.png" alt="">Ustawienia</a>
   <a href="#keys"><img src="Textures/backspace.png" alt="">Skróty klawiszowe</a>
@@ -186,7 +188,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li><b>Zwycięstwo</b> — wróg nie ma już ani jednej robotnicy (wliczając jaja w wylęgarni) i ma mniej niż 5 jedzenia, więc nie może wykluć nowej.</li>
     <li><b>Porażka</b> — to samo spotkało twoją kolonię.</li>
-    <li>Budynków nie da się zniszczyć: kolonie zabijają tylko mrówki przeciwnika.</li>
+    <li>Budynki nie są wieczne: magazyny i mosty można zburzyć (zob. <a href="#build">„Budynki i pułapki"</a>), ale o wyniku partii decydują tylko mrówki.</li>
   </ul>
 </section>
 
@@ -204,8 +206,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         na ulepszenia i magazyny wydaje tylko to, co ma ponad twoje zapasy. Dlatego najszybszego zwycięstwa nie zdobędziesz wczesnym szturmem.</p>
       <p>W trakcie partii menu pokazuje też <b>Kontynuuj</b> i <b>Od nowa</b> (ta sama mapa od początku). Są tam też <b>Statystyki</b> — twoje liczniki
         ze wszystkich partii — i <b>Rankingi</b> Steam najszybszych zwycięstw.</p>
+      <p>Po wyborze trybu otwiera się ekran ustawień partii; gra zaczyna się przyciskiem <b>Rozpocznij</b>. Wybór jest zapamiętywany.</p>
       <p>Nie podoba ci się układ obiektów? Zaraz po starcie, gdy na dole widać podpowiedź (około 10 sekund po pojawieniu się mapy), naciśnij <span class="k">R</span>: kamienie, bagna, stawy, drzewa, jaskinie i stworzenia znikną w odwrotnej kolejności i zostaną rozstawione od nowa, mrowiska zostaną na miejscu. To nie to samo co „Od nowa”, które powtarza tę samą mapę.</p>
-      <p>Potem otwiera się ekran ustawień partii; gra zaczyna się przyciskiem <b>Rozpocznij</b>. Wybór jest zapamiętywany.</p>
   <h3>Poziom trudności</h3>
   <p>Poziom trudności zmienia tylko komputerowego przeciwnika:</p>
   <p>Na każdym poziomie najpierw się broni: część wojowników zawsze zostaje w domu, pilnuje jego stref i chroni mrówki przed drapieżnikami; atakują tylko nadmiarowi wojownicy, gdy jest ich dość.</p>
@@ -218,7 +220,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   </table>
   <h3>Mapa i widoczność</h3>
   <ul>
-    <li><b>Mapa</b>: Mała (800×600), Średnia (1152×864), Duża (1440×1080), Ogromna (1728×1296). Na większej mapie jest odpowiednio więcej kamieni, bagien i trawy.</li>
+    <li><b>Mapa</b>: Mała (800×600), Średnia (1152×864), Duża (1440×1080), Ogromna (1728×1296), Gigantyczna (3840×2880). Na większej mapie jest odpowiednio więcej kamieni, bagien i trawy.</li>
+    <li><b>Mapa gigantyczna</b> — jest prawie 5 razy większa od Ogromnej i przeznaczona do długiej eksploracji: jaskiń, drzew, ślimaków, jeży, stawów, bagien, modliszek i innych mieszkańców jest na niej trzy razy więcej. Gra toczy się tylko w przybliżeniu — „Cała mapa widoczna” jest na niej niedostępna. W prawym dolnym rogu pojawia się minimapa: na zielono — twoje mrówki (wojownicy więksi), magazyny (kwadraty) i mrowisko (pierścień); na czerwono — wrogowie widoczni w tej chwili; jasna ramka to to, co jest na ekranie. Kliknięcie lub przeciągnięcie po minimapie przenosi tam kamerę. Gdy na dole pojawia się panel z tekstem, minimapa unosi się nad nim. Minimapa pokazuje też stawy, strumień z odnogami, a w deszczu — kałuże; pomarańczowa strzałka wskazuje, skąd pójdzie manewr. Minimapa jest zawsze nad podpowiedziami (pod menu pauzy), a gdy kursor jest nad nią, podpowiedzi i podglądy stawiania z pola się nie pokazują.</li>
     <li><b>Mgła wojny</b> — widać tylko to, co jest blisko twojego mrowiska, magazynów i mrówek. Zbadany teren pozostaje półwidoczny; odnalezione wrogie mrowisko i jego magazyny zostają na mapie. Wybuchów i efektów we mgle nie widać. Każdy poziom Skoku genetycznego zwiększa zasięg widzenia.</li>
     <li><b>Cała mapa widoczna</b> — kółkiem myszy można oddalić aż do całego pola. Bez tej opcji nie dalej niż 800×600 — pole się przewija.</li>
   </ul>
@@ -241,20 +244,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li><b>Budowa</b> — wylęganie mrówek i budynki.</li>
     <li><b>Technologie</b> — ulepszenia, automatyzacja i pułapki (po zbudowaniu pracowni).</li>
     <li><span class="res"><img src="Textures/eda_1.png" alt=""></span> <b>Jedzenie</b> i <span class="res"><img src="Textures/der_1.png" alt=""></span> <b>Drewno</b> — twoje zapasy.</li>
-    <li><b>Obszar</b> — rysowanie obszarów zbioru: <b>On</b> — dodaj, <b>Off</b>; klawisze <span class="k">=</span> / <span class="k">-</span>.</li>
+    <li><b>Obszar</b> — rysowanie obszarów zbioru: przełącznik obok przycisku wybiera, czy dodawać obszary, czy je usuwać; klawisze <span class="k">=</span> / <span class="k">-</span>.</li>
     <li><b>Atak</b> — panel rozkazów i ataku. <b>Tryb</b> — leśnictwo, hodowla grzybów i zachowanie jednostek.</li>
-    <li>Po prawej — czas gry. Na dole — linia podpowiedzi i panel zaznaczonych mrówek.</li>
+    <li>Po prawej — czas gry; kliknięcie go pauzuje grę (lub <span class="k">Spacja</span>). Przyciski ‹ › obok zegara lub klawisze <span class="k">[</span> i <span class="k">]</span> przełączają prędkość: ×1, ×2, ×3, ×4. Zegar idzie według czasu gry: na pauzie stoi, przyspieszony biegnie szybciej. Przyspieszanie i pauza nie wpływają na tabele wyników — liczy się czas gry. Plakietka między przyciskami pokazuje prędkość (›, ››, ›››, ››››) lub pauzę ‖. Podczas pauzy pole jest przyciemnione i nie przyjmuje rozkazów; do gry wracasz <span class="k">Spacją</span>, kliknięciem zegara lub przyciskiem ▶ na dole ekranu. Na dole — linia podpowiedzi i panel zaznaczonych mrówek.</li>
   </ul>
   <h3>Kamera</h3>
   <ul>
     <li>Kółko myszy — przybliżanie/oddalanie w stronę kursora (do 2,5×).</li>
-    <li>Wciśnięty prawy przycisk — przeciąganie pola („chwyć i ciągnij"); krótkie prawe kliknięcie nadal anuluje zaznaczenie.</li>
-    <li>Strzałki — przewijanie pola; wciśnięty prawy (lub środkowy) przycisk — przeciąganie pola.</li>
+    <li>Wciśnięty prawy przycisk — przeciąganie pola; krótkie prawe kliknięcie anuluje zaznaczenie.</li>
+    <li>Strzałki — przewijanie pola; środkowy przycisk też przeciąga pole.</li>
     <li><span class="k">Home</span> — powrót do swojego mrowiska.</li>
   </ul>
   <h3>Podpowiedzi po najechaniu</h3>
   <p>Najedź na mrówkę, roślinę, grzyb, pułapkę, zwierzę lub mrowisko — pojawi się karta: zdrowie, wiek,
-    wzrost, dojrzewanie, gnicie, ładowanie pułapki, zapas gniazda rudych mrówek itd.</p>
+    wzrost, dojrzewanie, gnicie, ładowanie pułapki, zapas gniazda rudych mrówek itd. Nad minimapą (mapa Gigantyczna) podpowiedzi się nie pojawiają.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -282,16 +285,17 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="units">
-  <h2><img src="Textures/sect_work_a.png" alt="">Jednostki</h2>
+  <h2><img src="Textures/ant_work_0.png" alt="">Jednostki</h2>
   <p>Mrówki wylęga się w panelu <b>Budowa</b>: najpierw w wylęgarni wokół mrowiska pojawia się jajo (do 16 naraz), a z niego wychodzi mrówka.
      <b>Shift + klawisz</b> zamawia 16 mrówek naraz.</p>
   <table>
         <tr><th>Jednostka</th><th>Cena</th><th>Rola</th></tr>
-        <tr><td><img src="Textures/sect_work_a.png" alt=""><b>Robotnica</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Zbiera jedzenie i grzyby. 1 punkt zdrowia.</td></tr>
-        <tr><td><img src="Textures/sect_arch_a.png" alt=""><b>Budowniczka</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Zbiera drewno i trzcinę. 1 punkt zdrowia. W Nowej grze ani ty, ani wróg nie możecie wykluwać budowniczek przez pierwsze 30 sekund od początku gry (pierwszej robotnicy), żeby partia zaczęła się uczciwie; w trybie dużo zasobów — od razu.</td></tr>
-        <tr><td><img src="Textures/sect_warr_a.png" alt=""><b>Wojowniczka</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Atak i obrona. Zdrowie 10 (15/20/25 z Silnymi wojowniczkami). Wymaga pracowni.</td></tr>
+        <tr><td><img src="Textures/ant_work_0.png" alt=""><b>Robotnica</b> <span class="k">E</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">5</span></td><td>Zbiera jedzenie i grzyby. 1 punkt zdrowia.</td></tr>
+        <tr><td><img src="Textures/ant_arch_0.png" alt=""><b>Budowniczka</b> <span class="k">A</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">3</span> <span class="res"><img src="Textures/der_1.png" alt="">2</span></td><td>Zbiera drewno i trzcinę. 1 punkt zdrowia.**</td></tr>
+        <tr><td><img src="Textures/ant_warr_0.png" alt=""><b>Wojowniczka</b> <span class="k">W</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">10</span>*</td><td>Atak i obrona. Zdrowie 10 (15/20/25 z Silnymi wojowniczkami). Wymaga pracowni.</td></tr>
       </table>
       <p style="font-size:13px">* Z każdym poziomem Silnych wojowniczek wojowniczka drożeje: 35/15, 45/25, 50/30. Ulepszenie dotyczy tylko nowych wojowniczek.</p>
+      <p style="font-size:13px">** W Nowej grze żadna strona nie może wykluwać budowniczek przez pierwsze 30 sekund od narodzin pierwszej robotnicy — żeby start był uczciwy; w trybie dużo zasobów można od razu.</p>
   <h3>Limit i wiek</h3>
   <ul>
     <li>Najwyżej 40 robotnic i 40 budowniczek; każdy magazyn podnosi każdy limit o 10. Wojowniczek jest bez limitu.</li>
@@ -337,6 +341,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Pułapki wroga są równie groźne. Wróg stawia pułapki od poziomu Normalny.</li>
     <li>Automatyzacja Pułapki stawia je sama.</li>
   </ul>
+  <h3>Budowa, burzenie i naprawa</h3>
+  <ul>
+    <li>Kupione laboratorium i magazyn wznoszą <b>budowniczki</b>: do 10 naraz, im więcej, tym szybciej (jedna budowniczka stawia magazyn w około 100 sekund). W trakcie budowy budynek wyłania się etapami. Pułapkę stawia jedna budowniczka.</li>
+    <li><b>Burzenie magazynu</b>: zaznacz dowolne mrówki i kliknij lewym przyciskiem własny magazyn lub odkryty magazyn wroga. Burzy go do 10 mrówek, wojowniczka pracuje za cztery. Rozkaz oznacza czerwona przerywana linia i czerwony pierścień z chorągiewką. Zburzony magazyn nie daje już +10 do limitu, a jego ruiny powoli znikają.</li>
+    <li><b>Naprawa</b>: na wpół zburzony własny magazyn budowniczki naprawiają za darmo — zaznacz je i kliknij magazyn prawym przyciskiem (żółty znacznik); to tak samo szybkie jak budowa. Wróg naprawia swoje magazyny sam.</li>
+    <li>Wróg też urządza wypady: gdy ma dość wolnych wojowniczek (nie w pierwszej minucie), wysyła cztery, by zburzyły najbliższy mu twój magazyn, a po wypadzie czeka co najmniej półtorej minuty.</li>
+  </ul>
 </section>
 
 <!-- ===================================================================== -->
@@ -350,7 +361,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><img src="Textures/tech_maneuver.png" alt=""><b>Manewr</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">70</span></td><td>Odblokowuje rodzaj ataku Manewr — wojowniczki obchodzą wroga łukiem i uderzają z flanki; z każdym poziomem szybciej.</td></tr>
     <tr><td><img src="Textures/tech_dna.png" alt=""><b>Skok genetyczny</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">85</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">95</span></td><td>Szybkość mrówek ×1,2 / ×1,4 / ×1,6 i zasięg widzenia we mgle.</td></tr>
     <tr><td><img src="Textures/tech_swords.png" alt=""><b>Silne wojowniczki</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">35</span> <span class="res"><img src="Textures/der_1.png" alt="">20</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">30</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">7</span></td><td>Nowe wojowniczki mają 15 / 20 / 25 zdrowia zamiast 10.</td></tr>
-    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Większy magazyn</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Hodowla jedzenia i drewna: +5% / +10% / +18% dochodu z magazynów.</td></tr>
+    <tr><td><img src="Textures/tech_storage.png" alt=""><b>Większy magazyn</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">15</span> <span class="res"><img src="Textures/der_1.png" alt="">5</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">45</span> <span class="res"><img src="Textures/der_1.png" alt="">8</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span> <span class="res"><img src="Textures/der_1.png" alt="">11</span></td><td>Zapasy jedzenia i drewna same powoli rosną: co jakiś czas +5% / +10% / +18%.</td></tr>
     <tr><td><img src="Textures/tech_depots.png" alt=""><b>Więcej magazynów</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">30</span> <span class="res"><img src="Textures/der_1.png" alt="">15</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">50</span> <span class="res"><img src="Textures/der_1.png" alt="">25</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">75</span> <span class="res"><img src="Textures/der_1.png" alt="">40</span></td><td>+1 magazyn ponad pięć na poziom.</td></tr>
     <tr><td><img src="Textures/tech_mushroom.png" alt=""><b>Nowy rodzaj zasobów</b></td><td><span class="res"><img src="Textures/eda_1.png" alt="">60</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">125</span></td><td><span class="res"><img src="Textures/eda_1.png" alt="">180</span></td><td>I — robotnice zbierają grzyby, obszary można stawiać na grzybach; II — grzyby na naszej połowie rosną o 20% szybciej; III — rośnie ich o 20% więcej.</td></tr>
   </table>
@@ -361,12 +372,14 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 <section id="auto">
   <h2><img src="Textures/auto_zones.png" alt="">Automatyzacja</h2>
   <p>Kupuje się ją raz w prawej kolumnie panelu Technologie. Większość potem włącza się i wyłącza przyciskiem <i>Auto / Ręczny</i>.</p>
+  <p>Przełącznik automatyzatora: <b>„Ręczny”</b> — ciemny tor, gałka po lewej; <b>„Auto”</b> — złoty tor, gałka po prawej. Kliknięcie przełącza.</p>
+  <figure style="max-width:452px"><img src="help/auto_switch.png" alt=""><figcaption>Po lewej — „Ręczny”, po prawej — „Auto”</figcaption></figure>
   <div class="cards">
     <div class="card"><h4><img src="Textures/auto_zones.png" alt="">Obszary</h4><p>Obszary zbioru są stawiane automatycznie wokół zasobów.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_forest.png" alt="">Leśnictwo</h4><p>Część zarośli automatycznie nie jest zbierana — staje się drewnem.</p><p class="cost"><span class="res"><img src="Textures/der_1.png" alt="">10</span></p></div>
     <div class="card"><h4><img src="Textures/auto_mush.png" alt="">Hodowla grzybów</h4><p>W grzybniach na twojej połowie zostaje ~40% grzybów — grzybnie rosną szybciej. Wymaga Nowego rodzaju zasobów I.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">30</span></p></div>
     <div class="card"><h4><img src="Textures/auto_build.png" alt="">Budowa</h4><p>Automatyczne wylęganie: kolonia sama wylęga potrzebne mrówki.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
-    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Atak</h4><p>Autoatak. Odblokowuje przełącznik <b>„Auto”</b> na karcie Atak. Gdy jest włączony, twoje mrówki, które wkrótce umrą ze starości — robotnice, budowniczki i wojowniczki — nie umierają po prostu: rzucają wszystko (także niesiony ładunek) i ruszają na mrówki przeciwnika. Przeciwnik robi tak zawsze.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
+    <div class="card"><h4><img src="Textures/auto_attack.png" alt="">Atak</h4><p>Autoatak: stare mrówki przed śmiercią ruszają na wroga. Włącza się przełącznikiem <b>„Auto”</b> na karcie Atak; więcej w rozdziale <a href="#attack">„Atak”</a>.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">25</span></p></div>
     <div class="card"><h4><img src="Textures/auto_traps.png" alt="">Pułapki</h4><p>Autopułapki: pułapki stawiają się same, dopóki są zasoby. Gdy włączone jest <i>Auto</i>, obok pojawia się suwak <b>Częstość stawiania pułapek</b>: im bardziej w lewo, tym rzadziej (maksymalnie w lewo pułapki nie są stawiane); im bardziej w prawo, tym częściej — od 1 pułapki co 7,5 s do 1 pułapki co 0,8 s.</p><p class="cost"><span class="res"><img src="Textures/eda_1.png" alt="">10</span></p></div>
   </div>
 </section>
@@ -383,9 +396,11 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       <ul>
         <li><b>Leśnictwo</b> <span class="k">F</span> — zaznacz rośliny, których robotnice nie ruszą: wyrosną na drewno. „+" przy kursorze — zaznacz, „−" — zdejmij zaznaczenie.</li>
         <li><b>Hodowla grzybów</b> <span class="k">G</span> — tak samo zaznacza się grzyby, których się nie zbiera.</li>
-        <li><b>Zachowanie jednostek</b>:
-          <ul><li><b>Atakuj wszystkich</b> — wolne wojowniczki chronią robotnice: rzucają się na każde zwierzę lub wroga, który je zaatakował.</li>
-              <li><b>Zbiory</b> — wszystkie siły na zbieranie zasobów.</li></ul></li>
+      </ul>
+      <h4>Zachowanie jednostek</h4>
+      <ul>
+        <li><b>Atakuj wszystkich</b> — wolne wojowniczki chronią robotnice: rzucają się na każde zwierzę lub wroga, który je zaatakował.</li>
+        <li><b>Zbiory</b> — wszystkie siły na zbieranie zasobów.</li>
       </ul>
     </div>
     <figure><img src="help/panel_mode.jpg" alt="Panel Tryb"><figcaption>Panel Tryb</figcaption></figure>
@@ -412,6 +427,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <div class="card"><h4><img src="Textures/order_gather_food_1.png" alt="">Na jedzenie / grzyb</h4><p>Robotnice zbierają pobliskie jedzenie, także poza obszarami, i noszą je do domu. Grzyb obgryzają (jeśli grzyby są zbadane).</p></div>
     <div class="card"><h4><img src="Textures/order_gather_wood_1.png" alt="">Na drewno</h4><p>Budowniczki zbierają pobliskie drewno.</p></div>
     <div class="card"><h4><img src="Textures/order_flag_red_1.png" alt="">Na wroga / zwierzę</h4><p>Zaznaczone atakują cel (czerwony przerywany okrąg). Gdy zginie, przechodzą na młode przy gnieździe, inaczej czekają.</p></div>
+    <div class="card"><h4><img src="Textures/sklad.png" alt="">Na magazyn / most</h4><p>Lewy przycisk — zaznaczone burzą magazyn lub most (czerwona przerywana linia). Ostatniego mostu przez strumień zburzyć nie można.</p></div>
+    <div class="card"><h4><img src="Textures/bridge_fixed.png" alt="">Naprawa</h4><p>Prawy przycisk z zaznaczonymi budowniczkami — naprawić zniszczony most albo na wpół zburzony magazyn (żółta przerywana linia).</p></div>
   </div>
   <p>Zielony celownik przy kursorze pokazuje, dokąd można wysłać mrówki. Mrówki wykonują rozkaz nawet po anulowaniu zaznaczenia,
      a potem wracają do zwykłej pracy. Ataki rozkazane kliknięciem na wroga też trafiają na wykresy.</p>
@@ -428,7 +445,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         <li><b>„‹ 1 ›"</b> — ile mrówek wysłać (przytrzymanie — szybko). Wybrane są oznaczone pierścieniem.</li>
         <li><b>Atak</b> — wyślij oddział.</li>
         <li><b>Rodzaj ataku</b>: <i>Wprost</i> — od czoła; <i>Manewr</i> — łukiem w obejście (wymaga badania Manewr).</li>
-        <li><b>Ciągły atak</b> — wojowniczki są bez przerwy wysyłane na wroga; panel zostaje otwarty i pokazuje, ile jest „w ataku".</li>
+        <li><b>Strzałka manewru.</b> Przy otwartym panelu „Atak” i wybranym „Manewrze” kliknięcie w dowolnym miejscu pola ustala, skąd atakować: na połowie przeciwnika strzałka staje w miejscu kliknięcia, na swojej — na linii od mrowiska przeciwnika. Mrowiska przeciwnika nie trzeba widzieć. Po kliknięciu przez 2 sekundy zostaje znikająca strzałka-ślad, a na minimapie strzałkę oznacza pomarańczowy znak.</li>
+        <li><b>Ciągły atak</b> — wojowniczki są bez przerwy wysyłane na wroga. Dopóki jest włączony, pod zakładką „Atak" widać wiersz: miecz, znak ∞ (po najechaniu — kto kogo atakuje) i krzyżyk, który go wyłącza.</li>
       </ul>
     </div>
     <figure><img src="help/panel_attack.jpg" alt="Panel Atak"><figcaption>Panel Atak</figcaption></figure>
@@ -441,6 +459,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li>Gdy kolonia jest atakowana, rozlega się alarm, a muzyka zmienia się na bojową.</li>
     <li><b>Autoatak</b> (technologia Atak, włączany przełącznikiem „Auto” na karcie Atak): krótko przed śmiercią ze starości każda twoja mrówka — robotnica, budowniczka czy wojowniczka — porzuca pracę i biegnie atakować mrówki przeciwnika, trochę szybciej niż zwykle. Bez tej technologii stare mrówki po prostu umierają. Przeciwnik zawsze używa swojego autoataku.</li>
     <li>Wojowniczki bronią się także bez tej technologii: w trybie <b>„Atakuj wszystkich”</b> (karta Tryb, Zachowanie jednostek) wojowniczka sama atakuje każdego wroga w pobliżu — w strefie, przy kolonii, po drodze. W trybie <b>„Zbiory”</b> wojowniczki same nie atakują. Aby wysłać wojowniczki do dalekiego celu lub na kolonię wroga, użyj panelu Atak albo zaznacz je i wskaż cel.</li>
+    <li><b>Wojownicy bez rozkazu</b> (w każdym trybie — „Zbiory” i „Atakuj wszystkich”) sami atakują osy przelatujące nad twoimi strefami zbioru i wrogie mrówki, które burzą twój magazyn. Przeciwnik tak samo broni swoich stref i magazynów. Na mapie Gigantycznej wojownicy dostrzegają atak na magazyn z dalszej odległości.</li>
   </ul>
 </section>
 
@@ -462,6 +481,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <figure><img src="help/spider.jpg" alt="Pajęczyna przy kamieniach"><figcaption>Pajęczyna przy kamieniach i staw po stronie wroga</figcaption></figure>
   </div>
   <p>Stawów jest od jednego do czterech, a obie strony dostają po równo: jeden w środku, pary w lustrzanym odbiciu. Jeśli mapa ma strumień, odchodzą od niego boczne odnogi do pobliskich stawów — wąskie kanały wpadające do stawu (lustrzanie na obu połowach). Kanału, tak jak strumienia, nie da się przejść: obchodzi się staw.</p>
+  <h3>Deszcz</h3>
+  <p>Od czasu do czasu przychodzi ulewa. Przed nią od zachodu nad pole nasuwa się cień chmury; pod zegarem w prawym górnym rogu odliczanie pokazuje czas do deszczu, a w trakcie — do jego końca. W ulewie robi się ciemniej, w silnej błyska się i grzmi. Mrówki chodzą o 15% wolniej, a deszcz zmywa ścieżki. Kałuże omijają mrówki i wszystkie stworzenia.</p>
+  <p>Stawy i strumień wylewają: jedzenie na brzegu zostaje zalane, a mrówka, która zbyt długo stoi w głębokiej wodzie, tonie. Woda wylewa nierówno: w jednych miejscach daleko za brzegi, w innych prawie wcale.</p>
+  <p>W szczycie powodzi może ona zmyć most (i jego bliźniaka na drugiej połowie pola); nie da się wtedy po nim przejść i wszyscy idą przez inne mosty (żaden brzeg nie zostaje odcięty). Informuje o tym komunikat „Zmyty most” u góry ekranu. Aby go naprawić, zaznacz budowniczki i kliknij go prawym przyciskiem: 20 drewna, do 3 budowniczek; wróg naprawia swoje sam.</p>
+  <p>Dopóki ziemia jest mokra, trawa i grzyby rosną do 40% szybciej. Osy wracają do gniazd, chrząszcze bombardiery chowają się (za brzeg pola albo do nory biegacza), a ślimaki wychodzą z wody trzy razy częściej.</p>
+  <p>Po deszczu kałuże powoli wysychają, a woda wraca do brzegów. W ustawieniach świata, w sekcji „Żywioły”: „Deszcz” — mniej więcej co 8, 5, 3 lub 2 minuty; można go wyłączyć.</p>
+  <p>Most można też rozebrać: zaznacz mrówki i kliknij go lewym przyciskiem — rozbiera go do 3 mrówek, wojowniczka pracuje za cztery. Ostatniej drogi przez strumień rozebrać nie można. Na wpół rozebrany most budowniczki naprawiają za darmo (prawy przycisk). Wróg naprawia swoje mosty, gdy woda jest spokojna.</p>
 </section>
 
 <!-- ===================================================================== -->
@@ -470,18 +496,20 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <div class="row">
     <figure><img src="Textures/cave_peat_open.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
     <figure><img src="Textures/cave_peat_closed.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
+    <figure><img src="Textures/cave_magic_help.png" alt="" style="background:#4f7a2a;border-radius:8px"></figure>
   </div>
-  <p>Na polu mogą być jaskinie (ustawienia świata: <i>Mało / Normalnie / Dużo</i> — 2, 4 lub 6, parami: po jednej na każdej połowie). Każda wygląda inaczej: kamienna, czarnoziemna, gliniana, pod korzeniami, piaskowcowa, wapienna, torfowa; w środku świeci światło — w każdej jaskini inne.</p>
+  <p>Na polu mogą być jaskinie (ustawienia świata: <i>Mało / Normalnie / Dużo</i> — 2, 4 lub 6, parami: po jednej na każdej połowie). Przy strumieniu <i>Normalnie</i>, <i>Dużo</i> lub <i>Mnóstwo</i> jaskinie i gniazda rudych mrówek leżą za wodą od obu kolonii — na oazach między strumieniami, za terenem kolonii: to najgroźniejsze i najbogatsze miejsca mapy. Każda wygląda inaczej: kamienna, czarnoziemna, gliniana, pod korzeniami, piaskowcowa, wapienna, torfowa; w środku świeci światło — w każdej jaskini inne.</p>
 <ul>
   <li>Zaznacz <b>10 robotnic lub budowniczek</b> i kliknij jaskinię: pójdzie dokładnie 10 najbliższych. Przy mniej niż 10 badanie się nie zacznie. Wojowniczki nie wchodzą do jaskiń.</li>
   <li>W środku mrówki nadal należą do kolonii (liczą się do limitu i przy zwycięstwie), ale niczego nie zbierają. Badanie trwa około 90 sekund; nad jaskinią widać pierścień postępu.</li>
   <li>Wynik: <b>szczęście</b> — 500 jedzenia, albo 200 drewna, albo 300 jedzenia i 75 drewna; <b>nic</b> — mrówki po prostu wychodzą; <b>pech</b> — mrówki znikają. Tak czy inaczej wejście się zasypuje: jaskinia jest zbadana i już nie świeci, a po paru minutach znika zupełnie.</li>
   <li>Jeśli po drodze zginie choć jedna z dziesięciu, reszta wraca, a jaskinia zostaje niezbadana.</li>
+  <li><b>Zaczarowana jaskinia.</b> Mniej więcej połowa jaskiń jest zaczarowana (obie jaskinie z pary tak samo): z jej wejścia unoszą się świecące zarodniki w kolorze jej blasku. Potrzeba <b>20 robotnic lub budowniczek</b> zamiast 10, za to znalezisko jest dwa razy większe: 1000 jedzenia, albo 400 drewna, albo 600 jedzenia i 150 drewna. Szanse są te same; w razie nieszczęścia przepada wszystkie 20, a jeśli choć jedna z dwudziestu zginie po drodze, badanie zostaje przerwane. Pierwsze szczęśliwe znalezisko w zaczarowanej jaskini daje osiągnięcie „Zaczarowana jaskinia”.</li>
   <li>Wróg też bada jaskinie na swojej połowie, gdy może puścić mrówki: przy dużych zapasach jedzenia wysyła robotnice, inaczej budowniczki.</li>
   <li>Dopóki oddział jest w środku, z jaskini unosi się dym.</li>
   <li><img src="Textures/truffle_1_5.png" alt="" style="height:1.6em;vertical-align:middle"> <b>Trufla.</b> Tam, gdzie zniknęła jaskinia, która dała zasoby albo pochłonęła oddział, wyrasta trufla (po pustej — nie). Rośnie około 2,5 minuty i można ją zbierać dopiero dojrzałą, z technologią „Nowy rodzaj zasobów” I, jak grzyby: automatycznie w obszarze albo kliknięciem zaznaczonymi robotnicami. Trufla ma 4 kawałki po 26 jedzenia (dwa razy więcej niż największy grzyb); kilka robotnic może ją gryźć naraz. Zjedzona po pewnym czasie odrasta w tym samym miejscu. Hodowla grzybów nie dotyczy trufli. Na truflę można postawić obszar zbierania i nie znika on, gdy trufla odrasta. Przeciwnik też zjada trufle na swojej połowie. 10 kawałków przyniesionych do domu w jednej partii daje osiągnięcie „Polowanie na trufle”. Trufle można wyłączyć w ustawieniach świata (pole „Trufle” w grupie „Zasób”; trufle są tylko wtedy, gdy włączone są „Jaskinie” i „Grzyby”).</li>
   <li>Wszystkie jaskinie na jednej mapie są różne: rodzaj, światło i jego kolor się nie powtarzają. Wokół każdej leży pył w kolorze jej ziemi.</li>
-  <li>Wyniki są w wierszu „Jaskinie” podsumowania partii i w menu głównym → Statystyki (widać tam też, które z 7 rodzajów już zbadałeś). Za jaskinie są trzy osiągnięcia: „Skarb”, „Wszystkie głębiny” i „Żadnej nie pominąć”.</li>
+  <li>Wyniki są w wierszu „Jaskinie” podsumowania partii i w menu głównym → Statystyki (widać tam też, które z 7 rodzajów już zbadałeś). Za jaskinie są cztery osiągnięcia: „Skarb”, „Wszystkie głębiny”, „Żadnej nie pominąć” i „Zaczarowana jaskinia”.</li>
 </ul>
 </section>
 
@@ -498,7 +526,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <li>Obgryziona gałąź po kilku minutach odrasta — najpierw mała.</li>
   <li>Od czasu do czasu drzewo kołysze się na wietrze: z gałęzi, których nikt nie gryzie, spadają <b>żołędzie</b> (dąb, jedzenie) lub <b>szyszki</b> (sosna, drewno). Żołędź lub szyszkę niesie jeden architekt; jeśli zginie, ładunek zostaje na ziemi i podniesie go inny.</li>
   <li>Wybór należy do ciebie: oznacz drzewo narzędziem „Leśnictwo”, a architekci przestaną je gryźć — będzie dawać tylko owoce. Przeciwnik decyduje sam: dopóki ma dość drewna, oszczędza swoje drzewa dla owoców. Automatyczne leśnictwo nie rusza drzew i nie zmienia twojego wyboru.</li>
-  <li><b>Osy.</b> Z czasem na dorosłym drzewie pojawia się gniazdo os <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. Osy <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> krążą nad drzewem i żądlą każdą mrówkę pod nim: robotnik lub architekt ginie od razu, wojownik zostaje ranny. Wysoko w powietrzu osa jest poza zasięgiem — wojownicy gryzą tylko tę, która nurkuje, by użądlić. Dopóki osy żyją, architekci omijają drzewo. Zabij osy wojownikami, a architekci odgryzą gałąź z gniazdem (nawet na drzewie oznaczonym „Leśnictwem”): gniazdo spada i pęka, a jego larwy (po 5 jedzenia) zanoszą do domu robotnicy i architekci. Po kilku minutach może pojawić się nowe gniazdo. Strącone gniazda i zabite osy trafiają do podsumowania partii i do Statystyk, a za pierwsze strącone gniazdo dostajesz osiągnięcie „Gniazdo os”. Osy można wyłączyć w ustawieniach świata (pole „Osy” w grupie „Dzika przyroda”; bez drzew nie ma os).</li>
+  <li><b>Osy.</b> Z czasem na dorosłym drzewie pojawia się gniazdo os <img src="Textures/wasp_nest.png" alt="" style="height:1.4em;vertical-align:middle">. Osy <img src="Textures/wasp_0.png" alt="" style="height:1.4em;vertical-align:middle"> krążą nad drzewem i żądlą każdą mrówkę pod nim: robotnik lub architekt ginie od razu, wojownik zostaje ranny. Wysoko w powietrzu osa jest poza zasięgiem — wojownicy gryzą tylko tę, która nurkuje, by użądlić. Dopóki osy żyją, architekci omijają drzewo. Zabij osy wojownikami, a architekci odgryzą gałąź z gniazdem (nawet na drzewie oznaczonym „Leśnictwem”): gniazdo spada i pęka, a jego larwy (po 5 jedzenia) zanoszą do domu robotnicy i architekci. Po kilku minutach może pojawić się nowe gniazdo. Gdy na drzewie na twojej połowie zagnieżdżą się osy, u góry ekranu pojawia się komunikat „Na drzewie zagnieździły się osy”. W ulewie nowe gniazda nie powstają — osy wprowadzają się, gdy deszcz minie. Strącone gniazda i zabite osy trafiają do podsumowania partii i do Statystyk, a za pierwsze strącone gniazdo dostajesz osiągnięcie „Gniazdo os”. Osy można wyłączyć w ustawieniach świata (pole „Osy” w grupie „Dzika przyroda”; bez drzew nie ma os).</li>
   <li>Osa, która przeleci nad pajęczyną, grzęźnie w niej i wisi, ledwie się szarpiąc, aż pająk podejdzie i zamieni ją w kokon — liczy się tak samo jak kokon wojownika. Jeśli pajęczyna się rozpadnie (pająki odeszły), osa odlatuje; wojownicy mogą dobić uwięzioną osę.</li>
   <li>Gdy pod koroną są mrówki, staje się ona półprzezroczysta.</li>
 </ul>
@@ -551,15 +579,19 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
      W ustawieniach świata: Ślimaki — Mało / Normalnie / Dużo (tylko ze stawami lub strumieniem).</p>
 
   <h3><img src="Textures/bombardier_icon.png" alt="" style="width:28px;vertical-align:middle"> Chrząszcz bombardier</h3>
-  <div class="stats"><span class="hp">zdrowie 60</span><span>nie atakuje</span><span class="dmg">chmura: wojowniczka −6</span><span>nagroda 60 jedzenia</span></div>
-  <p>Spokojny wędrowiec bez domu: chodzi po całym polu krótkimi odcinkami z odpoczynkami, trzyma się z dala od mrowisk i nikogo nie rusza. Wojowniczki nie atakują go same — tylko na twój rozkaz (prawy klik na chrząszczu). Jedna lub dwie wojowniczki zagryzą go bezpiecznie: po prostu powoli odchodzi. Ale gryziony przez trzy lub więcej naraz strzela do tyłu gorącą chmurą: robotnice i architektki w chmurze giną, wojowniczki dostają −6 i zostają odrzucone. Potem przez 5 sekund przeładowuje i ucieka — jest wtedy bezbronny. Atak tłumem jest gorszy niż we dwie. Chrząszcze przychodzą z brzegu pola: pierwszy po około półtorej minuty, następny kilka minut później. Przeciwnik na niego nie poluje. W ustawieniach świata: „Chrząszcz bombardier” — Mało / Normalnie / Dużo (1 / 2 / 3 chrząszcze naraz na polu; przy „Dużo” nowe przychodzą szybciej). Chrząszcz nie zauważa pułapek: gdy wejdzie na uzbrojoną, traci 40 zdrowia i ucieka daleko; druga pułapka go zabija, a 60 jedzenia dostaje właściciel pułapki.</p>
+  <div class="stats"><span class="hp">zdrowie 60</span><span>nie atakuje</span><span class="dmg">chmura: wojowniczka −6</span><span>nagroda 25 jedzenia</span></div>
+  <p>Spokojny wędrowiec bez domu: chodzi po całym polu krótkimi odcinkami z odpoczynkami, trzyma się z dala od mrowisk i nikogo nie rusza. Wojowniczki nie atakują go same — tylko na twój rozkaz (zaznacz wojowniczki i kliknij chrząszcza). Jedna lub dwie wojowniczki zagryzą go bezpiecznie: po prostu powoli odchodzi. Ale gryziony przez trzy lub więcej naraz strzela do tyłu gorącą chmurą: robotnice i architektki w chmurze giną, wojowniczki dostają −6 i zostają odrzucone. Potem przez 5 sekund przeładowuje i ucieka — jest wtedy bezbronny. Atak tłumem jest gorszy niż we dwie.</p>
+  <p>Chrząszcze przychodzą z brzegu pola: pierwszy po około półtorej minuty, następny kilka minut później. Przeciwnik na niego nie poluje. W ustawieniach świata: „Chrząszcz bombardier” — Mało / Normalnie / Dużo (naraz na polu tyle chrząszczy, ile biegaczy przy tym samym ustawieniu, ale nie mieszkają przy pniakach, tylko przychodzą z brzegu pola; im jest ich więcej, tym szybciej przychodzą nowe).</p>
+  <p>Chrząszcz nie zauważa pułapek: gdy wejdzie na uzbrojoną, traci 40 zdrowia i ucieka daleko; druga pułapka go zabija, a 25 jedzenia dostaje właściciel pułapki.</p>
 
-  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Jeż — żywioły</h3>
+  <h3><img src="Textures/hedgehog_icon.png" alt="" style="width:28px;vertical-align:middle"> Jeż</h3>
   <div class="stats"><span class="hp">niezniszczalny</span><span>zjada robotnice i budowniczych</span><span class="dmg">kolce: wojownik −1</span></div>
-  <p>Gość z krawędzi pola, którego nie da się zabić. Z góry wytycza drogę, omijając kamienie, pagórki, stawy i gniazda rudych mrówek (strumień przechodzi tylko po mostku); przez bagno pełznie wolniej, po pajęczynach i karpach idzie jak zwykle; co jakiś czas zatrzymuje się i węszy. Robotnicę lub budowniczego w pobliżu goni i zjada; po 3 mrówkach jest syty i przez około 50 sekund na nikogo nie poluje. W swoim mrowisku mrówki są przed nim bezpieczne. Gryziony przez wojowników (na twój rozkaz) zwija się na 4 sekundy w kolczastą kulkę: nic mu się nie dzieje, a każdy wojownik przy nim zostaje pokłuty. Potem ucieka i przez jakiś czas nikogo nie rusza — tak wojownicy mogą go przegonić. Wróg wysyła na niego kilku wojowników, gdy poluje przy jego kolonii. Po 2–3 minutach odchodzi za krawędź pola, a później przychodzi nowy. W ustawieniach świata, w sekcji „Żywioły”: „Jeż” — Mało / Normalnie / Dużo (Dużo: do dwóch naraz i przychodzą częściej). Najedź kursorem na jeża: karta pokaże, czy jest głodny i ile mrówek jeszcze zje, czy syty i za ile zgłodnieje (odliczanie).</p>
+  <p>Gość z krawędzi pola, którego nie da się zabić. Z góry wytycza drogę, omijając kamienie, pagórki, stawy i gniazda rudych mrówek (strumień przechodzi tylko po moście); przez bagno pełznie wolniej, po pajęczynach i karpach idzie jak zwykle; co jakiś czas zatrzymuje się i węszy. Robotnicę lub budowniczego w pobliżu goni i zjada; po 3 mrówkach jest syty i przez około 50 sekund na nikogo nie poluje. W swoim mrowisku mrówki są przed nim bezpieczne.</p>
+  <p>Gryziony przez wojowników (na twój rozkaz) zwija się na 4 sekundy w kolczastą kulkę: nic mu się nie dzieje, a każdy wojownik przy nim zostaje pokłuty. Potem ucieka i przez jakiś czas nikogo nie rusza — tak wojownicy mogą go przegonić. Wróg wysyła na niego kilku wojowników, gdy poluje przy jego kolonii. Po 2–3 minutach odchodzi za krawędź pola, a później przychodzi nowy. W ustawieniach świata, w sekcji „Żywioły”: „Jeż” — Mało / Normalnie / Dużo (Dużo: do dwóch naraz i przychodzą częściej).</p>
+  <p>Najedź kursorem na jeża: karta pokaże, czy jest głodny i ile mrówek jeszcze zje, czy syty i za ile zgłodnieje (odliczanie).</p>
   <p>Jeż na nikogo nie zważa — to jemu wszyscy ustępują. Mrówki i zwierzęta omijają go jak toczący się kamień, z zapasem (blisko podchodzą tylko wojownicy wysłani na jeża). Kto znajdzie się na jego drodze, odchodzi: modliszka i strzel odsuwają się trochę na bok; biegacz z młodymi chowa się w norze pod karpą i wychodzi, gdy jeż odejdzie; pająki porzucają pajęczynę (wkrótce znika) i biegną z pajączkami w nowe miejsce — jeśli matka zginie po drodze, jeden z pajączków dorasta i sam plecie pajęczynę. Zwinięty jeż ledwie zauważalnie drga od ukąszeń wojowników.</p>
 
-  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Modliszka — boss</h3>
+  <h3><img src="Textures/fauna_mantis_idle.png" alt="" style="width:28px;vertical-align:middle"> Modliszka</h3>
   <div class="stats"><span class="hp">zdrowie 150</span><span class="dmg">cios w wojowniczkę −8</span><span>nagroda 60 jedzenia</span></div>
   <p>Ile ich jest, ustalają ustawienia świata: <i>Mało</i> — jedna, <i>Normalnie</i> — dwie (na małej mapie jedna), <i>Dużo</i> — od dwóch do czterech.
         Czai się w neutralnym pasie, prawie niewidoczna w trawie. Błyskawicznie uderza każdą mrówkę w zasięgu chwytnych odnóży: robotnica ginie,
@@ -574,7 +606,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="redants">
-  <h2><img src="Textures/red_ant_1.png" alt="">Rude mrówki</h2>
+  <h2><img src="Textures/red_walk_0.png" alt="">Rude mrówki</h2>
   <div class="stats"><span class="hp">mrówka 12</span><span class="hp">gniazdo 250</span><span>neutralne</span></div>
   <p>Neutralna kolonia: jedno gniazdo w środku (<i>Mało</i>), dwa lustrzane (<i>Normalnie</i>) lub po dwa na każdej połowie (<i>Dużo</i>).
         Rude zbierają okruchy wokół domu i <b>nikogo nie ruszają</b>, dopóki ktoś nie ruszy ich.</p>
@@ -584,6 +616,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
           a od czasu do czasu oddział rudych rusza na <b>wypad</b> na jej robotnice.</li>
         <li>Zniszczone gniazdo oddaje cały zapas jedzenia stronie z większą liczbą wojowniczek w pobliżu. Zapas widać na karcie.</li>
         <li>Przy gniazdach rudych mrówek nie rośnie jedzenie ani grzyby; patrole je omijają.</li>
+        <li><b>Pająki i biegacze</b> polują też na rude mrówki — dla nich to taka sama zdobycz jak twoje mrówki i przeciwnika. Rude się bronią: ugryziona i jej sąsiadki rzucają się na łowcę, a ciężko ranny pająk lub biegacz odchodzi szukać nowego miejsca.</li>
       </ul>
       <h3>Nowe kolonie</h3>
       <p>Gdy gniazdo zbierze 200 jedzenia, oddaje 75 z niego i połowę swoich mrówek na <b>nową kolonię</b>: oddział idzie na wolne miejsce na tym samym brzegu
@@ -595,12 +628,12 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
 
 <!-- ===================================================================== -->
 <section id="enemy">
-  <h2><img src="Textures/sect_warr_a.png" alt="">Przeciwnik</h2>
+  <h2><img src="Textures/ant_warr_0.png" alt="">Przeciwnik</h2>
   <p>Komputerowy przeciwnik gra według tych samych zasad: wylęga mrówki, buduje pracownię i łańcuch magazynów, stawia obszary (czerwona przerywana linia), prowadzi badania,
         stawia pułapki, atakuje i przechodzi strumień przeprawami.</p>
       <ul>
         <li>Poluje na przeszkadzające zwierzęta, gdy ma dość wojowniczek.</li>
-        <li>Chroni swoje robotnice w trybie agresywnym.</li>
+        <li>Chroni swoje robotnice: wolne wojowniczki rzucają się na napastników.</li>
         <li>Jego zachowanie zależy od wybranego <a href="#start">poziomu trudności</a>.</li>
       </ul>
 </section>
@@ -615,11 +648,13 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
       zwierzęta zabite przez kolonie.</li>
     <li><b>Wykresy</b> — liczba mrówek i zasoby obu stron w czasie. Miecze oznaczają ataki: liczba przy ikonie to, ile różnych mrówek
       brało udział (liczą się też ataki rozkazane kliknięciem na wroga).</li>
+    <li>Ikony nad wykresami oznaczają rozwój — technologie, automatyzatory, magazyny, laboratorium — oraz zburzone magazyny („Magazyn zniszczony"); najedź na ikonę, by zobaczyć, co i kiedy się stało.</li>
   </ul>
   <h3>Statystyki i rankingi</h3>
   <ul>
     <li><b>Statystyki</b> (menu główne) — liczniki ze wszystkich partii: rozegrane partie (partia liczy się po 2 minutach gry lub gdy skończy się wcześniej), zwycięstwa i porażki
       według poziomu trudności, czas gry, zebrane zasoby, zniszczone i stracone mrówki, magazyny i pułapki, pokonane zwierzęta. Liczniki są zapisywane obok gry i w Steam.</li>
+    <li>W statystykach jest też <b>„Bilans kolonii"</b>: przeprawy (zniszczone / naprawione), utracone własne magazyny i zniszczone magazyny wroga, udane zaczarowane jaskinie (nazwa licznika widoczna po najechaniu).</li>
     <li><b>Rankingi</b> — najszybsze zwycięstwo dla każdego poziomu trudności, rozmiaru mapy i trybu (zwykły / bogaty): światowa czołówka i twoi znajomi ze Steam.
       Po zwycięstwie ekran wyników pokazuje twoje miejsce. Wyniki w trybie Odkrywca nie są zapisywane.</li>
   </ul>
@@ -654,6 +689,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <tr><td><span class="k">S</span></td><td>Magazyn</td><td><span class="k">Home</span></td><td>Do mojej kolonii</td></tr>
     <tr><td><span class="k">B</span></td><td>Pułapka</td><td><span class="k">Esc</span></td><td>Menu główne</td></tr>
     <tr><td><span class="k">Alt</span>+<span class="k">Enter</span></td><td>Pełny ekran / okno</td><td><span class="k">R</span></td><td>Nowy układ (pierwsze sekundy)</td></tr>
+    <tr><td><span class="k">Spacja</span></td><td>Pauza</td><td><span class="k">[</span> / <span class="k">]</span></td><td>Wolniej / szybciej</td></tr>
   </table>
   <p>Mysz: lewy przycisk — zaznaczanie, ramka, rozkaz; prawy — kliknięcie anuluje zaznaczenie i zamyka panele, przytrzymany przeciąga pole; kółko — zoom; środkowy przycisk — też przeciąga pole.</p>
 </section>
@@ -664,11 +700,10 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li>Zacznij od kilku robotnic, a po 30 sekundach od paru budowniczek: 35 drewna na pracownię i 25 na magazyn to kluczowy etap początku.</li>
     <li>Stawiaj magazyny w bogatych miejscach z dala od mrowiska — dostawa się skraca, a ścieżki przyspieszają mrówki.</li>
-    <li>Włącz Atakuj wszystkich i trzymaj kilka wojowniczek przy obszarach zbioru — chronią robotnice przed pająkami, biegaczami i nartnikami.</li>
+    <li>Włącz Atakuj wszystkich i postaw kilka wojowniczek na posterunku przy obszarze zbioru (drugie kliknięcie w ten sam punkt) — nie rozbiegną się i będą chronić robotnice przed pająkami, biegaczami i nartnikami.</li>
     <li>Nie posyłaj robotnic przez bagna: są tam powolne i szybko się starzeją.</li>
     <li>Nie ruszaj rudych bez potrzeby — waśń sprowadza wypady na twoje robotnice. Ale zniszczone gniazdo oddaje cały zapas jedzenia.</li>
     <li>Na modliszkę idź dużym tłumem albo zwab ją na pułapki — 60 jedzenia jest tego warte.</li>
-    <li>Postaw wojowniczki na posterunku przy obszarze zbioru (drugie kliknięcie w ten sam punkt) — nie rozbiegną się i będą chronić robotnice.</li>
     <li>Wyślij robotnice do dużego ślimaka, który pełznie po twoim jedzeniu — daje do 70 jedzenia.</li>
     <li>Większy magazyn działa procentowo od zapasu — bardziej opłaca się, gdy masz dużo zasobów.</li>
   </ul>
