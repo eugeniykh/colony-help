@@ -205,7 +205,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         este incuba al instante guerreras de la misma fuerza total (contando las Guerreras fuertes) y mientras tanto no gasta nada en mejoras. Con fuerzas iguales,
         en mejoras y almacenes solo gasta lo que tiene por encima de tus reservas. Así, la victoria más rápida no se consigue con una carga temprana.</p>
       <p>Durante una partida, el menú muestra también <b>Continuar</b> y <b>Reintentar</b> (el mismo mapa desde el principio). Además están las <b>Estadísticas</b> — tus contadores
-        de todas las partidas — y las <b>Clasificaciones</b> de Steam de las victorias más rápidas.</p>
+        de todas las partidas — y las <b>Clasificaciones</b> de Steam de las victorias más rápidas y más largas.</p>
       <p>Tras elegir el modo se abre la pantalla de ajustes de la partida; el juego empieza con <b>Empezar</b>. La elección se guarda.</p>
       <p>¿No te gusta cómo están colocados los objetos? Justo después de empezar, mientras abajo se ve la pista (unos 10 segundos tras aparecer el mapa), pulsa <span class="k">R</span>: piedras, pantanos, estanques, árboles, cuevas y criaturas desaparecen al revés y se colocan de nuevo; los hormigueros se quedan donde están. No es lo mismo que «Reintentar», que repite el mismo mapa.</p>
   <h3>Dificultad</h3>
@@ -227,7 +227,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   </ul>
   <h3>Ajustes del mundo</h3>
   <p>Cada elemento del entorno y de la fauna se puede activar o desactivar y elegir su cantidad
-     (<i>Pocos / Normal / Muchos</i>): piedras, pantanos, tocones, estanques, arroyo, cuevas, setas, zapateros, caracoles (solo con estanques o arroyo), carábidos, arañas, mantis, hormigas rojas, escarabajos bombarderos, erizos.
+     (<i>Pocos / Normal / Muchos / Abundancia</i>): piedras, pantanos, tocones, estanques, arroyo, cuevas, setas, zapateros, caracoles (solo con estanques o arroyo), carábidos, arañas, mantis, hormigas rojas, escarabajos bombarderos, erizos.
      «Por defecto» restablece el mundo habitual. Abajo a la derecha — una vista previa del mapa en vivo. «Semilla» es el código del mundo: guarda todos los ajustes del mundo, el tamaño del mapa, la dificultad, «Niebla de guerra» y «Mapa completo visible». Los botones de al lado copian y pegan el código, y con un clic sobre él puedes escribirlo a mano; el mismo código da la misma partida. «Aleatorio» elige ajustes al azar, pero jugables.</p>
         <h3>Elegir el sitio del hormiguero</h3>
       <p>Tras Empezar, la cámara sobrevuela el campo y luego eliges con un clic el sitio de tu colonia. Los hexágonos marcan los sitios permitidos;
@@ -414,6 +414,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li><b>Marco</b>: mantén el botón izquierdo sobre el campo y traza un marco verde — se seleccionan las hormigas de dentro (guerreras si las hay, si no constructoras, si no obreras).</li>
     <li><span class="k">Tab</span> — seleccionar todas tus guerreras.</li>
+    <li><b>Selección rápida</b> — sobre el botón «Seleccionar todas», tres filas de botones: obreras (con un icono de comida), constructoras y guerreras — 5, 10, 20 y 30 de cada. Un clic selecciona esa cantidad de hormigas libres de ese tipo (que no construyen, no están en una cueva, no luchan ni cumplen tu orden). El botón solo aparece si hay tantas hormigas libres.</li>
+    <li><b>«Dejar:»</b> — la fila sobre el panel de selección: los iconos de los tipos con su número (un clic deja solo ese tipo en la selección) y ×5 ×10 ×20 ×30 (dejar exactamente esa cantidad de hormigas del tipo). Al pasar el cursor aparece una pista, p. ej. «Solo guerreras: 12» o «Dejar 10 guerreras».</li>
     <li>Las seleccionadas se muestran abajo a la izquierda: una casilla por hormiga con su barra de salud, su número y su fuerza total.</li>
     <li><b>Botón derecho</b> — cancelar la selección y cerrar los paneles abiertos.</li>
     <li>Las hormigas seleccionadas solo te obedecen a ti: la defensa de la colonia, Atacar a todos y el autoataque no las toman.</li>
@@ -655,8 +657,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li><b>Estadísticas</b> (menú principal) — contadores de todas las partidas: partidas jugadas (una partida cuenta tras 2 minutos de juego o si termina antes), victorias y derrotas
       por dificultad, tiempo de juego, recursos recogidos, hormigas destruidas y perdidas, almacenes y trampas, animales vencidos. Los contadores se guardan junto al juego y en Steam.</li>
     <li>Las estadísticas incluyen también el <b>«Balance de la colonia»</b>: puentes (destruidos / reparados), almacenes propios perdidos y almacenes enemigos destruidos, cuevas encantadas con suerte (el nombre del contador aparece al pasar el ratón).</li>
-    <li><b>Clasificaciones</b> — la victoria más rápida para cada dificultad, tamaño de mapa y modo (normal / rico): el top mundial y tus amigos de Steam.
-      Tras una victoria, la pantalla de resultados muestra tu puesto. Los resultados en el modo Explorador no se guardan.</li>
+    <li><b>Clasificaciones</b> — la victoria más rápida y la más larga para cada dificultad, tamaño de mapa, modo (normal / rico) y niebla de guerra (con / sin): el top mundial y tus amigos de Steam.
+      Tras una victoria, la pantalla de resultados muestra tu puesto: en la victoria más rápida, en el mundo y entre amigos (bajo el tiempo de la partida); en la más larga, en el mundo (a la derecha, bajo la placa de dificultad y mapa). Los resultados en el modo Explorador no se guardan.</li>
   </ul>
 </section>
 

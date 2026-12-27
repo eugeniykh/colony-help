@@ -205,7 +205,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         brütet er sofort Kriegerinnen gleicher Gesamtstärke aus (Starke Kriegerinnen eingerechnet) und gibt währenddessen nichts für Verbesserungen aus. Bei gleicher Stärke
         gibt er für Verbesserungen und Lager nur aus, was er über deine Vorräte hinaus hat. So lässt sich der schnellste Sieg nicht mit einem frühen Ansturm holen.</p>
       <p>Während eine Partie läuft, zeigt das Menü auch <b>Fortsetzen</b> und <b>Neustart</b> (dieselbe Karte von vorn). Außerdem gibt es die <b>Statistik</b> — deine Zähler
-        über alle Partien — und die Steam-<b>Bestenlisten</b> der schnellsten Siege.</p>
+        über alle Partien — und die Steam-<b>Bestenlisten</b> der schnellsten und der längsten Siege.</p>
       <p>Nach der Wahl des Modus öffnet sich der Bildschirm mit den Partie-Einstellungen; das Spiel beginnt mit <b>Starten</b>. Die Auswahl wird gespeichert.</p>
       <p>Gefällt dir die Anordnung der Objekte nicht? Gleich nach dem Start, solange unten der Hinweis steht (etwa 10 Sekunden, nachdem die Karte erschienen ist), drücke <span class="k">R</span>: Steine, Sümpfe, Teiche, Bäume, Höhlen und Tiere verschwinden rückwärts und werden neu verteilt, die Ameisenhügel bleiben, wo sie sind. Das ist nicht dasselbe wie „Neustart“, das dieselbe Karte wiederholt.</p>
   <h3>Schwierigkeit</h3>
@@ -227,7 +227,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   </ul>
   <h3>Welteinstellungen</h3>
   <p>Jedes Element der Umgebung und der Wildtiere lässt sich ein- oder ausschalten und in der Menge wählen
-     (<i>Wenig / Normal / Viel</i>): Steine, Sümpfe, Baumstümpfe, Teiche, Bach, Höhlen, Pilze, Wasserläufer, Schnecken (nur mit Teichen oder Bach), Laufkäfer, Spinnen, Gottesanbeterin, Rote Ameisen, Bombardierkäfer, Igel.
+     (<i>Wenig / Normal / Viel / Massenhaft</i>): Steine, Sümpfe, Baumstümpfe, Teiche, Bach, Höhlen, Pilze, Wasserläufer, Schnecken (nur mit Teichen oder Bach), Laufkäfer, Spinnen, Gottesanbeterin, Rote Ameisen, Bombardierkäfer, Igel.
      „Standard" stellt die übliche Welt wieder her. Unten rechts — eine Live-Vorschau der Karte. „Seed“ ist der Code der Welt: Er enthält alle Welteinstellungen, die Kartengröße, den Schwierigkeitsgrad, „Nebel des Krieges“ und „Ganze Karte sichtbar“. Die Knöpfe daneben kopieren und fügen den Code ein, ein Klick darauf erlaubt die Eingabe von Hand; derselbe Code ergibt dasselbe Spiel. „Zufall“ wählt zufällige, aber spielbare Einstellungen.</p>
         <h3>Platz für den Ameisenhaufen wählen</h3>
       <p>Nach Starten fliegt die Kamera über das Feld, dann wählst du mit einem Klick den Platz deiner Kolonie. Sechsecke zeigen erlaubte Plätze;
@@ -414,6 +414,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li><b>Rahmen</b>: Halte die linke Taste auf dem Feld und ziehe einen grünen Rahmen — die Ameisen darin werden ausgewählt (Kriegerinnen, falls vorhanden, sonst Architektinnen, sonst Arbeiterinnen).</li>
     <li><span class="k">Tab</span> — alle eigenen Kriegerinnen auswählen.</li>
+    <li><b>Schnellauswahl</b> — über der Schaltfläche „Alle auswählen“ drei Reihen von Schaltflächen: Arbeiter (mit Nahrungssymbol), Baumeister und Krieger — je 5, 10, 20 und 30. Ein Klick wählt so viele freie Ameisen dieser Art (die nicht bauen, in einer Höhle sind, kämpfen oder deinen Befehl ausführen). Eine Schaltfläche erscheint nur, wenn es so viele freie Ameisen gibt.</li>
+    <li><b>„Behalten:“</b> — die Zeile über der Auswahlleiste: die Symbole der Arten mit ihrer Zahl (ein Klick behält nur diese Art in der Auswahl) und ×5 ×10 ×20 ×30 (genau so viele Ameisen dieser Art behalten). Beim Überfahren erscheint ein Hinweis, z. B. „Nur Kriegerinnen: 12“ oder „10 Kriegerinnen behalten“.</li>
     <li>Die Ausgewählten stehen unten links: eine Kachel je Ameise mit Gesundheitsbalken, ihre Zahl und Gesamtstärke.</li>
     <li><b>Rechte Taste</b> — Auswahl aufheben und offene Leisten schließen.</li>
     <li>Ausgewählte Ameisen gehorchen nur dir: Kolonieschutz, Alle angreifen und der Auto-Angriff nehmen sie nicht.</li>
@@ -655,8 +657,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li><b>Statistik</b> (Hauptmenü) — Zähler über alle Partien: gespielte Partien (eine Partie zählt nach 2 Minuten Spiel oder wenn sie früher endet), Siege und Niederlagen
       nach Schwierigkeit, Spielzeit, gesammelte Ressourcen, vernichtete und verlorene Ameisen, Lager und Fallen, besiegte Tiere. Die Zähler liegen neben dem Spiel und in Steam.</li>
     <li>In der Statistik gibt es auch die <b>„Bilanz der Kolonie"</b>: Brücken (zerstört / repariert), verlorene eigene und zerstörte feindliche Lager, erfolgreiche verzauberte Höhlen (der Name des Zählers erscheint beim Darüberzeigen).</li>
-    <li><b>Bestenlisten</b> — der schnellste Sieg für jede Schwierigkeit, Kartengröße und jeden Modus (normal / reich): Welt-Top und deine Steam-Freunde.
-      Nach einem Sieg zeigt der Ergebnisbildschirm deinen Platz. Ergebnisse im Modus Entdecker werden nicht gespeichert.</li>
+    <li><b>Bestenlisten</b> — der schnellste und der längste Sieg für jede Schwierigkeit, Kartengröße, jeden Modus (normal / reich) und Kriegsnebel (mit / ohne): Welt-Top und deine Steam-Freunde.
+      Nach einem Sieg zeigt der Ergebnisbildschirm deinen Platz: beim schnellsten Sieg weltweit und unter Freunden (unter der Spielzeit), beim längsten weltweit (rechts, unter der Tafel mit Schwierigkeit und Karte). Ergebnisse im Modus Entdecker werden nicht gespeichert.</li>
   </ul>
 </section>
 

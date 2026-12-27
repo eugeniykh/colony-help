@@ -205,7 +205,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         et il fait aussitôt éclore des guerrières de même force totale (Guerrières fortes comprises) sans rien dépenser en améliorations entre-temps. À force égale,
         il ne dépense en améliorations et entrepôts que ce qu'il a au-delà de vos réserves. On ne décroche donc pas la victoire la plus rapide par une ruée précoce.</p>
       <p>Pendant une partie, le menu affiche aussi <b>Continuer</b> et <b>Rejouer</b> (la même carte depuis le début). On y trouve aussi les <b>Statistiques</b> — vos compteurs
-        sur toutes les parties — et les <b>Classements</b> Steam des victoires les plus rapides.</p>
+        sur toutes les parties — et les <b>Classements</b> Steam des victoires les plus rapides et les plus longues.</p>
       <p>Une fois le mode choisi, s'ouvre l'écran des réglages de la partie ; le jeu démarre avec <b>Commencer</b>. Vos choix sont mémorisés.</p>
       <p>La disposition des objets ne vous plaît pas ? Juste après le début, tant que l'indication s'affiche en bas (environ 10 secondes après l'apparition de la carte), appuyez sur <span class="k">R</span> : pierres, marais, mares, arbres, grottes et créatures disparaissent à rebours et sont disposés à nouveau, les fourmilières restent en place. Ce n'est pas « Rejouer », qui rejoue la même carte.</p>
   <h3>Difficulté</h3>
@@ -227,7 +227,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   </ul>
   <h3>Réglages du monde</h3>
   <p>Chaque élément de l'environnement et de la faune peut être activé ou désactivé, avec sa quantité
-     (<i>Peu / Normal / Beaucoup</i>) : pierres, marais, souches, étangs, ruisseau, grottes, champignons, gerris, escargots (seulement avec étangs ou ruisseau), carabes, araignées, mante, fourmis rousses, coléoptères bombardiers, hérissons.
+     (<i>Peu / Normal / Beaucoup / Abondance</i>) : pierres, marais, souches, étangs, ruisseau, grottes, champignons, gerris, escargots (seulement avec étangs ou ruisseau), carabes, araignées, mante, fourmis rousses, coléoptères bombardiers, hérissons.
      « Par défaut » rétablit le monde habituel. En bas à droite — un aperçu de la carte en direct. « Graine » est le code du monde : il garde tous les réglages du monde, la taille de la carte, la difficulté, « Brouillard de guerre » et « Carte entière visible ». Les boutons à côté copient et collent le code, et un clic dessus permet de le saisir à la main ; le même code donne la même partie. « Aléatoire » choisit des réglages au hasard, mais jouables.</p>
         <h3>Choisir l'emplacement de la fourmilière</h3>
       <p>Après Commencer, la caméra survole le terrain, puis vous choisissez d'un clic l'emplacement de votre colonie. Des hexagones marquent les emplacements autorisés ;
@@ -414,6 +414,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li><b>Cadre</b> : maintenez le bouton gauche sur le terrain et tracez un cadre vert — les fourmis à l'intérieur sont sélectionnées (les guerrières s'il y en a, sinon les bâtisseuses, sinon les ouvrières).</li>
     <li><span class="k">Tab</span> — sélectionner toutes vos guerrières.</li>
+    <li><b>Sélection rapide</b> — au-dessus du bouton « Tout sélectionner », trois rangées de boutons : ouvrières (avec une icône de nourriture), bâtisseuses et guerrières — 5, 10, 20 et 30 de chaque. Un clic sélectionne autant de fourmis libres de ce type (qui ne construisent pas, ne sont pas dans une grotte, ne combattent pas et n'exécutent pas votre ordre). Le bouton n'apparaît que s'il y a assez de fourmis libres.</li>
+    <li><b>« Garder : »</b> — la ligne au-dessus du panneau de sélection : les icônes des types avec leur nombre (un clic ne garde que ce type dans la sélection) et ×5 ×10 ×20 ×30 (garder exactement autant de fourmis de ce type). Au survol, une info-bulle, par ex. « Seulement les guerrières : 12 » ou « Garder 10 guerrières ».</li>
     <li>Les sélectionnées s'affichent en bas à gauche : une vignette par fourmi avec sa barre de santé, leur nombre et leur force totale.</li>
     <li><b>Bouton droit</b> — annuler la sélection et fermer les panneaux ouverts.</li>
     <li>Les fourmis sélectionnées n'obéissent qu'à vous : la défense de la colonie, Attaquer tous et l'attaque automatique ne les prennent pas.</li>
@@ -655,8 +657,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li><b>Statistiques</b> (menu principal) — compteurs sur toutes les parties : parties jouées (une partie compte après 2 minutes de jeu ou si elle se termine avant), victoires et défaites
       par difficulté, temps de jeu, ressources récoltées, fourmis détruites et perdues, entrepôts et pièges, animaux vaincus. Les compteurs sont gardés à côté du jeu et dans Steam.</li>
     <li>Les statistiques comportent aussi le <b>« Bilan de la colonie »</b> : ponts (détruits / réparés), entrepôts perdus et entrepôts ennemis détruits, grottes enchantées fructueuses (le nom du compteur s'affiche au survol).</li>
-    <li><b>Classements</b> — la victoire la plus rapide pour chaque difficulté, taille de carte et mode (normal / riche) : le top mondial et vos amis Steam.
-      Après une victoire, l'écran des résultats affiche votre rang. Les résultats en mode Explorateur ne sont pas enregistrés.</li>
+    <li><b>Classements</b> — la victoire la plus rapide et la plus longue pour chaque difficulté, taille de carte, mode (normal / riche) et brouillard de guerre (avec / sans) : le top mondial et vos amis Steam.
+      Après une victoire, l'écran des résultats affiche votre rang : pour la victoire la plus rapide, dans le monde et parmi vos amis (sous la durée de la partie) ; pour la plus longue, dans le monde (à droite, sous la plaque de difficulté et de carte). Les résultats en mode Explorateur ne sont pas enregistrés.</li>
   </ul>
 </section>
 

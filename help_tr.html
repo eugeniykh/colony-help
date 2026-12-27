@@ -205,7 +205,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
         o da hemen aynı toplam güçte savaşçı çıkarır (Güçlü savaşçılar dahil) ve bu arada geliştirmelere hiçbir şey harcamaz. Güçler eşitken
         geliştirmelere ve depolara yalnızca senin rezervlerinin üstünde kalanı harcar. Böylece en hızlı zafer erken bir hücumla alınamaz.</p>
       <p>Oyun sürerken menüde <b>Devam et</b> ve <b>Yeniden</b> (aynı harita baştan) de görünür. Ayrıca <b>İstatistikler</b> — tüm oyunlardaki sayaçların —
-        ve en hızlı zaferlerin Steam <b>Lider tabloları</b> vardır.</p>
+        ve en hızlı ve en uzun zaferlerin Steam <b>Lider tabloları</b> vardır.</p>
       <p>Mod seçilince oyun ayarları ekranı açılır; oyun <b>Başla</b> ile başlar. Seçimin hatırlanır.</p>
       <p>Nesnelerin düzenini beğenmedin mi? Oyun başlar başlamaz, altta ipucu görünürken (harita belirdikten sonra yaklaşık 10 saniye) <span class="k">R</span> tuşuna bas: taşlar, bataklıklar, göletler, ağaçlar, mağaralar ve canlılar tersine kaybolur ve yeniden yerleşir; yuvalar yerinde kalır. Bu, aynı haritayı tekrarlayan «Yeniden» ile aynı değildir.</p>
   <h3>Zorluk</h3>
@@ -227,7 +227,7 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   </ul>
   <h3>Dünya ayarları</h3>
   <p>Çevrenin ve yaban hayatının her öğesi açılıp kapatılabilir ve miktarı seçilebilir
-     (<i>Az / Normal / Çok</i>): taşlar, bataklıklar, kütükler, göletler, dere, mağaralar, mantarlar, su örümcekleri, salyangozlar (yalnızca gölet veya dereyle), toprak böcekleri, örümcekler, peygamberdevesi, kızıl karıncalar, bombacı böcekler, kirpiler.
+     (<i>Az / Normal / Çok / Bolluk</i>): taşlar, bataklıklar, kütükler, göletler, dere, mağaralar, mantarlar, su örümcekleri, salyangozlar (yalnızca gölet veya dereyle), toprak böcekleri, örümcekler, peygamberdevesi, kızıl karıncalar, bombacı böcekler, kirpiler.
      «Varsayılan» olağan dünyayı geri getirir. Sağ altta — haritanın canlı önizlemesi. «Tohum» dünyanın kodudur: tüm dünya ayarlarını, harita boyutunu, zorluğu, «Savaş sisi» ve «Tüm harita görünür» seçeneklerini saklar. Yanındaki düğmeler kodu kopyalar ve yapıştırır, üzerine tıklayınca kodu elle yazabilirsiniz; aynı kod aynı oyunu verir. «Rastgele» rastgele ama oynanabilir ayarlar seçer.</p>
         <h3>Yuva yerini seçmek</h3>
       <p>Başla'dan sonra kamera alanın üzerinden geçer, sonra tek tıklamayla kolonin için yer seçersin. Altıgenler izin verilen yerleri gösterir;
@@ -414,6 +414,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
   <ul>
     <li><b>Çerçeve</b>: sahada sol tuşu basılı tut ve yeşil bir çerçeve çiz — içindeki karıncalar seçilir (varsa savaşçılar, yoksa mimarlar, yoksa işçiler).</li>
     <li><span class="k">Tab</span> — tüm savaşçılarını seç.</li>
+    <li><b>Hızlı seçim</b> — "Tümünü seç" düğmesinin üstünde üç sıra düğme: işçiler (yiyecek simgesiyle), inşaatçılar ve savaşçılar — her birinden 5, 10, 20 ve 30. Tıklama o türden o kadar boşta karıncayı seçer (inşaatta, mağarada, savaşta ya da senin emrinde olmayanları). Düğme yalnızca o kadar boşta karınca varsa görünür.</li>
+    <li><b>"Bırak:"</b> — seçim panelinin üstündeki satır: türlerin simgeleri ve sayıları (tıklama seçimde yalnızca o türü bırakır) ve ×5 ×10 ×20 ×30 (o türden tam o kadar karınca bırakır). Üzerine gelince ipucu çıkar, ör. "Sadece savaşçılar: 12" ya da "10 savaşçı bırak".</li>
     <li>Seçilenler sol altta görünür: her karınca için sağlık çubuklu bir kutucuk, sayıları ve toplam güçleri.</li>
     <li><b>Sağ tuş</b> — seçimi iptal et ve açık panelleri kapat.</li>
     <li>Seçili karıncalar yalnızca sana itaat eder: koloni savunması, Herkese saldır ve oto-saldırı onları almaz.</li>
@@ -655,8 +657,8 @@ footer { text-align: center; color: #cdbb93; font-size: 13px; padding: 0 0 40px;
     <li><b>İstatistikler</b> (ana menü) — tüm oyunlardaki sayaçlar: oynanan oyunlar (bir oyun 2 dakikalık oyundan sonra veya daha erken biterse sayılır), zorluğa göre zaferler ve yenilgiler,
       oynama süresi, toplanan kaynaklar, yok edilen ve kaybedilen karıncalar, depolar ve tuzaklar, yenilen hayvanlar. Sayaçlar oyunun yanında ve Steam'de saklanır.</li>
     <li>İstatistiklerde <b>«Koloni özeti»</b> de vardır: köprüler (yıkılan / onarılan), kaybedilen kendi depolarınız ve yıkılan düşman depoları, şanslı büyülü mağaralar (sayacın adı üzerine gelince görünür).</li>
-    <li><b>Lider tabloları</b> — her zorluk, harita boyutu ve mod (normal / zengin) için en hızlı zafer: dünya sıralaması ve Steam arkadaşların.
-      Zaferden sonra sonuç ekranı sıranı gösterir. Kaşif modundaki sonuçlar kaydedilmez.</li>
+    <li><b>Lider tabloları</b> — her zorluk, harita boyutu, mod (normal / zengin) ve savaş sisi (açık / kapalı) için en hızlı ve en uzun zafer: dünya sıralaması ve Steam arkadaşların.
+      Zaferden sonra sonuç ekranı sıranı gösterir: en hızlı zaferde dünyada ve arkadaşlar arasında (maç süresinin altında), en uzun zaferde dünyada (sağda, zorluk ve harita levhasının altında). Kaşif modundaki sonuçlar kaydedilmez.</li>
   </ul>
 </section>
 
